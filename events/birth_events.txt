@@ -78,6 +78,14 @@ scripted_trigger allow_naming_on_birth_of_dynasty_child_trigger = {
 		}
 	}
 	$CHILD$.host = scope:naming_dynasty_member
+
+	#AGOT Added
+	$CHILD$ = {
+		NOR = {
+			has_character_flag = has_animal_milk_name
+			has_character_flag = has_generic_milk_name
+		}
+	}
 }
 
 #Selects visible birth event based on bastard status and complication rolls (for births without mother and/or child dying)
@@ -115,6 +123,11 @@ birth.0001 = {
 								is_alive = yes
 							}
 							NOT = { has_trait = twin }
+							#AGOT Added
+							NOR = {
+								has_character_flag = has_animal_milk_name
+								has_character_flag = has_generic_milk_name
+							}
 						}
 					}
 					opinion_modifier = {
@@ -308,6 +321,11 @@ birth.0001 = {
 							scope:child = {
 								mother ?= { is_ai = yes }
 								NOT = { has_trait = twin }
+								#AGOT Added
+								NOR = {
+									has_character_flag = has_animal_milk_name
+									has_character_flag = has_generic_milk_name
+								}
 							}
 						}
 						opinion_modifier = {
@@ -2748,7 +2766,28 @@ birth.2104 = {
 birth.3001 = {
 	type = character_event
 	title = birth.3001.t
-	desc = birth.3001.desc_other_child
+	#AGOT Modified
+	# desc = birth.3001.desc_other_child
+	desc = {
+		desc = birth.3001.desc_other_child
+		triggered_desc = {
+			trigger = {
+				has_character_flag = incompatible_biology
+			}
+			desc = {
+				desc = birth.3001.desc_incompatible_biology
+				random_valid = {
+					desc = birth.3001.desc_incompatible_biology.nohead
+					desc = birth.3001.desc_incompatible_biology.eightdigits
+					desc = birth.3001.desc_incompatible_biology.threeeyes
+					desc = birth.3001.desc_incompatible_biology.fisheyes
+					desc = birth.3001.desc_incompatible_biology.unicornhorn
+					desc = birth.3001.desc_incompatible_biology.fur
+				}
+			}
+		}
+	}
+
 	theme = death
 	override_background = { reference = bedchamber}
 	left_portrait = {
@@ -2851,6 +2890,9 @@ birth.3001 = {
 			days = { 3 7 }
 		}
 	}
+
+	#AGOT Added, Cleanup
+	after = { remove_character_flag = incompatible_biology }
 }
 
 #BIRTH: Father: Child dies (no child created)

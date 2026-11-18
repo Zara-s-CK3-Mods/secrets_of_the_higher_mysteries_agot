@@ -1,4 +1,4 @@
-types zz_valyria_dragon_management {
+﻿types zz_valyria_dragon_management {
 	type zz_valyria_dragon_management = window {
 		name = "zz_valyria_dragon_management"
 		layer = windows_layer
@@ -156,6 +156,7 @@ types zz_valyria_dragon_management {
 											addcolumn = 200
 											addrow = 125
 											datamodel = "[Scope.GetList('mage_list')]"
+											datamodel_reuse_widgets = yes
 											
 											item = {
 												button_standard = {
@@ -166,7 +167,7 @@ types zz_valyria_dragon_management {
 													layoutpolicy_vertical = expanding
 													layoutpolicy_horizontal = growing
 													
-													down = "[GetScriptedGui('zz_valyria_mages_selection').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'zz_magic_caster', Character.MakeScope ).End )]"
+													down = "[ObjectsEqual( GetPlayer.MakeScope.Var('zz_magic_caster').Char.Self, Character.Self )]"
 													onclick = "[GetScriptedGui('zz_valyria_mages_selection').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'zz_magic_caster', Character.MakeScope ).End )]"
 													vbox = {
 														layoutpolicy_horizontal = expanding
@@ -628,6 +629,7 @@ types zz_valyria_dragon_management {
 											addcolumn = 200
 											addrow = 125
 											datamodel = "[Scope.GetList('mage_list')]"
+											datamodel_reuse_widgets = yes
 											
 											item = {
 												button_standard = {
@@ -638,7 +640,7 @@ types zz_valyria_dragon_management {
 													layoutpolicy_vertical = expanding
 													layoutpolicy_horizontal = growing
 													
-													down = "[GetScriptedGui('zz_valyria_mages_selection').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'zz_magic_caster', Character.MakeScope ).End )]"
+													down = "[ObjectsEqual( GetPlayer.MakeScope.Var('zz_magic_caster').Char.Self, Character.Self )]"
 													onclick = "[GetScriptedGui('zz_valyria_mages_selection').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'zz_magic_caster', Character.MakeScope ).End )]"
 													vbox = {
 														layoutpolicy_horizontal = expanding

@@ -19,7 +19,7 @@ zz_magister = {
 					has_trait_xp = {
 						trait = zz_magister
 						track = secrets_of_the_higher_mysteries
-						value < 25
+						value < 19
 					}
 				}
 				desc = magic_acolyte
@@ -29,7 +29,7 @@ zz_magister = {
 					has_trait_xp = {
 						trait = zz_magister
 						track = secrets_of_the_higher_mysteries
-						value < 50
+						value < 39
 					}
 				}
 				desc = magic_apprentice
@@ -39,7 +39,17 @@ zz_magister = {
 					has_trait_xp = {
 						trait = zz_magister
 						track = secrets_of_the_higher_mysteries
-						value < 75
+						value < 59
+					}
+				}
+				desc = magic_mage
+			}
+			triggered_desc = {
+				trigger = {
+					has_trait_xp = {
+						trait = zz_magister
+						track = secrets_of_the_higher_mysteries
+						value < 79
 					}
 				}
 				desc = magic_scholar
@@ -49,7 +59,7 @@ zz_magister = {
 					has_trait_xp = {
 						trait = zz_magister
 						track = secrets_of_the_higher_mysteries
-						value < 100
+						value < 99
 					}
 				}
 				desc = magic_master
@@ -70,14 +80,14 @@ zz_magister = {
 		first_valid = {
 			triggered_desc = {
 				trigger = { NOT = { exists = this } }
-				desc = zz_mage_01.dds
+				desc = zz_archmage_00.dds
 			}
 			triggered_desc = {
 				trigger = {
 					has_trait_xp = {
 						trait = zz_magister
 						track = secrets_of_the_higher_mysteries
-						value < 25
+						value < 19
 					}
 				}
 				desc = zz_mage_01.dds
@@ -87,7 +97,7 @@ zz_magister = {
 					has_trait_xp = {
 						trait = zz_magister
 						track = secrets_of_the_higher_mysteries
-						value < 50
+						value < 39
 					}
 				}
 				desc = zz_mage_02.dds
@@ -97,7 +107,7 @@ zz_magister = {
 					has_trait_xp = {
 						trait = zz_magister
 						track = secrets_of_the_higher_mysteries
-						value < 75
+						value < 59
 					}
 				}
 				desc = zz_mage_03.dds
@@ -107,7 +117,7 @@ zz_magister = {
 					has_trait_xp = {
 						trait = zz_magister
 						track = secrets_of_the_higher_mysteries
-						value < 99
+						value < 79
 					}
 				}
 				desc = zz_mage_04.dds
@@ -117,14 +127,16 @@ zz_magister = {
 					has_trait_xp = {
 						trait = zz_magister
 						track = secrets_of_the_higher_mysteries
-						value >= 100
+						value < 99
 					}
 				}
-				desc = zz_mage_05.dds
+				desc = zz_mage_00.dds
 			}
+			desc = zz_archmage_00.dds
 		}
 	}
 	category = lifestyle
+	flag = zz_magister
 	shown_in_ruler_designer = no
 	opposite_opinion = -50
 	learning = 2
@@ -155,7 +167,7 @@ zz_magister = {
 	ai_energy = 20
 	tracks = {
 		secrets_of_the_higher_mysteries = {
-			25 = {
+			20 = {
 				monthly_influence = 0.5
 				learning = 2
 				culture_modifier = {
@@ -163,7 +175,7 @@ zz_magister = {
 					learning = 2
 				}
 			}
-			50 = {
+			40 = {
 				monthly_influence = 1
 				learning = 2
 				culture_modifier = {
@@ -171,7 +183,15 @@ zz_magister = {
 					learning = 2
 				}
 			}
-			75 = {
+			60 = {
+				monthly_influence = 1.5
+				learning = 3
+				culture_modifier = {
+					parameter = mage_scholars
+					learning = 3
+				}
+			}
+			80 = {
 				monthly_influence = 1.5
 				learning = 3
 				culture_modifier = {
@@ -428,37 +448,7 @@ starwalker = {
 		first_valid = {
 			triggered_desc = {
 				trigger = { NOT = { exists = this } }
-				desc = zz_heavens_chosen_01.dds
-			}
-			triggered_desc = {
-				trigger = {
-					has_trait_xp = {
-						trait = starwalker
-						track = chosen_of_the_heavens
-						value < 25
-					}
-				}
-				desc = zz_heavens_chosen_01.dds
-			}
-			triggered_desc = {
-				trigger = {
-					has_trait_xp = {
-						trait = starwalker
-						track = chosen_of_the_heavens
-						value < 50
-					}
-				}
-				desc = zz_heavens_chosen_02.dds
-			}
-			triggered_desc = {
-				trigger = {
-					has_trait_xp = {
-						trait = starwalker
-						track = chosen_of_the_heavens
-						value < 75
-					}
-				}
-				desc = zz_heavens_chosen_03.dds
+				desc = zz_heavens_chosen_00.dds
 			}
 			triggered_desc = {
 				trigger = {
@@ -468,18 +458,9 @@ starwalker = {
 						value < 100
 					}
 				}
-				desc = zz_heavens_chosen_04.dds
+				desc = zz_heavens_chosen_00.dds
 			}
-			triggered_desc = {
-				trigger = {
-					has_trait_xp = {
-						trait = starwalker
-						track = chosen_of_the_heavens
-						value >= 100
-					}
-				}
-				desc = zz_heavens_chosen_05.dds
-			}
+			desc = zz_heavens_chosen_00.dds
 		}
 	}
 	category = lifestyle
@@ -506,7 +487,7 @@ starwalker = {
 	ai_energy = 20
 	tracks = {
 		chosen_of_the_heavens = {
-			25 = {
+			20 = {
 				zz_drops_of_power_holding_construction_piety_cost = 0.25
 				trait_track_secrets_of_the_higher_mysteries_xp_gain_mult = 0.50
 				trait_track_blood_magic_xp_gain_mult = 0.50
@@ -517,7 +498,7 @@ starwalker = {
 				trait_track_air_magic_xp_gain_mult = 0.50
 				trait_track_water_magic_xp_gain_mult = 0.50
 			}
-			50 = {
+			40 = {
 				zz_drops_of_power_holding_construction_piety_cost = 0.25
 				trait_track_secrets_of_the_higher_mysteries_xp_gain_mult = 0.50
 				trait_track_blood_magic_xp_gain_mult = 0.50
@@ -528,7 +509,18 @@ starwalker = {
 				trait_track_air_magic_xp_gain_mult = 0.50
 				trait_track_water_magic_xp_gain_mult = 0.50
 			}
-			75 = {
+			60 = {
+				zz_drops_of_power_holding_construction_piety_cost = 0.25
+				trait_track_secrets_of_the_higher_mysteries_xp_gain_mult = 0.50
+				trait_track_blood_magic_xp_gain_mult = 0.50
+				trait_track_shadow_magic_xp_gain_mult = 0.50
+				trait_track_dream_magic_xp_gain_mult = 0.50
+				trait_track_alchemy_magic_xp_gain_mult = 0.50
+				trait_track_fire_magic_xp_gain_mult = 0.50
+				trait_track_air_magic_xp_gain_mult = 0.50
+				trait_track_water_magic_xp_gain_mult = 0.50
+			}
+			80 = {
 				zz_drops_of_power_holding_construction_piety_cost = 0.25
 				trait_track_secrets_of_the_higher_mysteries_xp_gain_mult = 0.50
 				trait_track_blood_magic_xp_gain_mult = 0.50

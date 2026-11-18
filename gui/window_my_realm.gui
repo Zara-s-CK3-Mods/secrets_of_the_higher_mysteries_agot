@@ -487,8 +487,6 @@ types MyRealmWindow
 									button_icon_highlight = {
 										visible = "[Not(IsNomad( Character ))]"
 										datacontext = "[Character.GetActiveLawInGroupWithFlag( 'realm_law' )]"
-										#AGOT Added
-										datacontext = "[Character.GetActiveLawInGroupWithFlag( 'all_realm_law' )]"
 										size = { 32 32 }
 										texture = "[Law.GetIcon]"
 										tooltipwidget = { general_law_tooltip = {} }
@@ -498,8 +496,6 @@ types MyRealmWindow
 									icon = {
 										visible = "[IsNomad( Character )]"
 										datacontext = "[Character.GetActiveLawInGroupWithFlag( 'realm_law' )]"
-										#AGOT Added
-										datacontext = "[Character.GetActiveLawInGroupWithFlag( 'all_realm_law' )]"
 										size = { 32 32 }
 										texture = "[Law.GetIcon]"
 										tooltipwidget = { general_law_tooltip = {} }
@@ -1311,7 +1307,7 @@ types MyRealmWindow
 				text_label_center = {
 					#AGOT Modified
 					# visible = "[IsLandlessAdventurer( Character )]"
-					visible = "[And(IsLandlessAdventurer(Character),Not(IsPirate(Character)))]"
+					visible = "[And(IsLandlessAdventurer(Character), Not(IsPirate(Character)))]"
 					text = "[camp_purpose|E]"
 				}
 				#AGOT Added
@@ -1654,7 +1650,7 @@ types MyRealmWindow
 				text_single = {
 					#AGOT Modified
 					# visible = "[GuiLaw.IsEnacted]"
-					visible = "[And(Not(IsPirate(Character)),GuiLaw.IsEnacted)]"
+					visible = "[And(Not(IsPirate(Character)), GuiLaw.IsEnacted)]"
 					parentanchor = center
 					position = { 3 -2 }
 
@@ -2587,7 +2583,7 @@ types MyRealmWindow
 				name = "their_partition_share"
 				#AGOT Modified
 				# visible = "[And( MyRealmWindow.HasPartition, DataModelHasItems( MyRealmWindow.GetMyPartitionShare ) )]"
-				visible = "[And(Not(MyRealmWindow.GetCharacter.GetPrimaryTitle.MakeScope.Var('is_pirate_domicile').IsSet),And( MyRealmWindow.HasPartition, DataModelHasItems( MyRealmWindow.GetMyPartitionShare ) ))]"
+				visible = "[And(Not(MyRealmWindow.GetCharacter.GetPrimaryTitle.MakeScope.Var('is_pirate_domicile').IsSet), And(MyRealmWindow.HasPartition, DataModelHasItems(MyRealmWindow.GetMyPartitionShare)))]"
 				layoutpolicy_horizontal = expanding
 
 				margin_left = 5
@@ -3805,7 +3801,7 @@ types MyRealmWindow
 			name = "no_heir_warning"
 			#AGOT Modified
 			# visible = "[Not( MyRealmWindow.HasHeir )]"
-			visible = "[And(Not(MyRealmWindow.GetCharacter.GetPrimaryTitle.MakeScope.Var('is_pirate_domicile').IsSet),Not( MyRealmWindow.HasHeir ))]"
+			visible = "[And(Not(MyRealmWindow.GetCharacter.GetPrimaryTitle.MakeScope.Var('is_pirate_domicile').IsSet), Not(MyRealmWindow.HasHeir))]"
 			margin = { 0 4 }
 
 			text = "MY_REALM_WINDOW_NO_HEIR_FLAVOR"
@@ -4033,7 +4029,7 @@ types MyRealmWindow
 					{
 						#AGOT Modified
 						# visible = "[And( GuiLawGroup.IsAvailable, Not( GuiLawGroup.GetLawGroup.HasFlag( 'realm_law' ) ))]"
-						visible = "[Or( And( GuiLawGroup.IsAvailable, Not( GuiLawGroup.GetLawGroup.HasFlag( 'realm_law' ) )), And( Not( GuiLawGroup.GetLawGroup.HasFlag( 'all_realm_law' )), GuiLawGroup.IsAvailable ))]"
+						visible = "[Or(And(GuiLawGroup.IsAvailable, Not(GuiLawGroup.GetLawGroup.HasFlag('realm_law'))), And(Not(GuiLawGroup.GetLawGroup.HasFlag('all_realm_law')), GuiLawGroup.IsAvailable))]"
 					}
 				}
 			}
@@ -4271,7 +4267,9 @@ types MyRealmWindow
 				{
 					visible = "[And( GuiLawGroup.IsAvailable, GuiLawGroup.GetLawGroup.HasFlag( 'admin_law' ) )]"
 
-					enabled = "[Not( Character.HasOverlord )]"
+					#AGOT Modified
+					#enabled = "[Not( Character.HasOverlord )]"
+					enabled = "[Character.IsIndependentRuler]"
 
 					tooltip_when_disabled = "MY_REALM_WINDOW_LAWS_PROVINCIAL_LAWS_DESC_DISABLED"
 				}

@@ -231,8 +231,8 @@ zz_valyria_magic_shadow_magic_012_modifier = {
 }
 
 zz_valyria_magic_shadow_magic_013_modifier = {
-	icon = magic_positive
-	negate_prowess_penalty_add = 1
+	icon = magic_negative
+	prowess_no_portrait = -1
 	stacking = yes
 	scale = {
 		value = zz_valyria_magic_shadow_magic_013_value_01
@@ -241,12 +241,14 @@ zz_valyria_magic_shadow_magic_013_modifier = {
 	}
 }
 
+
+
 zz_valyria_magic_shadow_magic_016_modifier = {
 	icon = magic_positive
-	additional_fort_level = 2
+	additional_fort_level = 1
 	stacking = yes
 	scale = {
-		value = zz_valyria_magic_shadow_magic_014_value_01
+		value = zz_valyria_magic_shadow_magic_016_value_01
 		#desc = MODIFIER_DEFINITION_VALUE_ESTATE_FACTORS
 		display_mode = scaled
 	}
@@ -299,7 +301,7 @@ zz_valyria_magic_dream_magic_038_modifier = {
 }
 
 zz_valyria_magic_dream_magic_039_modifier = {
-	icon = magic_positive
+	icon = magic_negative
 	county_opinion_add = -1
 	stacking = yes
 	scale = {
@@ -386,16 +388,7 @@ zz_valyria_magic_alchemy_magic_005_modifier = {
 		display_mode = scaled
 	}
 }
-zz_valyria_magic_alchemy_magic_005_modifier_01 = {
-	icon = magic_positive
-	vassal_limit = 5
-	stacking = yes
-	scale = {
-		value = zz_valyria_magic_alchemy_magic_005_value_02
-		#desc = MODIFIER_DEFINITION_VALUE_ESTATE_FACTORS
-		display_mode = scaled
-	}
-}
+
 
 zz_valyria_magic_alchemy_magic_012_modifier = {
 	icon = magic_positive
@@ -447,7 +440,16 @@ zz_valyria_magic_alchemy_magic_016_modifier = {
 		display_mode = scaled
 	}
 }
-
+zz_valyria_magic_alchemy_magic_020_modifier = {
+	icon = magic_positive
+	vassal_limit = 5
+	stacking = yes
+	scale = {
+		value = zz_valyria_magic_alchemy_magic_020_value_01
+		#desc = MODIFIER_DEFINITION_VALUE_ESTATE_FACTORS
+		display_mode = scaled
+	}
+}
 
 
 zz_valyria_magic_fire_magic_005_modifier = { 
@@ -741,3 +743,390 @@ zz_valyria_magic_water_magic_017_modifier = {
 	}
 }
 
+# Dream - Mystery of the Dreaming Road: travel speed tiers by days already travelled
+zz_valyria_magic_dream_magic_074_modifier_01 = {
+	icon = compass_positive
+	travel_speed = 1
+	stacking = yes
+	scale = {
+		value = zz_valyria_magic_dream_magic_074_value_01
+		display_mode = scaled
+	}
+}
+zz_valyria_magic_dream_magic_074_modifier_02 = {
+	icon = compass_positive
+	travel_speed = 2
+	stacking = yes
+	scale = {
+		value = zz_valyria_magic_dream_magic_074_value_01
+		display_mode = scaled
+	}
+}
+zz_valyria_magic_dream_magic_074_modifier_03 = {
+	icon = compass_positive
+	travel_speed = 3
+	stacking = yes
+	scale = {
+		value = zz_valyria_magic_dream_magic_074_value_01
+		display_mode = scaled
+	}
+}
+zz_valyria_magic_dream_magic_074_modifier_04 = {
+	icon = compass_positive
+	travel_speed = 5
+	stacking = yes
+	scale = {
+		value = zz_valyria_magic_dream_magic_074_value_01
+		display_mode = scaled
+	}
+}
+
+# Dream - Mystery of the Watchful Road
+zz_valyria_magic_dream_magic_076_modifier = {
+	icon = compass_positive
+	character_travel_safety = 2
+	stacking = yes
+	scale = {
+		value = zz_valyria_magic_dream_magic_076_value_01
+		display_mode = scaled
+	}
+}
+
+# Dream - Mystery of Soothsaying (Longevity) (tiers by story potency)
+zz_valyria_magic_dream_magic_078_modifier_01 = {
+	icon = health_positive
+	life_expectancy = 3
+	health = 0.1
+}
+
+zz_valyria_magic_dream_magic_078_modifier_02 = {
+	icon = health_positive
+	life_expectancy = 5
+	health = 0.2
+}
+
+zz_valyria_magic_dream_magic_078_modifier_03 = {
+	icon = health_positive
+	life_expectancy = 8
+	health = 0.3
+}
+
+zz_valyria_magic_dream_magic_078_modifier_04 = {
+	icon = health_positive
+	life_expectancy = 10
+	health = 0.5
+}
+
+# Dream - Mystery of Soothsaying (Health) (tiers by story potency)
+zz_valyria_magic_dream_magic_079_modifier_01 = {
+	icon = treatment_positive
+	negate_health_penalty_add = 0.5
+}
+
+zz_valyria_magic_dream_magic_079_modifier_02 = {
+	icon = treatment_positive
+	negate_health_penalty_add = 0.75
+}
+
+zz_valyria_magic_dream_magic_079_modifier_03 = {
+	icon = treatment_positive
+	negate_health_penalty_add = 1
+}
+
+zz_valyria_magic_dream_magic_079_modifier_04 = {
+	icon = treatment_positive
+	negate_health_penalty_add = 1.5
+}
+
+zz_valyria_magic_water_magic_023_modifier = {
+	icon = magic_positive
+	naval_movement_speed_mult = 0.01
+	embarkation_cost_mult = -0.01
+	stacking = yes
+	scale = {
+		value = zz_valyria_magic_water_magic_023_value_01
+		#desc = MODIFIER_DEFINITION_VALUE_ESTATE_FACTORS
+		display_mode = scaled
+	}
+}
+
+zz_valyria_magic_shadow_magic_018_modifier = {
+	icon = magic_negative
+	stress_gain_mult = 0.01
+	stacking = yes
+	scale = {
+		value = zz_valyria_magic_shadow_magic_018_value_01
+		#desc = MODIFIER_DEFINITION_VALUE_ESTATE_FACTORS
+		display_mode = scaled
+	}
+}
+
+zz_valyria_magic_shadow_magic_020_modifier = {
+	icon = magic_negative
+	prowess_no_portrait = -0.5
+	movement_speed = -0.02
+	stacking = yes
+	scale = {
+		value = zz_valyria_magic_shadow_magic_020_value_01
+		#desc = MODIFIER_DEFINITION_VALUE_ESTATE_FACTORS
+		display_mode = scaled
+	}
+}
+
+zz_valyria_magic_shadow_magic_019_modifier = {
+	icon = magic_negative
+	levy_size = -0.1
+}
+
+zz_valyria_magic_fire_magic_019_modifier = {
+	icon = magic_negative
+	supply_limit_mult = -0.01
+	development_growth_factor = -0.01
+	stacking = yes
+	scale = {
+		value = zz_valyria_magic_fire_magic_019_value_01
+		#desc = MODIFIER_DEFINITION_VALUE_ESTATE_FACTORS
+		display_mode = scaled
+	}
+}
+
+zz_valyria_magic_fire_magic_020_modifier = {
+	icon = magic_positive
+	supply_duration = 0.01
+	hostile_county_attrition = -0.002
+	stacking = yes
+	scale = {
+		value = zz_valyria_magic_fire_magic_020_value_01
+		#desc = MODIFIER_DEFINITION_VALUE_ESTATE_FACTORS
+		display_mode = scaled
+	}
+}
+
+zz_valyria_magic_air_magic_018_modifier = {
+	icon = magic_positive
+	archers_damage_mult = 0.02
+	archers_toughness_mult = 0.01
+	stacking = yes
+	scale = {
+		value = zz_valyria_magic_air_magic_018_value_01
+		#desc = MODIFIER_DEFINITION_VALUE_ESTATE_FACTORS
+		display_mode = scaled
+	}
+}
+
+zz_valyria_magic_air_magic_019_modifier = {
+	icon = magic_negative
+	health = -0.02
+	stacking = yes
+	scale = {
+		value = zz_valyria_magic_air_magic_019_value_01
+		#desc = MODIFIER_DEFINITION_VALUE_ESTATE_FACTORS
+		display_mode = scaled
+	}
+}
+
+zz_valyria_magic_air_magic_020_modifier = {
+	icon = magic_negative
+	naval_movement_speed_mult = -0.02
+	stacking = yes
+	scale = {
+		value = zz_valyria_magic_air_magic_020_value_01
+		#desc = MODIFIER_DEFINITION_VALUE_ESTATE_FACTORS
+		display_mode = scaled
+	}
+}
+
+zz_valyria_magic_water_magic_022_modifier = {
+	icon = magic_negative
+	health = -0.5
+	prowess = -3
+}
+zz_valyria_magic_water_magic_020_modifier = {
+	icon = magic_negative
+	supply_limit_mult = -0.25
+	development_growth_factor = -0.1
+}
+
+zz_valyria_magic_fire_magic_025_modifier = {
+	icon = magic_positive
+	hostile_raid_time = 0.01
+	levy_size = 0.001
+	garrison_size = 0.002
+	stacking = yes
+	scale = {
+		value = zz_valyria_magic_fire_magic_025_value_01
+		#desc = MODIFIER_DEFINITION_VALUE_ESTATE_FACTORS
+		display_mode = scaled
+	}
+}
+
+zz_valyria_magic_water_magic_025_modifier = {
+	icon = magic_positive
+	stress_gain_mult = -0.002
+	stress_loss_mult = 0.005
+	stacking = yes
+	scale = {
+		value = zz_valyria_magic_water_magic_025_value_02
+		#desc = MODIFIER_DEFINITION_VALUE_ESTATE_FACTORS
+		display_mode = scaled
+	}
+}
+
+zz_valyria_magic_air_magic_025_modifier = {
+	icon = magic_positive
+	character_travel_speed = 1
+	character_travel_safety = 0.5
+	stacking = yes
+	scale = {
+		value = zz_valyria_magic_air_magic_025_value_01
+		#desc = MODIFIER_DEFINITION_VALUE_ESTATE_FACTORS
+		display_mode = scaled
+	}
+}
+
+zz_valyria_magic_dream_magic_083_modifier = {
+	icon = magic_positive
+	county_opinion_add = 1
+	stacking = yes
+	scale = {
+		value = zz_valyria_magic_dream_magic_083_value_01
+		#desc = MODIFIER_DEFINITION_VALUE_ESTATE_FACTORS
+		display_mode = scaled
+	}
+}
+
+zz_valyria_magic_dream_magic_084_modifier = {
+	icon = magic_negative
+	county_opinion_add = -1
+	stacking = yes
+	scale = {
+		value = zz_valyria_magic_dream_magic_084_value_01
+		#desc = MODIFIER_DEFINITION_VALUE_ESTATE_FACTORS
+		display_mode = scaled
+	}
+}
+
+zz_valyria_magic_dream_magic_085_modifier = {
+	icon = magic_positive
+	monthly_county_control_growth_add = 0.01
+	stacking = yes
+	scale = {
+		value = zz_valyria_magic_dream_magic_085_value_01
+		#desc = MODIFIER_DEFINITION_VALUE_ESTATE_FACTORS
+		display_mode = scaled
+	}
+}
+
+zz_valyria_magic_dream_magic_086_modifier = {
+	icon = magic_negative
+	monthly_county_control_growth_factor = -0.01
+	monthly_county_control_decline_factor = 0.01
+	stacking = yes
+	scale = {
+		value = zz_valyria_magic_dream_magic_086_value_01
+		#desc = MODIFIER_DEFINITION_VALUE_ESTATE_FACTORS
+		display_mode = scaled
+	}
+}
+
+zz_valyria_magic_dream_magic_087_modifier = {
+	icon = magic_positive
+	development_growth_factor = 0.001
+	stacking = yes
+	scale = {
+		value = zz_valyria_magic_dream_magic_087_value_01
+		#desc = MODIFIER_DEFINITION_VALUE_ESTATE_FACTORS
+		display_mode = scaled
+	}
+}
+
+zz_valyria_magic_dream_magic_088_modifier = {
+	icon = magic_negative
+	development_growth_factor = -0.001
+	stacking = yes
+	scale = {
+		value = zz_valyria_magic_dream_magic_088_value_01
+		#desc = MODIFIER_DEFINITION_VALUE_ESTATE_FACTORS
+		display_mode = scaled
+	}
+}
+
+zz_valyria_magic_dream_magic_089_modifier = {
+	icon = magic_positive
+	development_growth = 0.01
+	stacking = yes
+	scale = {
+		value = zz_valyria_magic_dream_magic_089_value_01
+		#desc = MODIFIER_DEFINITION_VALUE_ESTATE_FACTORS
+		display_mode = scaled
+	}
+}
+
+zz_valyria_magic_dream_magic_090_modifier = {
+	icon = magic_negative
+	development_growth = -0.01
+	stacking = yes
+	scale = {
+		value = zz_valyria_magic_dream_magic_090_value_01
+		#desc = MODIFIER_DEFINITION_VALUE_ESTATE_FACTORS
+		display_mode = scaled
+	}
+}
+# Fire 027 - the Forge-Fire: the county builds faster and cheaper
+zz_valyria_magic_fire_magic_027_modifier = {
+	icon = magic_positive
+	build_speed = -0.5
+	build_gold_cost = -0.25
+}
+# Water 030 - the Fertile Flood: the waters stand on the fields
+zz_valyria_magic_water_magic_030_modifier = {
+	icon = magic_negative
+	levy_size = -0.15
+	supply_limit_mult = -0.25
+}
+
+# Dream - Mystery of Soothsaying (Longevity): added each time a vision turns aside a death, and stacks
+zz_valyria_magic_dream_magic_078_stacking_modifier = {
+	icon = health_positive
+	stacking = yes
+	life_expectancy = 5
+	health = 0.5
+}
+
+# Dream - Soothsaying (Omens of War): the commander foresaw the battle; added at its start for its length
+zz_valyria_magic_dream_magic_102_modifier_01 = {
+	icon = martial_positive
+	advantage = 4
+}
+
+zz_valyria_magic_dream_magic_102_modifier_02 = {
+	icon = martial_positive
+	advantage = 8
+}
+
+zz_valyria_magic_dream_magic_102_modifier_03 = {
+	icon = martial_positive
+	advantage = 12
+}
+
+zz_valyria_magic_dream_magic_102_modifier_04 = {
+	icon = martial_positive
+	advantage = 16
+}
+
+
+# Blood 040 - Vital Theft: the subject's loss and the caster's gain
+zz_valyria_magic_blood_magic_040_modifier = {
+	icon = magic_negative
+	health = -0.75
+}
+zz_valyria_magic_blood_magic_040_02_modifier = {
+	icon = magic_positive
+	health = 0.75
+}
+
+# Fire 032 - the Terror of Flame: dread lingers
+zz_valyria_magic_fire_magic_032_modifier = {
+	icon = magic_positive
+	dread_decay_mult = -0.5
+}

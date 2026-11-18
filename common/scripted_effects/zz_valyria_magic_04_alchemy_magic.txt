@@ -1,4 +1,5 @@
-﻿zz_valyria_magic_alchemy_magic_001_effect = {
+﻿# Spell: Alchemy 001 - Mystery of Development
+zz_valyria_magic_alchemy_magic_001_effect = {
 	random_list = {
 		75 = {
 			modifier = {
@@ -9,7 +10,7 @@
 				SPELL = $SPELL$
 			}
 			scope:target = {
-				zz_valyria_magic_apply_province_modifier_effect = {
+				zz_valyria_magic_apply_county_modifier_effect = {
 					MODIFIER = zz_valyria_magic_alchemy_magic_001_modifier
 					DURATION = 120
 					BOOSTED_DURATION = 240
@@ -25,6 +26,7 @@
 	}
 }
 
+# Spell: Alchemy 002 - Mystery of Construction
 zz_valyria_magic_alchemy_magic_002_effect = {
 	random_list = {
 		75 = {
@@ -52,6 +54,7 @@ zz_valyria_magic_alchemy_magic_002_effect = {
 	}
 }
 
+# Spell: Alchemy 003 - Mystery of Transmutation (Gold)
 zz_valyria_magic_alchemy_magic_003_effect = {
 	random_list = {
 		75 = {
@@ -101,6 +104,7 @@ zz_valyria_magic_alchemy_magic_003_effect = {
 	}
 }
 
+# Spell: Alchemy 004 - Mystery of Arms (Knights)
 zz_valyria_magic_alchemy_magic_004_effect = {
 	random_list = {
 		75 = {
@@ -154,6 +158,7 @@ zz_valyria_magic_alchemy_magic_004_effect = {
 	}
 }
 
+# Spell: Alchemy 005 - Mystery of Realm Alteration (Domain Limit)
 zz_valyria_magic_alchemy_magic_005_effect = {
 	random_list = {
 		75 = {
@@ -176,28 +181,11 @@ zz_valyria_magic_alchemy_magic_005_effect = {
 					callous = minor_stress_gain
 				}
 			}
-			if = {
-				limit = {
-					scope:option_01 ?= yes
-				}
-				scope:recipient = {
-					zz_valyria_magic_apply_character_modifier_effect = {
-						MODIFIER = zz_valyria_magic_alchemy_magic_005_modifier
-						DURATION = -1
-						BOOSTED_DURATION = -1
-					}
-				}
-			}
-			if = {
-				limit = {
-					scope:option_02 ?= yes
-				}
-				scope:recipient = {
-					zz_valyria_magic_apply_character_modifier_effect = {
-						MODIFIER = zz_valyria_magic_alchemy_magic_005_modifier_01
-						DURATION = -1
-						BOOSTED_DURATION = -1
-					}
+			scope:recipient = {
+				zz_valyria_magic_apply_character_modifier_effect = {
+					MODIFIER = zz_valyria_magic_alchemy_magic_005_modifier
+					DURATION = -1
+					BOOSTED_DURATION = -1
 				}
 			}
 			scope:recipient = {
@@ -224,6 +212,7 @@ zz_valyria_magic_alchemy_magic_005_effect = {
 	}
 }
 
+# Spell: Alchemy 006 - Mystery of Enchantment
 zz_valyria_magic_alchemy_magic_006_effect = {
 	random_list = {
 		75 = {
@@ -352,6 +341,7 @@ zz_valyria_magic_alchemy_magic_006_effect = {
 	}
 }
 
+# Spell: Alchemy 007 - Mystery of Transmutation (Piety)
 zz_valyria_magic_alchemy_magic_007_effect = {
 	random_list = {
 		75 = {
@@ -401,6 +391,7 @@ zz_valyria_magic_alchemy_magic_007_effect = {
 	}
 }
 
+# Spell: Alchemy 008 - Mystery of Transmutation (Prestige)
 zz_valyria_magic_alchemy_magic_008_effect = {
 	random_list = {
 		75 = {
@@ -450,6 +441,7 @@ zz_valyria_magic_alchemy_magic_008_effect = {
 	}
 }
 
+# Spell: Alchemy 009 - Mystery of Transmutation (Renown)
 zz_valyria_magic_alchemy_magic_009_effect = {
 	random_list = {
 		75 = {
@@ -501,6 +493,7 @@ zz_valyria_magic_alchemy_magic_009_effect = {
 	}
 }
 
+# Spell: Alchemy 010 - Mystery of Age Manipulation (Subtract)
 zz_valyria_magic_alchemy_magic_010_effect = {
 	random_list = {
 		75 = {
@@ -523,65 +516,32 @@ zz_valyria_magic_alchemy_magic_010_effect = {
 					callous = minor_stress_gain
 				}
 			}
+			# Change age by the amount chosen on the counter widget
 			if = {
 				limit = {
-					scope:option_01 ?= yes
-				}
-				if = {
-					limit = {
-						scope:recipient = {
-							OR = {
-								has_trait = immortal
-								has_trait = zz_valyrian_longevity
-							}
+					scope:recipient = {
+						OR = {
+							has_trait = immortal
+							has_trait = zz_valyrian_longevity
 						}
 					}
-					set_variable = {
-						name = immortal_effective_age
-						value = scope:recipient.effective_age
-						days = 1
-					}
-					change_variable = {
-						name = immortal_effective_age
-						subtract = 1
-					}
-					scope:recipient = {
-						set_immortal_age = root.var:immortal_effective_age
-					}
 				}
-				else = {
-					scope:recipient = {
-						change_age = -1
-					}
+				set_variable = {
+					name = immortal_effective_age
+					value = scope:recipient.effective_age
+					days = 1
+				}
+				change_variable = {
+					name = immortal_effective_age
+					add = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value_03
+				}
+				scope:recipient = {
+					set_immortal_age = root.var:immortal_effective_age
 				}
 			}
 			else = {
-				if = {
-					limit = {
-						scope:recipient = {
-							OR = {
-								has_trait = immortal
-								has_trait = zz_valyrian_longevity
-							}
-						}
-					}
-					set_variable = {
-						name = immortal_effective_age
-						value = scope:recipient.effective_age
-						days = 1
-					}
-					change_variable = {
-						name = immortal_effective_age
-						subtract = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value_01
-					}
-					scope:recipient = {
-						set_immortal_age = root.var:immortal_effective_age
-					}
-				}
-				else = {
-					scope:recipient = {
-						change_age = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value_02
-					}
+				scope:recipient = {
+					change_age = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value_03
 				}
 			}
 			scope:recipient = {
@@ -608,6 +568,7 @@ zz_valyria_magic_alchemy_magic_010_effect = {
 	}
 }
 
+# Spell: Alchemy 011 - Mystery of Age Manipulation (Addition)
 zz_valyria_magic_alchemy_magic_011_effect = {
 	random_list = {
 		75 = {
@@ -630,80 +591,35 @@ zz_valyria_magic_alchemy_magic_011_effect = {
 					callous = minor_stress_gain
 				}
 			}
+			# Change age by the amount chosen on the counter widget
 			if = {
 				limit = {
-					scope:option_01 ?= yes
-				}
-				if = {
-					limit = {
-						scope:recipient = {
-							OR = {
-								has_trait = immortal
-								has_trait = zz_valyrian_longevity
-							}
+					scope:recipient = {
+						OR = {
+							has_trait = immortal
+							has_trait = zz_valyrian_longevity
 						}
 					}
-					set_variable = {
-						name = immortal_effective_age
-						value = scope:recipient.effective_age
-						days = 1
-					}
-					change_variable = {
-						name = immortal_effective_age
-						add = 1
-					}
-					scope:recipient = {
-						set_immortal_age = root.var:immortal_effective_age
-					}
 				}
-				else = {
-					scope:recipient = {
-						change_age = 1
-					}
+				set_variable = {
+					name = immortal_effective_age
+					value = scope:recipient.effective_age
+					days = 1
+				}
+				change_variable = {
+					name = immortal_effective_age
+					add = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value_02
+				}
+				scope:recipient = {
+					set_immortal_age = root.var:immortal_effective_age
 				}
 			}
 			else = {
-				if = {
-					limit = {
-						scope:recipient = {
-							OR = {
-								has_trait = immortal
-								has_trait = zz_valyrian_longevity
-							}
-						}
-					}
-					set_variable = {
-						name = immortal_effective_age
-						value = scope:recipient.effective_age
-						days = 1
-					}
-					change_variable = {
-						name = immortal_effective_age
-						add = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value_01
-					}
-					scope:recipient = {
-						set_immortal_age = root.var:immortal_effective_age
-					}
-				}
-				else = {
-					scope:recipient = {
-						change_age = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value_01
-					}
+				scope:recipient = {
+					change_age = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value_02
 				}
 			}
 			scope:recipient = {
-				if = {
-					limit = {
-						NOT = {
-							scope:actor = scope:recipient
-						}
-					}
-					add_opinion = {
-						modifier = grateful_opinion
-						target = scope:actor
-						opinion = 70
-					}
-				}
 			}
 		}
 		25 = {
@@ -715,6 +631,7 @@ zz_valyria_magic_alchemy_magic_011_effect = {
 	}
 }
 
+# Spell: Alchemy 012 - Mystery of Arms (Knights Efficiency)
 zz_valyria_magic_alchemy_magic_012_effect = {
 	random_list = {
 		75 = {
@@ -768,6 +685,7 @@ zz_valyria_magic_alchemy_magic_012_effect = {
 	}
 }
 
+# Spell: Alchemy 013 - Mystery of Arms (MAA Add)
 zz_valyria_magic_alchemy_magic_013_effect = {
 	random_list = {
 		75 = {
@@ -821,6 +739,7 @@ zz_valyria_magic_alchemy_magic_013_effect = {
 	}
 }
 
+# Spell: Alchemy 014 - Mystery of Arms (MAA Size)
 zz_valyria_magic_alchemy_magic_014_effect = {
 	random_list = {
 		75 = {
@@ -874,6 +793,7 @@ zz_valyria_magic_alchemy_magic_014_effect = {
 	}
 }
 
+# Spell: Alchemy 015 - Mystery of Arms (Title MAA Add)
 zz_valyria_magic_alchemy_magic_015_effect = {
 	random_list = {
 		75 = {
@@ -927,6 +847,7 @@ zz_valyria_magic_alchemy_magic_015_effect = {
 	}
 }
 
+# Spell: Alchemy 016 - Mystery of Arms (Title MAA Size)
 zz_valyria_magic_alchemy_magic_016_effect = {
 	random_list = {
 		75 = {
@@ -980,6 +901,7 @@ zz_valyria_magic_alchemy_magic_016_effect = {
 	}
 }
 
+# Spell: Alchemy 017 - Mystery of Transmutative Assault
 zz_valyria_magic_alchemy_magic_017_effect = {
 	random_list = {
 		75 = {
@@ -997,16 +919,33 @@ zz_valyria_magic_alchemy_magic_017_effect = {
 					add_character_modifier = duel_edge_debuff_02_modifier
 				}
 			}
-			zz_configure_start_magic_combat_effect = {
-				SC_INITIATOR = scope:secondary_recipient
-				SC_ATTACKER = scope:secondary_recipient
-				SC_DEFENDER = scope:recipient
-				FATALITY = possible
-				FIXED = no
-				LOCALE = tavern
-				OUTPUT_EVENT = jason_locale_events.201
-				INVALIDATION_EVENT = single_combat.1006
-				MAGIC = alchemy
+			# The first event option spares the target; otherwise losing the combat can be fatal
+			if = {
+				limit = { scope:option_01 ?= yes }
+				zz_configure_start_magic_combat_effect = {
+					SC_INITIATOR = scope:secondary_recipient
+					SC_ATTACKER = scope:secondary_recipient
+					SC_DEFENDER = scope:recipient
+					FATALITY = no
+					FIXED = no
+					LOCALE = tavern
+					OUTPUT_EVENT = jason_locale_events.201
+					INVALIDATION_EVENT = single_combat.1006
+					MAGIC = alchemy
+				}
+			}
+			else = {
+				zz_configure_start_magic_combat_effect = {
+					SC_INITIATOR = scope:secondary_recipient
+					SC_ATTACKER = scope:secondary_recipient
+					SC_DEFENDER = scope:recipient
+					FATALITY = possible
+					FIXED = no
+					LOCALE = tavern
+					OUTPUT_EVENT = jason_locale_events.201
+					INVALIDATION_EVENT = single_combat.1006
+					MAGIC = alchemy
+				}
 			}
 		}
 		25 = {
@@ -1018,6 +957,7 @@ zz_valyria_magic_alchemy_magic_017_effect = {
 	}
 }
 
+# Spell: Alchemy 018 - Mystery of Transmutation (Influence)
 zz_valyria_magic_alchemy_magic_018_effect = {
 	random_list = {
 		75 = {
@@ -1067,6 +1007,7 @@ zz_valyria_magic_alchemy_magic_018_effect = {
 	}
 }
 
+# Spell: Alchemy 019 - Mystery of Transmutation (Treasury)
 zz_valyria_magic_alchemy_magic_019_effect = {
 	random_list = {
 		75 = {
@@ -1105,6 +1046,781 @@ zz_valyria_magic_alchemy_magic_019_effect = {
 						opinion = 70
 					}
 				}
+			}
+		}
+		25 = {
+			zz_valyria_magic_spell_failure_interface = {
+				SPELLSCHOOL = $SPELLSCHOOL$
+				SPELL = $SPELL$
+			}
+		}
+	}
+}
+
+# Spell: Alchemy 020 - Mystery of Realm Alteration (Vassal Limit)
+zz_valyria_magic_alchemy_magic_020_effect = {
+	random_list = {
+		75 = {
+			modifier = {
+				add = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value
+			}
+			zz_valyria_magic_spell_success_interface = {
+				SPELLSCHOOL = $SPELLSCHOOL$
+				SPELL = $SPELL$
+			}
+			if = {
+				limit = {
+					NOT = {
+						scope:actor = scope:recipient
+					}
+				}
+				stress_impact = {
+					compassionate = medium_stress_impact_loss
+					sadistic = minor_stress_gain
+					callous = minor_stress_gain
+				}
+			}
+			
+			scope:recipient = {
+				zz_valyria_magic_apply_character_modifier_effect = {
+					MODIFIER = zz_valyria_magic_alchemy_magic_020_modifier
+					DURATION = -1
+					BOOSTED_DURATION = -1
+				}
+			}
+			scope:recipient = {
+				if = {
+					limit = {
+						NOT = {
+							scope:actor = scope:recipient
+						}
+					}
+					add_opinion = {
+						modifier = grateful_opinion
+						target = scope:actor
+						opinion = 70
+					}
+				}
+			}
+		}
+		25 = {
+			zz_valyria_magic_spell_failure_interface = {
+				SPELLSCHOOL = $SPELLSCHOOL$
+				SPELL = $SPELL$
+			}
+		}
+	}
+}
+
+# Spell: Alchemy 021 - Mystery of Transmute Homunculus
+zz_valyria_magic_alchemy_magic_021_effect = { 
+	random_list = { 
+		50 = {
+			modifier = { 
+				add = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value 
+			}
+			zz_valyria_magic_spell_success_interface = { SPELLSCHOOL = $SPELLSCHOOL$ SPELL = $SPELL$}
+			if = { 
+				limit = {
+					scope:option ?= flag:alchemy_magic_clone_01
+				}
+				create_character = {
+					age = 0
+					gender = male
+					gender_female_chance = {
+						value = 0
+						if = {
+							limit = { var:zz_valyria_selected_character = { is_female = yes } }
+							add = 100
+						}
+					}
+					template_character = scope:target_char
+		
+		
+					employer = scope:actor 
+					#location = scope:actor.location
+		
+					random_traits = no
+		
+					#faith = var:zz_valyria_selected_character.faith
+					#culture = var:zz_valyria_selected_character.culture
+					dynasty_house = scope:target_char.house
+		
+					save_scope_as = character_clone 
+		
+					after_creation = {
+						copy_inheritable_appearance_from = scope:target_char
+						copy_traits = scope:target_char
+						change_first_name = { template_character = scope:target_char }
+						if = {
+							limit = {
+								scope:target_char = {
+									is_male = yes 
+								}
+								
+							}
+							set_father = scope:target_char
+						}
+						remove_trait = dragonrider
+						remove_trait = nightswatch
+						remove_trait = pregnant
+						remove_trait = infertile
+						remove_trait = zz_magister
+						remove_trait = starwalker
+					}
+				}
+			}
+			else_if = { 
+				limit = {
+					scope:option ?= flag:alchemy_magic_clone_02
+				}
+				create_character = {
+					age = 0
+					opposite_gender = scope:target_char
+					template_character = scope:target_char
+		
+		
+					employer = scope:actor 
+					#location = scope:actor.location
+		
+					random_traits = no
+		
+					#faith = var:zz_valyria_selected_character.faith
+					#culture = var:zz_valyria_selected_character.culture
+					dynasty_house = scope:target_char.house
+		
+					save_scope_as = character_clone 
+		
+					after_creation = {
+						copy_inheritable_appearance_from = scope:target_char
+						copy_traits = scope:target_char
+						change_first_name = { template_character = scope:target_char }
+						if = {
+							limit = {
+								scope:target_char = {
+									is_male = yes 
+								}
+								
+							}
+							set_father = scope:target_char
+						}
+						else = {
+							set_mother = scope:target_char
+						}
+						remove_trait = dragonrider
+						remove_trait = nightswatch
+						remove_trait = pregnant
+						remove_trait = infertile
+					}
+				}
+			}
+			scope:target_char = {
+				save_scope_as = zz_magic_master
+			}
+			scope:character_clone ?= {
+				save_scope_as = zz_magic_learner
+			}
+			
+			trigger_event = zz_valyria_magic_blood_magic.00502 
+		}
+		25 = {
+			zz_valyria_magic_spell_failure_interface = { SPELLSCHOOL = $SPELLSCHOOL$ SPELL = $SPELL$}
+		}
+	}
+	
+}
+
+# Spell: Alchemy 027 - Mystery of Transmutation (Valyrian Steel)
+zz_valyria_magic_alchemy_magic_027_effect = {
+	random_list = {
+		75 = {
+			modifier = {
+				add = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value
+			}
+			zz_valyria_magic_spell_success_interface = {
+				SPELLSCHOOL = $SPELLSCHOOL$
+				SPELL = $SPELL$
+			}
+			scope:recipient = {
+				while = {
+					count = zz_valyria_magic_alchemy_magic_027_value_01
+					zz_valyria_create_artifact_vs_ingot_effect = { OWNER = scope:recipient }
+				}
+				if = {
+					limit = {
+						NOT = {
+							scope:actor = scope:recipient
+						}
+					}
+					add_opinion = {
+						modifier = grateful_opinion
+						target = scope:actor
+						opinion = 70
+					}
+				}
+			}
+		}
+		25 = {
+			zz_valyria_magic_spell_failure_interface = {
+				SPELLSCHOOL = $SPELLSCHOOL$
+				SPELL = $SPELL$
+			}
+		}
+	}
+}
+
+# Spell: Alchemy 028 - Mystery of Bronze Sentinels
+zz_valyria_magic_alchemy_magic_028_effect = {
+	random_list = {
+		75 = {
+			modifier = {
+				add = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value
+			}
+			zz_valyria_magic_spell_success_interface = {
+				SPELLSCHOOL = $SPELLSCHOOL$
+				SPELL = $SPELL$
+			}
+			scope:recipient = {
+				spawn_army = {
+					men_at_arms = {
+						type = zz_bronze_sentinels
+						stacks = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value_01
+					}
+					location = scope:recipient.location
+					uses_supply = no
+					name = "zz_valyria_bronze_host"
+				}
+			}
+		}
+		25 = {
+			zz_valyria_magic_spell_failure_interface = {
+				SPELLSCHOOL = $SPELLSCHOOL$
+				SPELL = $SPELL$
+			}
+		}
+	}
+}
+
+# Spell: Alchemy 029 - Mystery of Iron Colossi
+zz_valyria_magic_alchemy_magic_029_effect = {
+	random_list = {
+		75 = {
+			modifier = {
+				add = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value
+			}
+			zz_valyria_magic_spell_success_interface = {
+				SPELLSCHOOL = $SPELLSCHOOL$
+				SPELL = $SPELL$
+			}
+			scope:recipient = {
+				spawn_army = {
+					men_at_arms = {
+						type = zz_iron_colossi
+						stacks = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value_01
+					}
+					location = scope:recipient.location
+					uses_supply = no
+					name = "zz_valyria_iron_host"
+				}
+			}
+		}
+		25 = {
+			zz_valyria_magic_spell_failure_interface = {
+				SPELLSCHOOL = $SPELLSCHOOL$
+				SPELL = $SPELL$
+			}
+		}
+	}
+}
+
+# Spell: Alchemy 030 - Mystery of Alchemical Purgation
+zz_valyria_magic_alchemy_magic_030_effect = {
+	random_list = {
+		75 = {
+			modifier = {
+				add = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value
+			}
+			zz_valyria_magic_spell_success_interface = {
+				SPELLSCHOOL = $SPELLSCHOOL$
+				SPELL = $SPELL$
+			}
+			scope:recipient = {
+				if = {
+					limit = {
+						has_variable = zz_miscast_count
+					}
+					change_variable = {
+						name = zz_miscast_count
+						subtract = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value_01
+					}
+				}
+				if = {
+					limit = {
+						NOT = {
+							scope:actor = scope:recipient
+						}
+					}
+					add_opinion = {
+						modifier = grateful_opinion
+						target = scope:actor
+						opinion = 70
+					}
+				}
+			}
+		}
+		25 = {
+			zz_valyria_magic_spell_failure_interface = {
+				SPELLSCHOOL = $SPELLSCHOOL$
+				SPELL = $SPELL$
+			}
+		}
+	}
+}
+
+# Spell: Alchemy 031 - Mystery of Alchemical Tempering
+zz_valyria_magic_alchemy_magic_031_effect = {
+	random_list = {
+		75 = {
+			modifier = {
+				add = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value
+			}
+			zz_valyria_magic_spell_success_interface = {
+				SPELLSCHOOL = $SPELLSCHOOL$
+				SPELL = $SPELL$
+			}
+			scope:recipient = {
+				if = {
+					limit = {
+						has_variable = zz_miscast_protection_count
+					}
+					change_variable = {
+						name = zz_miscast_protection_count
+						add = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value_01
+					}
+				}
+				else = {
+					set_variable = {
+						name = zz_miscast_protection_count
+						value = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value_01
+					}
+				}
+				if = {
+					limit = {
+						NOT = {
+							scope:actor = scope:recipient
+						}
+					}
+					add_opinion = {
+						modifier = grateful_opinion
+						target = scope:actor
+						opinion = 70
+					}
+				}
+			}
+		}
+		25 = {
+			zz_valyria_magic_spell_failure_interface = {
+				SPELLSCHOOL = $SPELLSCHOOL$
+				SPELL = $SPELL$
+			}
+		}
+	}
+}
+
+# Spell: Alchemy 032 - Mystery of Inner Transmutation (Diplomacy)
+# Permanently raises or lowers diplomacy by the amount chosen on the counter widget, within the spell's power; full power when cast without the widget
+zz_valyria_magic_alchemy_magic_032_effect = {
+	random_list = {
+		75 = {
+			modifier = {
+				add = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value
+			}
+			zz_valyria_magic_spell_success_interface = {
+				SPELLSCHOOL = $SPELLSCHOOL$
+				SPELL = $SPELL$
+			}
+			# Change diplomacy by the amount chosen on the counter widget
+			scope:recipient = {
+				if = {
+					limit = {
+						NOT = { zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value_03 = 0 }
+					}
+					add_diplomacy_skill = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value_03
+				}
+				if = {
+					limit = {
+						zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value_03 > 0
+						NOT = { scope:actor = scope:recipient }
+					}
+					add_opinion = {
+						modifier = grateful_opinion
+						target = scope:actor
+						opinion = 50
+					}
+				}
+			}
+		}
+		25 = {
+			zz_valyria_magic_spell_failure_interface = {
+				SPELLSCHOOL = $SPELLSCHOOL$
+				SPELL = $SPELL$
+			}
+		}
+	}
+}
+
+# Spell: Alchemy 033 - Mystery of Inner Transmutation (Martial)
+# Permanently raises or lowers martial by the amount chosen on the counter widget, within the spell's power; full power when cast without the widget
+zz_valyria_magic_alchemy_magic_033_effect = {
+	random_list = {
+		75 = {
+			modifier = {
+				add = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value
+			}
+			zz_valyria_magic_spell_success_interface = {
+				SPELLSCHOOL = $SPELLSCHOOL$
+				SPELL = $SPELL$
+			}
+			# Change martial by the amount chosen on the counter widget
+			scope:recipient = {
+				if = {
+					limit = {
+						NOT = { zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value_03 = 0 }
+					}
+					add_martial_skill = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value_03
+				}
+				if = {
+					limit = {
+						zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value_03 > 0
+						NOT = { scope:actor = scope:recipient }
+					}
+					add_opinion = {
+						modifier = grateful_opinion
+						target = scope:actor
+						opinion = 50
+					}
+				}
+			}
+		}
+		25 = {
+			zz_valyria_magic_spell_failure_interface = {
+				SPELLSCHOOL = $SPELLSCHOOL$
+				SPELL = $SPELL$
+			}
+		}
+	}
+}
+
+# Spell: Alchemy 034 - Mystery of Inner Transmutation (Stewardship)
+# Permanently raises or lowers stewardship by the amount chosen on the counter widget, within the spell's power; full power when cast without the widget
+zz_valyria_magic_alchemy_magic_034_effect = {
+	random_list = {
+		75 = {
+			modifier = {
+				add = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value
+			}
+			zz_valyria_magic_spell_success_interface = {
+				SPELLSCHOOL = $SPELLSCHOOL$
+				SPELL = $SPELL$
+			}
+			# Change stewardship by the amount chosen on the counter widget
+			scope:recipient = {
+				if = {
+					limit = {
+						NOT = { zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value_03 = 0 }
+					}
+					add_stewardship_skill = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value_03
+				}
+				if = {
+					limit = {
+						zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value_03 > 0
+						NOT = { scope:actor = scope:recipient }
+					}
+					add_opinion = {
+						modifier = grateful_opinion
+						target = scope:actor
+						opinion = 50
+					}
+				}
+			}
+		}
+		25 = {
+			zz_valyria_magic_spell_failure_interface = {
+				SPELLSCHOOL = $SPELLSCHOOL$
+				SPELL = $SPELL$
+			}
+		}
+	}
+}
+
+# Spell: Alchemy 035 - Mystery of Inner Transmutation (Intrigue)
+# Permanently raises or lowers intrigue by the amount chosen on the counter widget, within the spell's power; full power when cast without the widget
+zz_valyria_magic_alchemy_magic_035_effect = {
+	random_list = {
+		75 = {
+			modifier = {
+				add = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value
+			}
+			zz_valyria_magic_spell_success_interface = {
+				SPELLSCHOOL = $SPELLSCHOOL$
+				SPELL = $SPELL$
+			}
+			# Change intrigue by the amount chosen on the counter widget
+			scope:recipient = {
+				if = {
+					limit = {
+						NOT = { zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value_03 = 0 }
+					}
+					add_intrigue_skill = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value_03
+				}
+				if = {
+					limit = {
+						zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value_03 > 0
+						NOT = { scope:actor = scope:recipient }
+					}
+					add_opinion = {
+						modifier = grateful_opinion
+						target = scope:actor
+						opinion = 50
+					}
+				}
+			}
+		}
+		25 = {
+			zz_valyria_magic_spell_failure_interface = {
+				SPELLSCHOOL = $SPELLSCHOOL$
+				SPELL = $SPELL$
+			}
+		}
+	}
+}
+
+# Spell: Alchemy 036 - Mystery of Inner Transmutation (Learning)
+# Permanently raises or lowers learning by the amount chosen on the counter widget, within the spell's power; full power when cast without the widget
+zz_valyria_magic_alchemy_magic_036_effect = {
+	random_list = {
+		75 = {
+			modifier = {
+				add = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value
+			}
+			zz_valyria_magic_spell_success_interface = {
+				SPELLSCHOOL = $SPELLSCHOOL$
+				SPELL = $SPELL$
+			}
+			# Change learning by the amount chosen on the counter widget
+			scope:recipient = {
+				if = {
+					limit = {
+						NOT = { zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value_03 = 0 }
+					}
+					add_learning_skill = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value_03
+				}
+				if = {
+					limit = {
+						zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value_03 > 0
+						NOT = { scope:actor = scope:recipient }
+					}
+					add_opinion = {
+						modifier = grateful_opinion
+						target = scope:actor
+						opinion = 50
+					}
+				}
+			}
+		}
+		25 = {
+			zz_valyria_magic_spell_failure_interface = {
+				SPELLSCHOOL = $SPELLSCHOOL$
+				SPELL = $SPELL$
+			}
+		}
+	}
+}
+
+# Spell: Alchemy 037 - Mystery of Inner Transmutation (Prowess)
+# Permanently raises or lowers prowess by the amount chosen on the counter widget, within the spell's power; full power when cast without the widget
+zz_valyria_magic_alchemy_magic_037_effect = {
+	random_list = {
+		75 = {
+			modifier = {
+				add = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value
+			}
+			zz_valyria_magic_spell_success_interface = {
+				SPELLSCHOOL = $SPELLSCHOOL$
+				SPELL = $SPELL$
+			}
+			# Change prowess by the amount chosen on the counter widget
+			scope:recipient = {
+				if = {
+					limit = {
+						NOT = { zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value_03 = 0 }
+					}
+					add_prowess_skill = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value_03
+				}
+				if = {
+					limit = {
+						zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value_03 > 0
+						NOT = { scope:actor = scope:recipient }
+					}
+					add_opinion = {
+						modifier = grateful_opinion
+						target = scope:actor
+						opinion = 50
+					}
+				}
+			}
+		}
+		25 = {
+			zz_valyria_magic_spell_failure_interface = {
+				SPELLSCHOOL = $SPELLSCHOOL$
+				SPELL = $SPELL$
+			}
+		}
+	}
+}
+
+# Spell: Alchemy 024 - Mystery of Unmaking (Building to Gold)
+# A random building in the chosen county is transmuted back into the wealth it was made from: it is destroyed or
+# downgraded, and the county's holder, the subject, receives gold scaled to the caster's skill. Nothing is paid if no building is found
+zz_valyria_magic_alchemy_magic_024_effect = {
+	random_list = {
+		75 = {
+			modifier = {
+				add = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value
+			}
+			zz_valyria_magic_spell_success_interface = {
+				SPELLSCHOOL = $SPELLSCHOOL$
+				SPELL = $SPELL$
+			}
+			scope:target = {
+				random_county_province = {
+					limit = { has_holding = yes }
+					destroy_random_building_variable_effect = yes
+					if = {
+						limit = { has_variable = destroyed_building_variable }
+						destroy_random_building_effect = yes
+						scope:recipient = {
+							add_gold = zz_valyria_magic_alchemy_magic_024_value_01
+						}
+					}
+				}
+			}
+		}
+		25 = {
+			zz_valyria_magic_spell_failure_interface = {
+				SPELLSCHOOL = $SPELLSCHOOL$
+				SPELL = $SPELL$
+			}
+		}
+	}
+}
+
+# Spell: Alchemy 026 - Mystery of Fatal Transmutation (Strike Army)
+# Soldiers of the chosen army turn to base metal and gold where they stand (Moderate damage). The commander who ordered the
+# casting collects part of the gold, worked out from the troops lost, before the army is depleted
+zz_valyria_magic_alchemy_magic_026_effect = {
+	random_list = {
+		75 = {
+			modifier = {
+				add = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value
+			}
+			zz_valyria_magic_spell_success_interface = {
+				SPELLSCHOOL = $SPELLSCHOOL$
+				SPELL = $SPELL$
+			}
+			scope:target = {
+				save_scope_value_as = {
+					name = zz_transmuted_gold
+					value = zz_valyria_magic_alchemy_magic_026_value_02
+				}
+				zz_valyria_change_army_troops_effect = { AMOUNT = zz_valyria_magic_alchemy_magic_026_value_01 }
+			}
+			scope:actor = {
+				add_gold = scope:zz_transmuted_gold
+			}
+		}
+		25 = {
+			zz_valyria_magic_spell_failure_interface = {
+				SPELLSCHOOL = $SPELLSCHOOL$
+				SPELL = $SPELL$
+			}
+		}
+	}
+}
+
+# Spell: Alchemy 025 - Mystery of Potion Making (Brew Potion)
+# Brews the chosen potion for the subject, with a strength set by the caster's Alchemy skill
+zz_valyria_magic_alchemy_magic_025_effect = {
+	random_list = {
+		75 = {
+			modifier = {
+				add = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value
+			}
+			zz_valyria_magic_spell_success_interface = {
+				SPELLSCHOOL = $SPELLSCHOOL$
+				SPELL = $SPELL$
+			}
+			scope:secondary_recipient = { zz_valyria_save_potion_strength_effect = yes }
+			scope:recipient = {
+				switch = {
+					trigger = scope:option
+					flag:elixir_longevity = { zz_valyria_create_potion_effect = { EFFECT = elixir_longevity } }
+					flag:elixir_fertility = { zz_valyria_create_potion_effect = { EFFECT = elixir_fertility } }
+					flag:draught_strength = { zz_valyria_create_potion_effect = { EFFECT = draught_strength } }
+					flag:draught_clarity = { zz_valyria_create_potion_effect = { EFFECT = draught_clarity } }
+					flag:draught_calm = { zz_valyria_create_potion_effect = { EFFECT = draught_calm } }
+					flag:draught_warding = { zz_valyria_create_potion_effect = { EFFECT = draught_warding } }
+					flag:potion_healing = { zz_valyria_create_potion_effect = { EFFECT = potion_healing } }
+					flag:potion_purging = { zz_valyria_create_potion_effect = { EFFECT = potion_purging } }
+					flag:potion_restoring = { zz_valyria_create_potion_effect = { EFFECT = potion_restoring } }
+					flag:tonic_power = { zz_valyria_create_potion_effect = { EFFECT = tonic_power } }
+				}
+			}
+		}
+		25 = {
+			zz_valyria_magic_spell_failure_interface = {
+				SPELLSCHOOL = $SPELLSCHOOL$
+				SPELL = $SPELL$
+			}
+		}
+	}
+}
+
+# Spell: Alchemy 038 - Mystery of Transmutation (Development)
+# Raises the chosen county's development by 1 to 5, growing with Alchemy.
+zz_valyria_magic_alchemy_magic_038_effect = {
+	random_list = {
+		75 = {
+			modifier = {
+				add = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value
+			}
+			zz_valyria_magic_spell_success_interface = {
+				SPELLSCHOOL = $SPELLSCHOOL$
+				SPELL = $SPELL$
+			}
+			scope:target = {
+				change_development_level = zz_valyria_magic_alchemy_magic_038_value_01
+			}
+		}
+		25 = {
+			zz_valyria_magic_spell_failure_interface = {
+				SPELLSCHOOL = $SPELLSCHOOL$
+				SPELL = $SPELL$
+			}
+		}
+	}
+}
+
+# Spell: Alchemy 039 - Mystery of Quicksilver Skin (Single Combat). Its work is done in single combat (combat_move_zz_quicksilver_skin_effect).
+zz_valyria_magic_alchemy_magic_039_effect = {
+	random_list = {
+		75 = {
+			modifier = {
+				add = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value
+			}
+			zz_valyria_magic_spell_success_interface = {
+				SPELLSCHOOL = $SPELLSCHOOL$
+				SPELL = $SPELL$
 			}
 		}
 		25 = {

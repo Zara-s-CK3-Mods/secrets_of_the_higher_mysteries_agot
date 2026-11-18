@@ -59,6 +59,9 @@ grant_titles_interaction = {
 			scope:recipient = { has_trait = silent_sister }
 		}
 
+		#AGOT Added, First Ranger shouldn't grant titles
+		NOT = { scope:actor = title:d_nw_landless_first_ranger.holder }
+
 		#AGOT Added, NW should only grant land to NW, and non-NW shouldn't grant land to NW
 		trigger_if = {
 			limit = {
@@ -76,6 +79,9 @@ grant_titles_interaction = {
 				scope:recipient = { has_trait = nightswatch }
 			}
 		}
+
+		#AGOT Added, Norvos High Priest
+		prohibit_figurehead_for_norvos_ceremonial_priest_trigger = { RECIPIENT = scope:recipient }
 	}
 	
 	is_valid_showing_failures_only = {
@@ -371,6 +377,17 @@ grant_titles_interaction = {
 			}
 		}
 
+		#AGOT Added
+		trigger_if = {
+			limit = {
+				scope:target.tier = tier_county
+			}
+			scope:target = {
+				NOT = {
+					title_province ?= { has_building = ruin_01 }
+				}
+			}
+		}
 
 		#AGOT Added
 		trigger_if = {

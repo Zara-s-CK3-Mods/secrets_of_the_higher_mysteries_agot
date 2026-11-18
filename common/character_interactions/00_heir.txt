@@ -1,7 +1,9 @@
 ﻿
-#Set one of your children as heir
-#This interaction is referenced in code! If it's renamed you have to ping a coder
 
+
+
+# Set one of your children as heir
+#This interaction is referenced in code! If it's renamed you have to ping a coder
 designate_heir_interaction = {
 	icon = heir
 
@@ -42,7 +44,7 @@ designate_heir_interaction = {
 		#AGOT Added, none of these people are eligible heirs
 		trigger_if = {
 			limit = { scope:actor = { has_trait = zz_magister }}
-			has_trait = zz_magister
+			scope:recipient = { has_trait = zz_magister }
 		}
 		NOR = {
 			scope:recipient = { has_trait = kingsguard }

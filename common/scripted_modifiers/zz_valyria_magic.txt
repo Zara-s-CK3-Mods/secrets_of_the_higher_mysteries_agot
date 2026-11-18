@@ -1,13 +1,13 @@
 ﻿valryia_study_magic_scheme_modifier = {
 	modifier = {
 		add = 10
-		desc = "SCHEME_DRAGON_BASE"
+		desc = "SCHEME_MAGIC_EDUCATION"
 	}
 	#Language
 	modifier = {
 		add = dragon_scheme_base_common_language_value
-		desc = YOU_SPEAK_THE_LANGUAGE
-		scope:owner = { knows_language_of_culture = scope:target.culture }
+		desc = zz_scheme_knows_study_language
+		scope:owner = { knows_language = language_agot_valyrian }
 	}
 
 	# Taught Dragon Lore

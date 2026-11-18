@@ -16,7 +16,36 @@ zz_valyria_magic_dream_magic_prophecy_task.0001 = {
 zz_valyria_magic_dream_magic_prophecy_task.0002 = {
 	type = character_event
 	title = zz_valyria_magic_dream_magic_prophecy_task.0002.t
-	desc = zz_valyria_magic_dream_magic_prophecy_task.0002.desc
+	desc = {
+		# Event flavour variants
+		# Prophecy flavour variants
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.3
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.4
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.5
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.6
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.gold.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.gold.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.gold.3
+		}
+		desc = zz_valyria_magic_dream_magic_prophecy_task.0002.desc
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.3
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.4
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.5
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.6
+		}
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.0002.desc.outro
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.patience.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.patience.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.patience.3
+		}
+	}
 	theme = learning
 	left_portrait = {
 		character = root
@@ -89,14 +118,24 @@ zz_valyria_magic_dream_magic_prophecy_task.0003 = {
 				desc = zz_valyria_magic_dream_magic_prophecy_task.0003.desc.resolution_type.secondary_skill
 			}
 		}
-		triggered_desc = {
-			trigger = {
-				NOR = {
-					scope:resolution_type = flag:left_sacrifice
-					scope:resolution_type = flag:camp_purpose
-				}
+		# Prophecy flavour variants
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.find.gold.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.find.gold.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.find.gold.3
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:secondary_recipient }
+				desc = zz_valyria_magic_dream_magic_prophecy_task.desc.prophet.1
 			}
+		}
+		# Event flavour variants
+		random_valid = {
 			desc = zz_valyria_magic_dream_magic_prophecy_task.0003.desc.outro
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.success_outro.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.success_outro.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.success_outro.3
 		}
 	}
 	theme = learning
@@ -130,14 +169,17 @@ zz_valyria_magic_dream_magic_prophecy_task.0004 = {
 				desc = zz_valyria_magic_dream_magic_prophecy_task.0004.desc.resolution_type.secondary_skill
 			}
 		}
-		triggered_desc = {
-			trigger = {
-				NOR = {
-					scope:resolution_type = flag:left_sacrifice
-					scope:resolution_type = flag:camp_purpose
-				}
-			}
+		# Prophecy flavour variants
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.miss.gold.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.miss.gold.2
+		}
+		# Event flavour variants
+		random_valid = {
 			desc = zz_valyria_magic_dream_magic_prophecy_task.0004.desc.outro
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.failure_outro.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.failure_outro.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.failure_outro.3
 		}
 	}
 	theme = learning
@@ -168,7 +210,36 @@ zz_valyria_magic_dream_magic_prophecy_task.0005 = {
 zz_valyria_magic_dream_magic_prophecy_task.0006 = {
 	type = character_event
 	title = zz_valyria_magic_dream_magic_prophecy_task.0006.t
-	desc = zz_valyria_magic_dream_magic_prophecy_task.0006.desc
+	desc = {
+		# Event flavour variants
+		# Prophecy flavour variants
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.3
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.4
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.5
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.6
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.relic.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.relic.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.relic.3
+		}
+		desc = zz_valyria_magic_dream_magic_prophecy_task.0006.desc
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.3
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.4
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.5
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.6
+		}
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.0006.desc.outro
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.patience.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.patience.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.patience.3
+		}
+	}
 	theme = learning
 	left_portrait = {
 		character = root
@@ -241,14 +312,24 @@ zz_valyria_magic_dream_magic_prophecy_task.0007 = {
 				desc = zz_valyria_magic_dream_magic_prophecy_task.0007.desc.resolution_type.secondary_skill
 			}
 		}
-		triggered_desc = {
-			trigger = {
-				NOR = {
-					scope:resolution_type = flag:left_sacrifice
-					scope:resolution_type = flag:camp_purpose
-				}
+		# Prophecy flavour variants
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.find.relic.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.find.relic.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.find.relic.3
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:secondary_recipient }
+				desc = zz_valyria_magic_dream_magic_prophecy_task.desc.prophet.1
 			}
+		}
+		# Event flavour variants
+		random_valid = {
 			desc = zz_valyria_magic_dream_magic_prophecy_task.0007.desc.outro
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.success_outro.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.success_outro.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.success_outro.3
 		}
 	}
 	theme = learning
@@ -284,14 +365,17 @@ zz_valyria_magic_dream_magic_prophecy_task.0008 = {
 				desc = zz_valyria_magic_dream_magic_prophecy_task.0008.desc.resolution_type.secondary_skill
 			}
 		}
-		triggered_desc = {
-			trigger = {
-				NOR = {
-					scope:resolution_type = flag:left_sacrifice
-					scope:resolution_type = flag:camp_purpose
-				}
-			}
+		# Prophecy flavour variants
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.miss.relic.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.miss.relic.2
+		}
+		# Event flavour variants
+		random_valid = {
 			desc = zz_valyria_magic_dream_magic_prophecy_task.0008.desc.outro
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.failure_outro.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.failure_outro.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.failure_outro.3
 		}
 	}
 	theme = learning
@@ -322,7 +406,36 @@ zz_valyria_magic_dream_magic_prophecy_task.0009 = {
 zz_valyria_magic_dream_magic_prophecy_task.0010 = {
 	type = character_event
 	title = zz_valyria_magic_dream_magic_prophecy_task.0010.t
-	desc = zz_valyria_magic_dream_magic_prophecy_task.0010.desc
+	desc = {
+		# Event flavour variants
+		# Prophecy flavour variants
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.3
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.4
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.5
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.6
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.glory.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.glory.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.glory.3
+		}
+		desc = zz_valyria_magic_dream_magic_prophecy_task.0010.desc
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.3
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.4
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.5
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.6
+		}
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.0010.desc.outro
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.patience.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.patience.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.patience.3
+		}
+	}
 	theme = learning
 	left_portrait = {
 		character = root
@@ -395,14 +508,24 @@ zz_valyria_magic_dream_magic_prophecy_task.0011 = {
 				desc = zz_valyria_magic_dream_magic_prophecy_task.0011.desc.resolution_type.secondary_skill
 			}
 		}
-		triggered_desc = {
-			trigger = {
-				NOR = {
-					scope:resolution_type = flag:left_sacrifice
-					scope:resolution_type = flag:camp_purpose
-				}
+		# Prophecy flavour variants
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.find.glory.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.find.glory.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.find.glory.3
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:secondary_recipient }
+				desc = zz_valyria_magic_dream_magic_prophecy_task.desc.prophet.1
 			}
+		}
+		# Event flavour variants
+		random_valid = {
 			desc = zz_valyria_magic_dream_magic_prophecy_task.0011.desc.outro
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.success_outro.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.success_outro.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.success_outro.3
 		}
 	}
 	theme = learning
@@ -438,14 +561,17 @@ zz_valyria_magic_dream_magic_prophecy_task.0012 = {
 				desc = zz_valyria_magic_dream_magic_prophecy_task.0012.desc.resolution_type.secondary_skill
 			}
 		}
-		triggered_desc = {
-			trigger = {
-				NOR = {
-					scope:resolution_type = flag:left_sacrifice
-					scope:resolution_type = flag:camp_purpose
-				}
-			}
+		# Prophecy flavour variants
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.miss.glory.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.miss.glory.2
+		}
+		# Event flavour variants
+		random_valid = {
 			desc = zz_valyria_magic_dream_magic_prophecy_task.0012.desc.outro
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.failure_outro.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.failure_outro.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.failure_outro.3
 		}
 	}
 	theme = learning
@@ -476,7 +602,36 @@ zz_valyria_magic_dream_magic_prophecy_task.0013 = {
 zz_valyria_magic_dream_magic_prophecy_task.0014 = {
 	type = character_event
 	title = zz_valyria_magic_dream_magic_prophecy_task.0014.t
-	desc = zz_valyria_magic_dream_magic_prophecy_task.0014.desc
+	desc = {
+		# Event flavour variants
+		# Prophecy flavour variants
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.3
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.4
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.5
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.6
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.bloodline.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.bloodline.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.bloodline.3
+		}
+		desc = zz_valyria_magic_dream_magic_prophecy_task.0014.desc
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.3
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.4
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.5
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.6
+		}
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.0014.desc.outro
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.patience.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.patience.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.patience.3
+		}
+	}
 	theme = learning
 	left_portrait = {
 		character = root
@@ -549,14 +704,24 @@ zz_valyria_magic_dream_magic_prophecy_task.0015 = {
 				desc = zz_valyria_magic_dream_magic_prophecy_task.0015.desc.resolution_type.secondary_skill
 			}
 		}
-		triggered_desc = {
-			trigger = {
-				NOR = {
-					scope:resolution_type = flag:left_sacrifice
-					scope:resolution_type = flag:camp_purpose
-				}
+		# Prophecy flavour variants
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.find.bloodline.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.find.bloodline.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.find.bloodline.3
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:secondary_recipient }
+				desc = zz_valyria_magic_dream_magic_prophecy_task.desc.prophet.1
 			}
+		}
+		# Event flavour variants
+		random_valid = {
 			desc = zz_valyria_magic_dream_magic_prophecy_task.0015.desc.outro
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.success_outro.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.success_outro.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.success_outro.3
 		}
 	}
 	theme = learning
@@ -592,14 +757,17 @@ zz_valyria_magic_dream_magic_prophecy_task.0016 = {
 				desc = zz_valyria_magic_dream_magic_prophecy_task.0016.desc.resolution_type.secondary_skill
 			}
 		}
-		triggered_desc = {
-			trigger = {
-				NOR = {
-					scope:resolution_type = flag:left_sacrifice
-					scope:resolution_type = flag:camp_purpose
-				}
-			}
+		# Prophecy flavour variants
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.miss.bloodline.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.miss.bloodline.2
+		}
+		# Event flavour variants
+		random_valid = {
 			desc = zz_valyria_magic_dream_magic_prophecy_task.0016.desc.outro
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.failure_outro.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.failure_outro.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.failure_outro.3
 		}
 	}
 	theme = learning
@@ -630,7 +798,36 @@ zz_valyria_magic_dream_magic_prophecy_task.0017 = {
 zz_valyria_magic_dream_magic_prophecy_task.0018 = {
 	type = character_event
 	title = zz_valyria_magic_dream_magic_prophecy_task.0018.t
-	desc = zz_valyria_magic_dream_magic_prophecy_task.0018.desc
+	desc = {
+		# Event flavour variants
+		# Prophecy flavour variants
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.3
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.4
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.5
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.6
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.influence.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.influence.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.influence.3
+		}
+		desc = zz_valyria_magic_dream_magic_prophecy_task.0018.desc
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.3
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.4
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.5
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.6
+		}
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.0018.desc.outro
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.patience.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.patience.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.patience.3
+		}
+	}
 	theme = learning
 	left_portrait = {
 		character = root
@@ -703,14 +900,24 @@ zz_valyria_magic_dream_magic_prophecy_task.0019 = {
 				desc = zz_valyria_magic_dream_magic_prophecy_task.0019.desc.resolution_type.secondary_skill
 			}
 		}
-		triggered_desc = {
-			trigger = {
-				NOR = {
-					scope:resolution_type = flag:left_sacrifice
-					scope:resolution_type = flag:camp_purpose
-				}
+		# Prophecy flavour variants
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.find.influence.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.find.influence.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.find.influence.3
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:secondary_recipient }
+				desc = zz_valyria_magic_dream_magic_prophecy_task.desc.prophet.1
 			}
+		}
+		# Event flavour variants
+		random_valid = {
 			desc = zz_valyria_magic_dream_magic_prophecy_task.0019.desc.outro
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.success_outro.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.success_outro.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.success_outro.3
 		}
 	}
 	theme = learning
@@ -746,14 +953,17 @@ zz_valyria_magic_dream_magic_prophecy_task.0020 = {
 				desc = zz_valyria_magic_dream_magic_prophecy_task.0020.desc.resolution_type.secondary_skill
 			}
 		}
-		triggered_desc = {
-			trigger = {
-				NOR = {
-					scope:resolution_type = flag:left_sacrifice
-					scope:resolution_type = flag:camp_purpose
-				}
-			}
+		# Prophecy flavour variants
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.miss.influence.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.miss.influence.2
+		}
+		# Event flavour variants
+		random_valid = {
 			desc = zz_valyria_magic_dream_magic_prophecy_task.0020.desc.outro
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.failure_outro.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.failure_outro.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.failure_outro.3
 		}
 	}
 	theme = learning
@@ -784,7 +994,36 @@ zz_valyria_magic_dream_magic_prophecy_task.0021 = {
 zz_valyria_magic_dream_magic_prophecy_task.0022 = {
 	type = character_event
 	title = zz_valyria_magic_dream_magic_prophecy_task.0022.t
-	desc = zz_valyria_magic_dream_magic_prophecy_task.0022.desc
+	desc = {
+		# Event flavour variants
+		# Prophecy flavour variants
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.3
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.4
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.5
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.6
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.power.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.power.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.power.3
+		}
+		desc = zz_valyria_magic_dream_magic_prophecy_task.0022.desc
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.3
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.4
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.5
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.6
+		}
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.0022.desc.outro
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.patience.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.patience.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.patience.3
+		}
+	}
 	theme = learning
 	left_portrait = {
 		character = root
@@ -857,14 +1096,24 @@ zz_valyria_magic_dream_magic_prophecy_task.0023 = {
 				desc = zz_valyria_magic_dream_magic_prophecy_task.0023.desc.resolution_type.secondary_skill
 			}
 		}
-		triggered_desc = {
-			trigger = {
-				NOR = {
-					scope:resolution_type = flag:left_sacrifice
-					scope:resolution_type = flag:camp_purpose
-				}
+		# Prophecy flavour variants
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.find.power.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.find.power.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.find.power.3
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:secondary_recipient }
+				desc = zz_valyria_magic_dream_magic_prophecy_task.desc.prophet.1
 			}
+		}
+		# Event flavour variants
+		random_valid = {
 			desc = zz_valyria_magic_dream_magic_prophecy_task.0023.desc.outro
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.success_outro.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.success_outro.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.success_outro.3
 		}
 	}
 	theme = learning
@@ -900,14 +1149,17 @@ zz_valyria_magic_dream_magic_prophecy_task.0024 = {
 				desc = zz_valyria_magic_dream_magic_prophecy_task.0024.desc.resolution_type.secondary_skill
 			}
 		}
-		triggered_desc = {
-			trigger = {
-				NOR = {
-					scope:resolution_type = flag:left_sacrifice
-					scope:resolution_type = flag:camp_purpose
-				}
-			}
+		# Prophecy flavour variants
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.miss.power.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.miss.power.2
+		}
+		# Event flavour variants
+		random_valid = {
 			desc = zz_valyria_magic_dream_magic_prophecy_task.0024.desc.outro
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.failure_outro.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.failure_outro.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.failure_outro.3
 		}
 	}
 	theme = learning
@@ -938,7 +1190,36 @@ zz_valyria_magic_dream_magic_prophecy_task.0025 = {
 zz_valyria_magic_dream_magic_prophecy_task.0026 = {
 	type = character_event
 	title = zz_valyria_magic_dream_magic_prophecy_task.0026.t
-	desc = zz_valyria_magic_dream_magic_prophecy_task.0026.desc
+	desc = {
+		# Event flavour variants
+		# Prophecy flavour variants
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.3
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.4
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.5
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.6
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.treasury.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.treasury.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.treasury.3
+		}
+		desc = zz_valyria_magic_dream_magic_prophecy_task.0026.desc
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.3
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.4
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.5
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.6
+		}
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.0026.desc.outro
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.patience.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.patience.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.patience.3
+		}
+	}
 	theme = learning
 	left_portrait = {
 		character = root
@@ -1011,14 +1292,24 @@ zz_valyria_magic_dream_magic_prophecy_task.0027 = {
 				desc = zz_valyria_magic_dream_magic_prophecy_task.0027.desc.resolution_type.secondary_skill
 			}
 		}
-		triggered_desc = {
-			trigger = {
-				NOR = {
-					scope:resolution_type = flag:left_sacrifice
-					scope:resolution_type = flag:camp_purpose
-				}
+		# Prophecy flavour variants
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.find.treasury.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.find.treasury.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.find.treasury.3
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:secondary_recipient }
+				desc = zz_valyria_magic_dream_magic_prophecy_task.desc.prophet.1
 			}
+		}
+		# Event flavour variants
+		random_valid = {
 			desc = zz_valyria_magic_dream_magic_prophecy_task.0027.desc.outro
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.success_outro.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.success_outro.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.success_outro.3
 		}
 	}
 	theme = learning
@@ -1027,9 +1318,18 @@ zz_valyria_magic_dream_magic_prophecy_task.0027 = {
 		scope:task_contract.var:zz_prophet ?= {
 			save_scope_as = secondary_recipient 
 		}
-		domicile ?= { change_provisions = zz_valyria_magic_dream_magic_072_value_01 }
+		if = {
+			limit = { 
+				domicile ?= {
+					domicile_uses_provisions = yes 
+				}
+			}
+			root = {
+				add_treasury = zz_valyria_magic_dream_magic_072_value_01
+			}
+			
+		}
 		scope:task_contract = { complete_task_contract = success_standard }
-		
 	}
 
 	option = {
@@ -1053,14 +1353,17 @@ zz_valyria_magic_dream_magic_prophecy_task.0028 = {
 				desc = zz_valyria_magic_dream_magic_prophecy_task.0028.desc.resolution_type.secondary_skill
 			}
 		}
-		triggered_desc = {
-			trigger = {
-				NOR = {
-					scope:resolution_type = flag:left_sacrifice
-					scope:resolution_type = flag:camp_purpose
-				}
-			}
+		# Prophecy flavour variants
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.miss.treasury.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.miss.treasury.2
+		}
+		# Event flavour variants
+		random_valid = {
 			desc = zz_valyria_magic_dream_magic_prophecy_task.0028.desc.outro
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.failure_outro.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.failure_outro.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.failure_outro.3
 		}
 	}
 	theme = learning
@@ -1091,7 +1394,36 @@ zz_valyria_magic_dream_magic_prophecy_task.0029 = {
 zz_valyria_magic_dream_magic_prophecy_task.0030 = {
 	type = character_event
 	title = zz_valyria_magic_dream_magic_prophecy_task.0030.t
-	desc = zz_valyria_magic_dream_magic_prophecy_task.0030.desc
+	desc = {
+		# Event flavour variants
+		# Prophecy flavour variants
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.3
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.4
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.5
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.6
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.provisions.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.provisions.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.provisions.3
+		}
+		desc = zz_valyria_magic_dream_magic_prophecy_task.0030.desc
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.3
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.4
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.5
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.6
+		}
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.0030.desc.outro
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.patience.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.patience.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.patience.3
+		}
+	}
 	theme = learning
 	left_portrait = {
 		character = root
@@ -1164,14 +1496,24 @@ zz_valyria_magic_dream_magic_prophecy_task.0031 = {
 				desc = zz_valyria_magic_dream_magic_prophecy_task.0031.desc.resolution_type.secondary_skill
 			}
 		}
-		triggered_desc = {
-			trigger = {
-				NOR = {
-					scope:resolution_type = flag:left_sacrifice
-					scope:resolution_type = flag:camp_purpose
-				}
+		# Prophecy flavour variants
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.find.provisions.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.find.provisions.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.find.provisions.3
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:secondary_recipient }
+				desc = zz_valyria_magic_dream_magic_prophecy_task.desc.prophet.1
 			}
+		}
+		# Event flavour variants
+		random_valid = {
 			desc = zz_valyria_magic_dream_magic_prophecy_task.0031.desc.outro
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.success_outro.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.success_outro.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.success_outro.3
 		}
 	}
 	theme = learning
@@ -1180,18 +1522,9 @@ zz_valyria_magic_dream_magic_prophecy_task.0031 = {
 		scope:task_contract.var:zz_prophet ?= {
 			save_scope_as = secondary_recipient 
 		}
-		if = {
-			limit = { 
-				domicile ?= {
-					domicile_uses_provisions = yes 
-				}
-			}
-			root = {
-				add_treasury = zz_valyria_magic_dream_magic_073_value_01
-			}
-			
-		}
+		domicile ?= { change_provisions = zz_valyria_magic_dream_magic_073_value_01 }
 		scope:task_contract = { complete_task_contract = success_standard }
+		
 	}
 
 	option = {
@@ -1215,14 +1548,17 @@ zz_valyria_magic_dream_magic_prophecy_task.0032 = {
 				desc = zz_valyria_magic_dream_magic_prophecy_task.0032.desc.resolution_type.secondary_skill
 			}
 		}
-		triggered_desc = {
-			trigger = {
-				NOR = {
-					scope:resolution_type = flag:left_sacrifice
-					scope:resolution_type = flag:camp_purpose
-				}
-			}
+		# Prophecy flavour variants
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.miss.provisions.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.miss.provisions.2
+		}
+		# Event flavour variants
+		random_valid = {
 			desc = zz_valyria_magic_dream_magic_prophecy_task.0032.desc.outro
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.failure_outro.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.failure_outro.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.failure_outro.3
 		}
 	}
 	theme = learning
@@ -1253,7 +1589,33 @@ zz_valyria_magic_dream_magic_prophecy_task.0033 = {
 zz_valyria_magic_dream_magic_prophecy_task.0034 = {
 	type = character_event
 	title = zz_valyria_magic_dream_magic_prophecy_task.0034.t
-	desc = zz_valyria_magic_dream_magic_prophecy_task.0034.desc
+	desc = {
+		# Event flavour variants
+		# Prophecy flavour variants
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.3
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.4
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.5
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.6
+		}
+		desc = zz_valyria_magic_dream_magic_prophecy_task.0034.desc
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.3
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.4
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.5
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.6
+		}
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.0034.desc.outro
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.patience.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.patience.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.patience.3
+		}
+	}
 	theme = learning
 	left_portrait = {
 		character = root
@@ -1326,14 +1688,12 @@ zz_valyria_magic_dream_magic_prophecy_task.0035 = {
 				desc = zz_valyria_magic_dream_magic_prophecy_task.0035.desc.resolution_type.secondary_skill
 			}
 		}
-		triggered_desc = {
-			trigger = {
-				NOR = {
-					scope:resolution_type = flag:left_sacrifice
-					scope:resolution_type = flag:camp_purpose
-				}
-			}
+		# Event flavour variants
+		random_valid = {
 			desc = zz_valyria_magic_dream_magic_prophecy_task.0035.desc.outro
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.success_outro.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.success_outro.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.success_outro.3
 		}
 	}
 	theme = learning
@@ -1363,14 +1723,12 @@ zz_valyria_magic_dream_magic_prophecy_task.0036 = {
 				desc = zz_valyria_magic_dream_magic_prophecy_task.0036.desc.resolution_type.secondary_skill
 			}
 		}
-		triggered_desc = {
-			trigger = {
-				NOR = {
-					scope:resolution_type = flag:left_sacrifice
-					scope:resolution_type = flag:camp_purpose
-				}
-			}
+		# Event flavour variants
+		random_valid = {
 			desc = zz_valyria_magic_dream_magic_prophecy_task.0036.desc.outro
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.failure_outro.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.failure_outro.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.failure_outro.3
 		}
 	}
 	theme = learning
@@ -1401,7 +1759,33 @@ zz_valyria_magic_dream_magic_prophecy_task.0037 = {
 zz_valyria_magic_dream_magic_prophecy_task.0038 = {
 	type = character_event
 	title = zz_valyria_magic_dream_magic_prophecy_task.0038.t
-	desc = zz_valyria_magic_dream_magic_prophecy_task.0038.desc
+	desc = {
+		# Event flavour variants
+		# Prophecy flavour variants
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.3
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.4
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.5
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.echo.6
+		}
+		desc = zz_valyria_magic_dream_magic_prophecy_task.0038.desc
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.3
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.4
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.5
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.obstacle.6
+		}
+		random_valid = {
+			desc = zz_valyria_magic_dream_magic_prophecy_task.0038.desc.outro
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.patience.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.patience.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.patience.3
+		}
+	}
 	theme = learning
 	left_portrait = {
 		character = root
@@ -1474,14 +1858,12 @@ zz_valyria_magic_dream_magic_prophecy_task.0039 = {
 				desc = zz_valyria_magic_dream_magic_prophecy_task.0039.desc.resolution_type.secondary_skill
 			}
 		}
-		triggered_desc = {
-			trigger = {
-				NOR = {
-					scope:resolution_type = flag:left_sacrifice
-					scope:resolution_type = flag:camp_purpose
-				}
-			}
+		# Event flavour variants
+		random_valid = {
 			desc = zz_valyria_magic_dream_magic_prophecy_task.0039.desc.outro
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.success_outro.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.success_outro.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.success_outro.3
 		}
 	}
 	theme = learning
@@ -1511,14 +1893,12 @@ zz_valyria_magic_dream_magic_prophecy_task.0040 = {
 				desc = zz_valyria_magic_dream_magic_prophecy_task.0040.desc.resolution_type.secondary_skill
 			}
 		}
-		triggered_desc = {
-			trigger = {
-				NOR = {
-					scope:resolution_type = flag:left_sacrifice
-					scope:resolution_type = flag:camp_purpose
-				}
-			}
+		# Event flavour variants
+		random_valid = {
 			desc = zz_valyria_magic_dream_magic_prophecy_task.0040.desc.outro
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.failure_outro.1
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.failure_outro.2
+			desc = zz_valyria_magic_dream_magic_prophecy_task.desc.failure_outro.3
 		}
 	}
 	theme = learning

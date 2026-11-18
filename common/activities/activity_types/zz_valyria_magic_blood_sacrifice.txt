@@ -16,7 +16,10 @@
 
 	can_start_showing_failures_only = {
 		zz_valyria_is_mage = yes 
-		has_prisoners = yes
+		custom_tooltip = {
+			text = zz_valyria_blood_sacrifice_needs_prisoner_tt
+			has_prisoners = yes
+		}
 	}
 
 	is_valid = {
@@ -24,7 +27,10 @@
 			has_variable = activity_invalidated
 		}
 		scope:host = {
-			has_prisoners = yes
+			custom_tooltip = {
+				text = zz_valyria_blood_sacrifice_needs_prisoner_tt
+				has_prisoners = yes
+			}
 			zz_valyria_is_mage = yes 
 			is_playable_character = yes
 			NOT = { is_incapable = yes }
@@ -142,7 +148,7 @@
 						}
 						## Big RIP, scope:unlucky_guest.
 						scope:activity = {
-							every_attending_character ?= {
+							every_attending_character = {
 								zz_valyria_mana_gain = {
 									MANAGAIN = zz_blood_sacrifice_amount
 								}

@@ -11,7 +11,7 @@
 		template = zz_vs_ingot_artifact_template
 		generate_history = no
 		save_scope_as = newly_created_artifact
-		modifier = saans_scrolls_artifact_modifier
+		modifier = artifact_placeholder_modifier
 		wealth = scope:wealth
 		quality = scope:quality
 		decaying = no
@@ -20,6 +20,7 @@
 	hidden_effect_new_object = {
 		scope:newly_created_artifact = {
 			save_scope_as = epic
+			set_variable = zz_vs_ingot # crafting consumes one of these per item
 			add_artifact_history = {
 				type = created_before_history
 			}
@@ -44,18 +45,16 @@ zz_valyria_create_vs_sword_effect = {
 			scope:zz_sword_selection_sword = flag:item_sword_01
 		}
 		create_artifact = {
-			name = vs_valyrian_armingsword_silver_name
-			visuals = vs_valyrian_armingsword_silver_visuals
-			description = vs_valyrian_armingsword_silver_description
+			name = easteregg_artifact_jason_sword
+			description = easteregg_artifact_jason_sword_description
 			type = sword
-			wealth = scope:wealth
-			quality = scope:quality
-			template = vs_generic_valyrian_template
-			modifier = vs_generic_valyrian_modifier
+			visuals = sword
+			modifier = artifact_personal_scheme_phase_duration_add_10_modifier
 			save_scope_as = newly_created_artifact
-			decaying = no
 		}
+
 		scope:newly_created_artifact ?= {
+			add_artifact_modifier = artifact_owned_personal_scheme_success_chance_add_5_modifier
 			equip_artifact_to_owner_replace = yes
 			set_variable = {
 				name = valyrian_steel
@@ -80,18 +79,16 @@ zz_valyria_create_vs_sword_effect = {
 			scope:zz_sword_selection_sword = flag:item_sword_02
 		}
 		create_artifact = {
-			name = vs_valyrian_armingsword_gold_name
-			visuals = vs_valyrian_armingsword_gold_visuals
-			description = vs_valyrian_armingsword_gold_description
+			name = easteregg_artifact_jason_sword
+			description = easteregg_artifact_jason_sword_description
 			type = sword
-			wealth = scope:wealth
-			quality = scope:quality
-			template = vs_generic_valyrian_template
-			modifier = vs_generic_valyrian_modifier
+			visuals = longsword
+			modifier = artifact_personal_scheme_phase_duration_add_10_modifier
 			save_scope_as = newly_created_artifact
-			decaying = no
 		}
+
 		scope:newly_created_artifact ?= {
+			add_artifact_modifier = artifact_owned_personal_scheme_success_chance_add_5_modifier
 			equip_artifact_to_owner_replace = yes
 			set_variable = {
 				name = valyrian_steel
@@ -102,7 +99,7 @@ zz_valyria_create_vs_sword_effect = {
 				value = yes
 			}
 			set_variable = {
-				name = valyrian_armingsword_gold_artifact
+				name = valyrian_armingsword_silver_artifact
 				value = yes
 			}
 			save_scope_value_as = {
@@ -122,7 +119,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_generic_valyrian_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -158,7 +155,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_generic_valyrian_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -194,7 +191,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_blackfyre_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -222,7 +219,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_dark_sister_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -250,7 +247,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_brightroar_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -278,7 +275,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_generic_valyrian_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -306,7 +303,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_cloudbreak_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -334,7 +331,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_adders_fang_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -362,7 +359,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_dancer_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -390,7 +387,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_dark_moon_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -418,7 +415,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_darktalon_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -446,7 +443,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_disputant_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -474,7 +471,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_defiance_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -502,7 +499,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_iron_will_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -530,7 +527,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_heartsbane_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -558,7 +555,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_ice_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -586,7 +583,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_lady_forlorn_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -614,7 +611,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_lamentation_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -642,7 +639,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_longclaw_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -670,7 +667,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_nightfall_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -698,7 +695,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_orphan_maker_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -726,7 +723,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = axe
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_pincer_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -754,7 +751,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_pride_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -782,7 +779,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_red_rain_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -810,7 +807,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_remige_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -838,7 +835,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_seafoam_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -866,7 +863,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_skinpeeler_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -894,7 +891,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_skullcleaver_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -922,7 +919,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_stalwart_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -950,7 +947,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_supremacy_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -978,7 +975,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_swordfish_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -1006,7 +1003,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_tranquility_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -1034,7 +1031,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_vigilance_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -1062,7 +1059,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_widestripe_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -1090,7 +1087,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_widows_wail_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -1118,7 +1115,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_wyrmfang_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -1146,7 +1143,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_evergold_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -1174,7 +1171,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_truth_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -1202,7 +1199,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_nightfall_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -1230,7 +1227,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_black_death_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -1258,7 +1255,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_mothers_grief_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -1286,7 +1283,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_talon_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -1314,7 +1311,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_glory_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -1342,7 +1339,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_stormy_nights_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -1370,7 +1367,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_strangers_touch_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -1398,7 +1395,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_dragonbane_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -1426,7 +1423,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_generic_andal_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -1454,7 +1451,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_generic_andal_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -1482,7 +1479,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_generic_andal_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -1510,7 +1507,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_generic_andal_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -1538,7 +1535,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_generic_firstman_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -1566,7 +1563,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_generic_firstman_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -1594,7 +1591,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_generic_firstman_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -1622,7 +1619,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_generic_firstman_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -1650,7 +1647,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_generic_firstman_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -1678,7 +1675,7 @@ zz_valyria_create_vs_sword_effect = {
 			type = sword
 			wealth = scope:wealth
 			quality = scope:quality
-			template = vs_generic_firstman_template
+			template = valyrian_steel_template
 			modifier = vs_generic_valyrian_modifier
 			save_scope_as = newly_created_artifact
 			decaying = no
@@ -1714,26 +1711,18 @@ zz_valyria_create_vs_sword_effect = {
 	zz_craft_item_apply_item_effect = {
 		MODIFIER = zz_valyria_magic_vs_base_modifier_01_stacking
 	}
-	
-	
+	#zz_apply_item_magic_modifiers_effect = yes 
 	trigger_event = zz_valyria_item_crafting_rename.2
 }
 
 
 
-zz_valyria_create_magic_ring_effect = {
-
-	$OWNER$ = { save_scope_as = owner }
-	set_artifact_rarity_illustrious = yes
-
-	save_scope_value_as = {
-		name = ring_modifier
-		value = flag:$RING_MODIFIER$
-	}
+# Creates the ring artifact with the visual zz_valyria_ring_<VISUAL>; called by zz_valyria_create_magic_ring_effect
+zz_valyria_create_magic_ring_artifact_effect = {
 	create_artifact = {
 		name = zz_valyria_artifact_mages_ring_name_dummy
 		description = placeholder
-		visuals = zz_valyria_ring
+		visuals = zz_valyria_ring_$VISUAL$
 		type = ring
 		creator = scope:zz_item_crafter
 		history = {
@@ -1754,6 +1743,37 @@ zz_valyria_create_magic_ring_effect = {
 		wealth = scope:wealth
 		quality = scope:quality
 		decaying = no
+	}
+}
+
+zz_valyria_create_magic_ring_effect = {
+
+	$OWNER$ = { save_scope_as = owner }
+	set_artifact_rarity_illustrious = yes
+
+	save_scope_value_as = {
+		name = ring_modifier
+		value = flag:$RING_MODIFIER$
+	}
+	# The ring's look: the one chosen in the crafting window (var:zz_ring_look), or its school's own
+	if = {
+		limit = { exists = root.var:zz_ring_look }
+		switch = {
+			trigger = root.var:zz_ring_look
+			flag:ring_look_drops_of_power = { zz_valyria_create_magic_ring_artifact_effect = { VISUAL = drops_of_power } }
+			flag:ring_look_blood_magic = { zz_valyria_create_magic_ring_artifact_effect = { VISUAL = blood_magic } }
+			flag:ring_look_shadow_magic = { zz_valyria_create_magic_ring_artifact_effect = { VISUAL = shadow_magic } }
+			flag:ring_look_dream_magic = { zz_valyria_create_magic_ring_artifact_effect = { VISUAL = dream_magic } }
+			flag:ring_look_alchemy_magic = { zz_valyria_create_magic_ring_artifact_effect = { VISUAL = alchemy_magic } }
+			flag:ring_look_fire_magic = { zz_valyria_create_magic_ring_artifact_effect = { VISUAL = fire_magic } }
+			flag:ring_look_air_magic = { zz_valyria_create_magic_ring_artifact_effect = { VISUAL = air_magic } }
+			flag:ring_look_water_magic = { zz_valyria_create_magic_ring_artifact_effect = { VISUAL = water_magic } }
+			flag:ring_look_higher_mysteries = { zz_valyria_create_magic_ring_artifact_effect = { VISUAL = higher_mysteries } }
+			flag:ring_look_all_magic = { zz_valyria_create_magic_ring_artifact_effect = { VISUAL = all_magic } }
+		}
+	}
+	else = {
+		zz_valyria_create_magic_ring_artifact_effect = { VISUAL = $RING_MODIFIER$ }
 	}
 	set_variable = {
 		name = newly_created_artifact
@@ -2091,7 +2111,7 @@ zz_item_craft_item_bow = {
 		name = newly_created_artifact
 		value = scope:newly_created_artifact
 	}
-	zz_apply_item_magic_modifiers_effect = yes zz_apply_item_magic_modifiers_effect = yes 
+	zz_apply_item_magic_modifiers_effect = yes 
 }
 
 zz_item_craft_item_armour = {
@@ -2182,8 +2202,8 @@ zz_item_craft_item_glass_candle = {
 
 zz_item_craft_item_crown = {
 	debug_log = "craft crown"
-	zz_valyria_create_magic_crown_effect = { OWNER =  root  }
-	zz_apply_item_magic_modifiers_effect = yes 
+	zz_valyria_create_magic_crown_effect = { OWNER = root }
+	zz_apply_item_magic_modifiers_effect = yes
 }
 
 zz_item_craft_item_rod = {
@@ -2192,10 +2212,37 @@ zz_item_craft_item_rod = {
 	zz_apply_item_magic_modifiers_effect = yes 
 }
 
+# The Mage's Grimoire: a book for mages, carried in the inventory's journal slot; its bonuses come from its enchantments
+zz_item_craft_item_grimoire = {
+	debug_log = "craft grimoire"
+	zz_valyria_create_mages_grimoire_effect = { OWNER = root }
+	zz_apply_item_magic_modifiers_effect = yes
+}
 
-
-
-
+zz_valyria_create_mages_grimoire_effect = {
+	$OWNER$ = { save_scope_as = owner }
+	set_artifact_rarity_illustrious = yes
+	create_artifact = {
+		name = item_grimoire
+		description = zz_valyria_mages_grimoire_desc
+		type = zz_grimoire
+		visuals = book
+		wealth = scope:wealth
+		quality = scope:quality
+		template = zz_valyria_mages_staff_artifact_template # only mages can equip it
+		modifier = artifact_placeholder_modifier
+		save_scope_as = newly_created_artifact
+		decaying = no
+	}
+	set_variable = {
+		name = newly_created_artifact
+		value = scope:newly_created_artifact
+	}
+	scope:newly_created_artifact ?= {
+		clear_artifact_modifiers = yes
+		equip_artifact_to_owner_replace = yes
+	}
+}
 zz_craft_item_effect = {
 	if = {
 		limit = {
@@ -2215,11 +2262,12 @@ zz_craft_item_effect = {
 	}
 }
 
+# Applies one enchantment to the new item. VAR is the slot variable (zz_selected_modifier or zz_selected_modifier_2)
 zz_craft_item_apply_modifier_effect = {
 	if = {
 		limit = {
 			root = {
-				var:zz_selected_modifier = flag:$MODIFIER$
+				var:$VAR$ = flag:$MODIFIER$
 			}
 		}
 		var:newly_created_artifact = {
@@ -2228,7 +2276,7 @@ zz_craft_item_apply_modifier_effect = {
 				if = { 
 					limit = { 
 						root = {
-							var:zz_selected_modifier = flag:item_modifier_11
+							var:$VAR$ = flag:item_modifier_11
 						}
 					}
 					if = {
@@ -2250,7 +2298,7 @@ zz_craft_item_apply_modifier_effect = {
 				else_if = { 
 					limit = { 
 						root = {
-							var:zz_selected_modifier = flag:item_modifier_01
+							var:$VAR$ = flag:item_modifier_01
 						}
 					}
 					if = {
@@ -2272,7 +2320,7 @@ zz_craft_item_apply_modifier_effect = {
 				else_if = { 
 					limit = { 
 						root = {
-							var:zz_selected_modifier = flag:item_modifier_22
+							var:$VAR$ = flag:item_modifier_22
 						}
 					}
 					if = {
@@ -2339,23 +2387,24 @@ zz_valyria_crafting_calculate_crafting_cost_item_effect = {
 		ITEM = item_rod
 		COST = zz_item_rod_cost
 	}
+	zz_item_calculate_cost_effect = {
+		ITEM = item_grimoire
+		COST = zz_item_grimoire_cost
+	}
 }
 
 zz_valyria_crafting_calculate_crafting_cost_modifier_effect = {
+	set_variable = { name = zz_current_cost_modifier value = 0 } # "None" costs nothing
 	zz_modifier_calculate_effect = {
 		MODIFIER = item_modifier_01
-		COST = zz_no_modifer_cost
-	}
-	zz_modifier_calculate_effect = {
-		MODIFIER = item_modifier_02
 		COST = zz_modifier_dop_mult_cost
 	}
 	zz_modifier_calculate_effect = {
-		MODIFIER = item_modifier_03
+		MODIFIER = item_modifier_02
 		COST = zz_modifier_magic_xp_mult_cost
 	}
 	zz_modifier_calculate_effect = {
-		MODIFIER = item_modifier_04
+		MODIFIER = item_modifier_03
 		COST = zz_modifier_higher_mysteries_xp_mult_cost
 	}
 	zz_modifier_calculate_effect = {
@@ -2421,19 +2470,245 @@ zz_valyria_crafting_calculate_crafting_cost_modifier_effect = {
 
 	zz_modifier_calculate_effect = {
 		MODIFIER = item_modifier_19
-		COST = zz_modifier_diplomacy_range_mult_cost
+		COST = zz_modifier_tax_mult_cost
 	}
 	zz_modifier_calculate_effect = {
 		MODIFIER = item_modifier_20
-		COST = zz_modifier_diplomacy_range_mult_cost
+		COST = zz_modifier_monthly_income_cost
 	}
 	zz_modifier_calculate_effect = {
 		MODIFIER = item_modifier_21
-		COST = zz_modifier_diplomacy_range_mult_cost
+		COST = zz_modifier_monthly_income_mult_cost
 	}
 	zz_modifier_calculate_effect = {
 		MODIFIER = item_modifier_22
 		COST = zz_modifier_mana_cap_cost
+	}
+	zz_modifier_calculate_effect = {
+		MODIFIER = item_modifier_23
+		COST = zz_modifier_knight_effectiveness_mult_cost
+	}
+	zz_modifier_calculate_effect = {
+		MODIFIER = item_modifier_24
+		COST = zz_modifier_advantage_add_cost
+	}
+	zz_modifier_calculate_effect = {
+		MODIFIER = item_modifier_25
+		COST = zz_modifier_health_add_cost
+	}
+	zz_modifier_calculate_effect = {
+		MODIFIER = item_modifier_26
+		COST = zz_modifier_life_expectancy_add_cost
+	}
+	zz_modifier_calculate_effect = {
+		MODIFIER = item_modifier_27
+		COST = zz_modifier_stress_loss_mult_cost
+	}
+	zz_modifier_calculate_effect = {
+		MODIFIER = item_modifier_28
+		COST = zz_modifier_fertility_add_cost
+	}
+	zz_modifier_calculate_effect = {
+		MODIFIER = item_modifier_29
+		COST = zz_modifier_scheme_success_add_cost
+	}
+	zz_modifier_calculate_effect = {
+		MODIFIER = item_modifier_30
+		COST = zz_modifier_scheme_protection_add_cost
+	}
+	zz_modifier_calculate_effect = {
+		MODIFIER = item_modifier_31
+		COST = zz_modifier_monthly_prestige_cost
+	}
+	zz_modifier_calculate_effect = {
+		MODIFIER = item_modifier_32
+		COST = zz_modifier_monthly_piety_cost
+	}
+	zz_modifier_calculate_effect = {
+		MODIFIER = item_modifier_33
+		COST = zz_modifier_dread_add_cost
+	}
+}
+
+# Cost of the enchantment in slot N (2 to 4); slot 1 uses zz_valyria_crafting_calculate_crafting_cost_modifier_effect
+zz_valyria_crafting_calculate_crafting_cost_modifier_slot_effect = {
+	set_variable = { name = zz_current_cost_modifier_$N$ value = 0 }
+	zz_modifier_calculate_slot_effect = {
+		N = $N$
+		MODIFIER = item_modifier_01
+		COST = zz_modifier_dop_mult_cost
+	}
+	zz_modifier_calculate_slot_effect = {
+		N = $N$
+		MODIFIER = item_modifier_02
+		COST = zz_modifier_magic_xp_mult_cost
+	}
+	zz_modifier_calculate_slot_effect = {
+		N = $N$
+		MODIFIER = item_modifier_03
+		COST = zz_modifier_higher_mysteries_xp_mult_cost
+	}
+	zz_modifier_calculate_slot_effect = {
+		N = $N$
+		MODIFIER = item_modifier_04
+		COST = zz_modifier_blood_magic_xp_mult_cost
+	}
+	zz_modifier_calculate_slot_effect = {
+		N = $N$
+		MODIFIER = item_modifier_05
+		COST = zz_modifier_shadow_magic_xp_mult_cost
+	}
+	zz_modifier_calculate_slot_effect = {
+		N = $N$
+		MODIFIER = item_modifier_06
+		COST = zz_modifier_dream_magic_xp_mult_cost
+	}
+	zz_modifier_calculate_slot_effect = {
+		N = $N$
+		MODIFIER = item_modifier_07
+		COST = zz_modifier_alchemy_magic_xp_mult_cost
+	}
+	zz_modifier_calculate_slot_effect = {
+		N = $N$
+		MODIFIER = item_modifier_08
+		COST = zz_modifier_fire_magic_xp_mult_cost
+	}
+	zz_modifier_calculate_slot_effect = {
+		N = $N$
+		MODIFIER = item_modifier_09
+		COST = zz_modifier_air_magic_xp_mult_cost
+	}
+	zz_modifier_calculate_slot_effect = {
+		N = $N$
+		MODIFIER = item_modifier_10
+		COST = zz_modifier_water_magic_xp_mult_cost
+	}
+	zz_modifier_calculate_slot_effect = {
+		N = $N$
+		MODIFIER = item_modifier_11
+		COST = zz_modifier_passive_dop_xp_mult_cost
+	}
+	zz_modifier_calculate_slot_effect = {
+		N = $N$
+		MODIFIER = item_modifier_12
+		COST = zz_modifier_learning_add_cost
+	}
+	zz_modifier_calculate_slot_effect = {
+		N = $N$
+		MODIFIER = item_modifier_13
+		COST = zz_modifier_diplomacy_add_cost
+	}
+	zz_modifier_calculate_slot_effect = {
+		N = $N$
+		MODIFIER = item_modifier_14
+		COST = zz_modifier_stewardship_add_cost
+	}
+	zz_modifier_calculate_slot_effect = {
+		N = $N$
+		MODIFIER = item_modifier_15
+		COST = zz_modifier_martial_add_cost
+	}
+	zz_modifier_calculate_slot_effect = {
+		N = $N$
+		MODIFIER = item_modifier_16
+		COST = zz_modifier_intrigue_add_cost
+	}
+	zz_modifier_calculate_slot_effect = {
+		N = $N$
+		MODIFIER = item_modifier_17
+		COST = zz_modifier_prowess_add_cost
+	}
+	zz_modifier_calculate_slot_effect = {
+		N = $N$
+		MODIFIER = item_modifier_18
+		COST = zz_modifier_diplomacy_range_mult_cost
+	}
+	zz_modifier_calculate_slot_effect = {
+		N = $N$
+		MODIFIER = item_modifier_19
+		COST = zz_modifier_tax_mult_cost
+	}
+	zz_modifier_calculate_slot_effect = {
+		N = $N$
+		MODIFIER = item_modifier_20
+		COST = zz_modifier_monthly_income_cost
+	}
+	zz_modifier_calculate_slot_effect = {
+		N = $N$
+		MODIFIER = item_modifier_21
+		COST = zz_modifier_monthly_income_mult_cost
+	}
+	zz_modifier_calculate_slot_effect = {
+		N = $N$
+		MODIFIER = item_modifier_22
+		COST = zz_modifier_mana_cap_cost
+	}
+	zz_modifier_calculate_slot_effect = {
+		N = $N$
+		MODIFIER = item_modifier_23
+		COST = zz_modifier_knight_effectiveness_mult_cost
+	}
+	zz_modifier_calculate_slot_effect = {
+		N = $N$
+		MODIFIER = item_modifier_24
+		COST = zz_modifier_advantage_add_cost
+	}
+	zz_modifier_calculate_slot_effect = {
+		N = $N$
+		MODIFIER = item_modifier_25
+		COST = zz_modifier_health_add_cost
+	}
+	zz_modifier_calculate_slot_effect = {
+		N = $N$
+		MODIFIER = item_modifier_26
+		COST = zz_modifier_life_expectancy_add_cost
+	}
+	zz_modifier_calculate_slot_effect = {
+		N = $N$
+		MODIFIER = item_modifier_27
+		COST = zz_modifier_stress_loss_mult_cost
+	}
+	zz_modifier_calculate_slot_effect = {
+		N = $N$
+		MODIFIER = item_modifier_28
+		COST = zz_modifier_fertility_add_cost
+	}
+	zz_modifier_calculate_slot_effect = {
+		N = $N$
+		MODIFIER = item_modifier_29
+		COST = zz_modifier_scheme_success_add_cost
+	}
+	zz_modifier_calculate_slot_effect = {
+		N = $N$
+		MODIFIER = item_modifier_30
+		COST = zz_modifier_scheme_protection_add_cost
+	}
+	zz_modifier_calculate_slot_effect = {
+		N = $N$
+		MODIFIER = item_modifier_31
+		COST = zz_modifier_monthly_prestige_cost
+	}
+	zz_modifier_calculate_slot_effect = {
+		N = $N$
+		MODIFIER = item_modifier_32
+		COST = zz_modifier_monthly_piety_cost
+	}
+	zz_modifier_calculate_slot_effect = {
+		N = $N$
+		MODIFIER = item_modifier_33
+		COST = zz_modifier_dread_add_cost
+	}
+}
+
+zz_modifier_calculate_slot_effect = {
+	if = {
+		limit = {
+			var:zz_selected_modifier_$N$ ?= flag:$MODIFIER$
+		}
+		set_variable = {
+			name = zz_current_cost_modifier_$N$
+			value = $COST$
+		}
 	}
 }
 
@@ -2489,6 +2764,14 @@ zz_valyria_crafting_item_construct_effect = {
 	}
 	else_if = {
 		limit = {
+			var:zz_selected_item = flag:item_grimoire
+		}
+		zz_craft_item_effect = {
+			ITEM = item_grimoire
+		}
+	}
+	else_if = {
+		limit = {
 			var:zz_selected_item = flag:item_glass_candle
 		}
 		zz_craft_item_effect = {
@@ -2522,118 +2805,427 @@ zz_apply_item_magic_modifiers_effect = {
 		trigger = var:zz_selected_modifier 
 		flag:item_modifier_01 = {
 			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier
 				MODIFIER = item_modifier_01
 			}
 		}
 		flag:item_modifier_02 = {
 			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier
 				MODIFIER = item_modifier_02
 			}
 		}
 		flag:item_modifier_03 = {
 			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier
 				MODIFIER = item_modifier_03
 			}
 		}
 		flag:item_modifier_04 = {
 			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier
 				MODIFIER = item_modifier_04
 			}
 		}
 		flag:item_modifier_05 = {
 			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier
 				MODIFIER = item_modifier_05
 			}
 		}
 		flag:item_modifier_06 = {
 			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier
 				MODIFIER = item_modifier_06
 			}
 		}
 		flag:item_modifier_07 = {
 			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier
 				MODIFIER = item_modifier_07
 			}
 		}
 		flag:item_modifier_08 = {
 			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier
 				MODIFIER = item_modifier_08
 			}
 		}
 		flag:item_modifier_09 = {
 			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier
 				MODIFIER = item_modifier_09
 			}
 		}
 		flag:item_modifier_10 = {
 			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier
 				MODIFIER = item_modifier_10
 			}
 		}
 		flag:item_modifier_11 = {
 			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier
 				MODIFIER = item_modifier_11
 			}
 		}
 		flag:item_modifier_12 = {
 			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier
 				MODIFIER = item_modifier_12
 			}
 		}
 		flag:item_modifier_13 = {
 			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier
 				MODIFIER = item_modifier_13
 			}
 		}
 		flag:item_modifier_14 = {
 			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier
 				MODIFIER = item_modifier_14
 			}
 		}
 		flag:item_modifier_15 = {
 			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier
 				MODIFIER = item_modifier_15
 			}
 		}
 		flag:item_modifier_16 = {
 			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier
 				MODIFIER = item_modifier_16
 			}
 		}
 		flag:item_modifier_17 = {
 			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier
 				MODIFIER = item_modifier_17
 			}
 		}
 		flag:item_modifier_18 = {
 			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier
 				MODIFIER = item_modifier_18
 			}
 		}
 		flag:item_modifier_19 = {
 			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier
 				MODIFIER = item_modifier_19
 			}
 		}
 		flag:item_modifier_20 = {
 			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier
 				MODIFIER = item_modifier_20
 			}
 		}
 		flag:item_modifier_21 = {
 			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier
 				MODIFIER = item_modifier_21
 			}
 		}
 		flag:item_modifier_22 = {
 			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier
 				MODIFIER = item_modifier_22
+			}
+		}
+		flag:item_modifier_23 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier
+				MODIFIER = item_modifier_23
+			}
+		}
+		flag:item_modifier_24 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier
+				MODIFIER = item_modifier_24
+			}
+		}
+		flag:item_modifier_25 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier
+				MODIFIER = item_modifier_25
+			}
+		}
+		flag:item_modifier_26 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier
+				MODIFIER = item_modifier_26
+			}
+		}
+		flag:item_modifier_27 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier
+				MODIFIER = item_modifier_27
+			}
+		}
+		flag:item_modifier_28 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier
+				MODIFIER = item_modifier_28
+			}
+		}
+		flag:item_modifier_29 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier
+				MODIFIER = item_modifier_29
+			}
+		}
+		flag:item_modifier_30 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier
+				MODIFIER = item_modifier_30
+			}
+		}
+		flag:item_modifier_31 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier
+				MODIFIER = item_modifier_31
+			}
+		}
+		flag:item_modifier_32 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier
+				MODIFIER = item_modifier_32
+			}
+		}
+		flag:item_modifier_33 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier
+				MODIFIER = item_modifier_33
+			}
+		}
+	}
+	# Then the enchantments in slots 2 to 4
+	zz_apply_item_magic_modifiers_slot_effect = { N = 2 }
+	zz_apply_item_magic_modifiers_slot_effect = { N = 3 }
+	zz_apply_item_magic_modifiers_slot_effect = { N = 4 }
+}
+
+# Applies the enchantment in slot N (2 to 4)
+zz_apply_item_magic_modifiers_slot_effect = {
+	switch = {
+		trigger = var:zz_selected_modifier_$N$ # This slot's own enchantment
+		flag:item_modifier_01 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier_$N$
+				MODIFIER = item_modifier_01
+			}
+		}
+		flag:item_modifier_02 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier_$N$
+				MODIFIER = item_modifier_02
+			}
+		}
+		flag:item_modifier_03 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier_$N$
+				MODIFIER = item_modifier_03
+			}
+		}
+		flag:item_modifier_04 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier_$N$
+				MODIFIER = item_modifier_04
+			}
+		}
+		flag:item_modifier_05 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier_$N$
+				MODIFIER = item_modifier_05
+			}
+		}
+		flag:item_modifier_06 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier_$N$
+				MODIFIER = item_modifier_06
+			}
+		}
+		flag:item_modifier_07 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier_$N$
+				MODIFIER = item_modifier_07
+			}
+		}
+		flag:item_modifier_08 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier_$N$
+				MODIFIER = item_modifier_08
+			}
+		}
+		flag:item_modifier_09 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier_$N$
+				MODIFIER = item_modifier_09
+			}
+		}
+		flag:item_modifier_10 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier_$N$
+				MODIFIER = item_modifier_10
+			}
+		}
+		flag:item_modifier_11 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier_$N$
+				MODIFIER = item_modifier_11
+			}
+		}
+		flag:item_modifier_12 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier_$N$
+				MODIFIER = item_modifier_12
+			}
+		}
+		flag:item_modifier_13 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier_$N$
+				MODIFIER = item_modifier_13
+			}
+		}
+		flag:item_modifier_14 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier_$N$
+				MODIFIER = item_modifier_14
+			}
+		}
+		flag:item_modifier_15 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier_$N$
+				MODIFIER = item_modifier_15
+			}
+		}
+		flag:item_modifier_16 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier_$N$
+				MODIFIER = item_modifier_16
+			}
+		}
+		flag:item_modifier_17 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier_$N$
+				MODIFIER = item_modifier_17
+			}
+		}
+		flag:item_modifier_18 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier_$N$
+				MODIFIER = item_modifier_18
+			}
+		}
+		flag:item_modifier_19 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier_$N$
+				MODIFIER = item_modifier_19
+			}
+		}
+		flag:item_modifier_20 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier_$N$
+				MODIFIER = item_modifier_20
+			}
+		}
+		flag:item_modifier_21 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier_$N$
+				MODIFIER = item_modifier_21
+			}
+		}
+		flag:item_modifier_22 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier_$N$
+				MODIFIER = item_modifier_22
+			}
+		}
+		flag:item_modifier_23 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier_$N$
+				MODIFIER = item_modifier_23
+			}
+		}
+		flag:item_modifier_24 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier_$N$
+				MODIFIER = item_modifier_24
+			}
+		}
+		flag:item_modifier_25 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier_$N$
+				MODIFIER = item_modifier_25
+			}
+		}
+		flag:item_modifier_26 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier_$N$
+				MODIFIER = item_modifier_26
+			}
+		}
+		flag:item_modifier_27 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier_$N$
+				MODIFIER = item_modifier_27
+			}
+		}
+		flag:item_modifier_28 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier_$N$
+				MODIFIER = item_modifier_28
+			}
+		}
+		flag:item_modifier_29 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier_$N$
+				MODIFIER = item_modifier_29
+			}
+		}
+		flag:item_modifier_30 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier_$N$
+				MODIFIER = item_modifier_30
+			}
+		}
+		flag:item_modifier_31 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier_$N$
+				MODIFIER = item_modifier_31
+			}
+		}
+		flag:item_modifier_32 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier_$N$
+				MODIFIER = item_modifier_32
+			}
+		}
+		flag:item_modifier_33 = {
+			zz_craft_item_apply_modifier_effect = {
+				VAR = zz_selected_modifier_$N$
+				MODIFIER = item_modifier_33
 			}
 		}
 	}
 }
 
 zz_craft_item_cost_effect = {
+	# Every crafted item uses up one Valyrian steel ingot, except the Mage's Grimoire
+	random_character_artifact = {
+		limit = {
+			has_variable = zz_vs_ingot
+			NOT = { root.var:zz_selected_item ?= flag:item_grimoire }
+		}
+		save_scope_as = zz_used_vs_ingot
+	}
+	if = {
+		limit = { exists = scope:zz_used_vs_ingot }
+		destroy_artifact = scope:zz_used_vs_ingot
+	}
 	if = {
 		limit = {
 			var:zz_current_magic_reagent ?= flag:mages_power

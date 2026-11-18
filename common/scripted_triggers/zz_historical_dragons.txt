@@ -1,154 +1,52 @@
 ﻿
-
+# Overridden by the Old Man mod, which adds the dragon Anogres.
+is_character_dragon_anogres = {
+	always = no
+}
 agot_has_canon_rider = {
 	OR = {
-		AND = {
-			exists = character:dragon_Anogres
-			scope:dragon = character:dragon_Anogres
-		}
-		AND = {
-			exists = character:dragon_vermithrax
-			scope:dragon = character:dragon_vermithrax
-		}
-		AND = {
-			exists = character:dragon_anogaros
-			scope:dragon = character:dragon_anogaros
-		}
-		AND = {
-			exists = character:dragon_balerion
-			scope:dragon = character:dragon_balerion
-		}
-		AND = {
-			exists = character:dragon_nessarion
-			scope:dragon = character:dragon_nessarion
-		}
-		AND = {
-			exists = character:dragon_archonei
-			scope:dragon = character:dragon_archonei
-		}
-		AND = {
-			exists = character:dragon_meraxes
-			scope:dragon = character:dragon_meraxes
-		}
-		AND = {
-			exists = character:dragon_vhagar
-			scope:dragon = character:dragon_vhagar
-		}
-		AND = {
-			exists = character:dragon_quicksilver
-			scope:dragon = character:dragon_quicksilver
-		}
-		AND = {
-			exists = character:dragon_dreamfyre
-			scope:dragon = character:dragon_dreamfyre
-		}
-		AND = {
-			exists = character:dragon_vermithor
-			scope:dragon = character:dragon_vermithor
-		}
-		AND = {
-			exists = character:dragon_silverwing
-			scope:dragon = character:dragon_silverwing
-		}
-		AND = {
-			exists = character:dragon_meleys
-			scope:dragon = character:dragon_meleys
-		}
-		AND = {
-			exists = character:dragon_caraxes
-			scope:dragon = character:dragon_caraxes
-		}
-		AND = {
-			exists = character:dragon_sheepstealer
-			scope:dragon = character:dragon_sheepstealer
-		}
-		AND = {
-			exists = character:dragon_sunfyre
-			scope:dragon = character:dragon_sunfyre
-		}
-		AND = {
-			exists = character:dragon_tessarion
-			scope:dragon = character:dragon_tessarion
-		}
-		AND = {
-			exists = character:dragon_syrax
-			scope:dragon = character:dragon_syrax
-		}
-		AND = {
-			exists = character:dragon_seasmoke
-			scope:dragon = character:dragon_seasmoke
-		}
-		AND = {
-			exists = character:dragon_moondancer
-			scope:dragon = character:dragon_moondancer
-		}
-		AND = {
-			exists = character:dragon_rhaena_1
-			scope:dragon = character:dragon_rhaena_1
-		}
-		AND = {
-			exists = character:dragon_shrykos
-			scope:dragon = character:dragon_shrykos
-		}
-		AND = {
-			exists = character:dragon_morghul
-			scope:dragon = character:dragon_morghul
-		}
-		AND = {
-			exists = character:dragon_vermax
-			scope:dragon = character:dragon_vermax
-		}
-		AND = {
-			exists = character:dragon_arrax
-			scope:dragon = character:dragon_arrax
-		}
-		AND = {
-			exists = character:dragon_tyraxes
-			scope:dragon = character:dragon_tyraxes
-		}
-		AND = {
-			exists = character:dragon_stormcloud
-			scope:dragon = character:dragon_stormcloud
-		}
-		AND = {
-			exists = character:dragon_morning
-			scope:dragon = character:dragon_morning
-		}
-		AND = {
-			exists = character:dragon_nightfyre
-			scope:dragon = character:dragon_nightfyre
-		}
-		AND = {
-			exists = character:dragon_drogon
-			scope:dragon = character:dragon_drogon
-		}
-		AND = {
-			exists = character:dragon_vassarion
-			scope:dragon = character:dragon_vassarion
-		}
-		AND = {
-			exists = character:dragon_rovax
-			scope:dragon = character:dragon_rovax
-		}
-		AND = {
-			exists = character:dragon_neltharion
-			scope:dragon = character:dragon_neltharion
-		}
-		AND = {
-			exists = character:dragon_pythax
-			scope:dragon = character:dragon_pythax
-		}
-		AND = {
-			exists = character:dragon_terrax
-			scope:dragon = character:dragon_terrax
-		}
+		is_character_dragon_anogres = yes
+		is_character_dragon_vermithrax = yes
+		is_character_dragon_anogaros = yes
+		is_character_dragon_balerion = yes
+		is_character_dragon_nessarion = yes
+		is_character_dragon_archonei = yes
+		is_character_dragon_meraxes = yes
+		is_character_dragon_vhagar = yes
+		is_character_dragon_quicksilver = yes
+		is_character_dragon_dreamfyre = yes
+		is_character_dragon_vermithor = yes
+		is_character_dragon_silverwing = yes
+		is_character_dragon_meleys = yes
+		is_character_dragon_caraxes = yes
+		is_character_dragon_sheepstealer = yes
+		is_character_dragon_sunfyre = yes
+		is_character_dragon_tessarion = yes
+		is_character_dragon_syrax = yes
+		is_character_dragon_seasmoke = yes
+		is_character_dragon_moondancer = yes
+		is_character_dragon_rhaena_1 = yes
+		is_character_dragon_shrykos = yes
+		is_character_dragon_morghul = yes
+		is_character_dragon_vermax = yes
+		is_character_dragon_arrax = yes
+		is_character_dragon_tyraxes = yes
+		is_character_dragon_stormcloud = yes
+		is_character_dragon_morning = yes
+		is_character_dragon_nightfyre = yes
+		is_character_dragon_drogon = yes
+		is_character_dragon_vassarion = yes
+		is_character_dragon_rovax = yes
+		is_character_dragon_neltharion = yes
+		is_character_dragon_pythax = yes
+		is_character_dragon_terrax = yes
 	}
 }
 
 
 is_historical_dragon = {
 	OR = {
-		this = character:dragon_Anogres
+		is_character_dragon_anogres = yes
 		# Five Dragons of Aenar
 		this = character:dragon_vermithrax
 		this = character:dragon_anogaros
@@ -195,6 +93,7 @@ is_historical_dragon = {
 		this = character:dragon_maegor_9
 		this = character:dragon_maegor_10
 		this = character:dragon_maegor_11
+		this = character:dragon_maegor_12
 		this = character:dragon_aenys_1
 		this = character:dragon_aenys_2
 		this = character:dragon_aerea_1

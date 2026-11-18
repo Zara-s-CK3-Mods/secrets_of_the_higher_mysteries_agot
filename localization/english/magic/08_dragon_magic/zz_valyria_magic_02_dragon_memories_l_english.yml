@@ -38,3 +38,13 @@
   zz_valyria_magic_dragon_magic_007.memory_desc: "$zz_mem_01$ [dragon_magic] - $zz_valyria_magic_dragon_magic.007.name$ $zz_mem_loc$"
   zz_valyria_magic_dragon_magic_007.memory_desc_second_perspective: "$zz_mem_02$ [dragon_magic] - $zz_valyria_magic_dragon_magic.007.name$ $zz_mem_loc$"
   zz_valyria_magic_dragon_magic_007.memory_desc_third_perspective: "$zz_mem_03$ [dragon_magic] - $zz_valyria_magic_dragon_magic.007.name$ $zz_mem_loc$"
+
+  zz_valyria_magic_dragon_magic_008: "[dragon_magic] - $zz_valyria_magic_dragon_magic.008.name$"
+  zz_valyria_magic_dragon_magic_008.memory_desc: "$zz_mem_01$ [dragon_magic] - $zz_valyria_magic_dragon_magic.008.name$ $zz_mem_loc$"
+  zz_valyria_magic_dragon_magic_008.memory_desc_second_perspective: "$zz_mem_02$ [dragon_magic] - $zz_valyria_magic_dragon_magic.008.name$ $zz_mem_loc$"
+  zz_valyria_magic_dragon_magic_008.memory_desc_third_perspective: "$zz_mem_03$ [dragon_magic] - $zz_valyria_magic_dragon_magic.008.name$ $zz_mem_loc$"
+
+  zz_valyria_magic_dragon_magic_009: "[dragon_magic] - $zz_valyria_magic_dragon_magic.009.name$"
+  zz_valyria_magic_dragon_magic_009.memory_desc: "$zz_mem_01$ [dragon_magic] - $zz_valyria_magic_dragon_magic.009.name$ $zz_mem_loc$"
+  zz_valyria_magic_dragon_magic_009.memory_desc_second_perspective: "$zz_mem_02$ [dragon_magic] - $zz_valyria_magic_dragon_magic.009.name$ $zz_mem_loc$"
+  zz_valyria_magic_dragon_magic_009.memory_desc_third_perspective: "$zz_mem_03$ [dragon_magic] - $zz_valyria_magic_dragon_magic.009.name$ $zz_mem_loc$"

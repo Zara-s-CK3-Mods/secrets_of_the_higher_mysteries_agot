@@ -2,6 +2,50 @@
 	
 }
 
+zz_valyria_damage_army_regiments = {
+	while = {
+		count = zz_value_army_regiments_damage_mystery
+		random_army_maa_regiment = {
+			limit = {
+				maa_current_troops_count > 0
+			}
+			change_maa_troops_count = -1 
+		}	
+	}
+}
+zz_valyria_heal_army_regiments = {
+	while = {
+		count = zz_value_army_regiments_heal_mystery
+		random_army_maa_regiment = {
+			limit = {
+				maa_current_troops_count < maa_max_troops_count
+			}
+			change_maa_troops_count = 1 
+		}	
+	}
+}
+zz_valyria_damage_owned_regiments = {
+	while = {
+		count = zz_value_owned_regiments_damage_mystery
+		random_maa_regiment = {
+			limit = {
+				maa_current_troops_count > 0
+			}
+			change_maa_troops_count = -1 
+		}	
+	}
+}
+zz_valyria_heal_owned_regiments = {
+	while = {
+		count = zz_value_owned_regiments_heal_mystery
+		random_maa_regiment = {
+			limit = {
+				maa_current_troops_count < maa_max_troops_count
+			}
+			change_maa_troops_count = 1 
+		}	
+	}
+}
 
 zz_make_list_trait_mage_effect = {
 	if = { 
@@ -16,6 +60,17 @@ zz_make_list_trait_mage_effect = {
 		}
 	}
 	every_spouse_mage = {
+		scope:$SCOPE$ = {
+			add_to_variable_list = {
+				name = $LIST$
+				target = prev
+			}
+		}
+	}
+	every_concubine = {
+		limit = {
+			has_trait = zz_magister
+		}
 		scope:$SCOPE$ = {
 			add_to_variable_list = {
 				name = $LIST$
@@ -72,6 +127,17 @@ zz_valyria_make_zz_valyria_make_mages_list = {
 		}
 	}
 	every_spouse = {
+		limit = {
+			has_trait = zz_magister
+		}
+		scope:$MAGIC_USER$ = {
+			add_to_variable_list = {
+				name = mages_list
+				target = prev
+			}
+		}
+	}
+	every_concubine = {
 		limit = {
 			has_trait = zz_magister
 		}
@@ -173,6 +239,17 @@ zz_valyria_make_realm_mage_list = {
 					target = prev
 				}
 			}
+		}
+		every_concubine = {
+			limit = {
+				has_trait = zz_magister
+			}
+			scope:$MAGIC_USER$ = {
+				add_to_variable_list = {
+					name = mage_list
+					target = prev
+				}
+			}
 		} 
 		house ?= {
 			every_house_mage = {
@@ -218,6 +295,17 @@ zz_valyria_make_mage_list = {
 		}
 	}
 	every_spouse = {
+		limit = {
+			has_trait = zz_magister
+		}
+		scope:$MAGIC_USER$ = {
+			add_to_variable_list = {
+				name = mage_list
+				target = prev
+			}
+		}
+	}
+	every_concubine = {
 		limit = {
 			has_trait = zz_magister
 		}
@@ -303,7 +391,8 @@ zz_valyria_make_spell_list = {
 	scope:$MAGIC_CASTER$ = {
 		every_memory = {
 			limit = { 
-				has_memory_category = magic 
+				has_memory_category = magic
+				zz_valyria_is_duel_spell_memory_trigger = no # used in single combat instead 
 			}
 			scope:$MAGIC_USER$ = {
 				add_to_variable_list = {
@@ -422,6 +511,20 @@ zz_valyria_make_item_caster_list = {
 			}
 		}
 	}
+	every_concubine = {
+		limit = {
+			any_character_artifact = {
+				has_variable = spell_name
+				var:item_type ?= flag:scroll
+			}
+		}
+		scope:$MAGIC_USER$ = {
+			add_to_variable_list = {
+				name = item_caster_list
+				target = prev
+			}
+		}
+	}
 	every_courtier_or_guest = {
 		limit = {
 			any_character_artifact = {
@@ -485,6 +588,19 @@ zz_valyria_make_scroll_learner_list = {
 			target = prev
 		}
 		every_spouse = {
+			limit = {
+				not = {
+					has_trait = dragon
+				}
+			}
+			scope:$MAGIC_USER$ = {
+				add_to_variable_list = {
+					name = zz_valyria_scroll_learner_list
+					target = prev
+				}
+			}
+		}
+		every_concubine = {
 			limit = {
 				not = {
 					has_trait = dragon
@@ -596,6 +712,20 @@ zz_valyria_make_scroll_learner_not_mage_list = {
 		}
 		
 		every_spouse = {
+			limit = {
+				not = {
+					has_trait = dragon
+					has_trait = zz_magister
+				}
+			}
+			scope:$MAGIC_USER$ = {
+				add_to_variable_list = {
+					name = zz_valyria_scroll_learner_not_mage_list
+					target = prev
+				}
+			}
+		}
+		every_concubine = {
 			limit = {
 				not = {
 					has_trait = dragon
@@ -723,6 +853,20 @@ zz_valyria_make_scroll_learner_mage_list = {
 				}
 			}
 		}
+		every_concubine = {
+			limit = {
+				has_trait = zz_magister
+				not = {
+					has_trait = dragon
+				}
+			}
+			scope:$MAGIC_USER$ = {
+				add_to_variable_list = {
+					name = zz_valyria_scroll_learner_mage_list
+					target = prev
+				}
+			}
+		}
 		every_close_or_extended_family_member = {
 			limit = {
 				has_trait = zz_magister
@@ -810,6 +954,7 @@ zz_valyria_make_scroll_list = {
 			limit = { 
 				has_variable = spell_name
 				var:item_type = flag:scroll
+				zz_valyria_is_duel_spell_scroll_trigger = no # used in single combat instead
 			}
 			scope:$MAGIC_USER$ = {
 				add_to_variable_list = {
@@ -850,6 +995,25 @@ zz_valyria_make_magic_master_list = {
 		}
 	}
 	every_spouse = {
+		limit = {
+			has_trait = zz_magister
+			has_trait_xp = {
+				trait = zz_magister
+				track = secrets_of_the_higher_mysteries
+				value >= 100
+			}
+			NOT = {
+				any_relation = { type = zz_magic_master }
+			}
+		}
+		scope:$MAGIC_USER$ = {
+			add_to_variable_list = {
+				name = magic_master_list
+				target = prev
+			}
+		}
+	}
+	every_concubine = {
 		limit = {
 			has_trait = zz_magister
 			has_trait_xp = {
@@ -978,6 +1142,35 @@ zz_valyria_make_magic_learner_list = {
 			}
 		}
 		every_spouse = {
+			limit = {
+				OR = {
+					has_trait_xp = {
+						trait = zz_magister
+						track = secrets_of_the_higher_mysteries
+						value < 25
+					}
+					NOT = {
+						has_trait = zz_magister
+					}
+				}
+				NOT  = {	
+					has_trait = dragon
+				}
+				NOT = {
+					any_relation = { type = zz_magic_master }
+				}
+				NOT = {
+					any_relation = { type = zz_magic_apprentice  }
+				}
+			}
+			scope:$MAGIC_USER$ = {
+				add_to_variable_list = {
+					name = magic_learner_list
+					target = prev
+				}
+			}
+		}
+		every_concubine = {
 			limit = {
 				OR = {
 					has_trait_xp = {
@@ -1144,6 +1337,17 @@ zz_valyria_make_magic_mystery_master_list = {
 			}
 		}
 	}
+	every_concubine = {
+		limit = {
+			has_trait = zz_magister
+		}
+		scope:$MAGIC_USER$ = {
+			add_to_variable_list = {
+				name = magic_mystery_master_list
+				target = prev
+			}
+		}
+	}
 	house ?= {
 		every_house_mage = {
 			scope:$MAGIC_USER$ = {
@@ -1237,6 +1441,19 @@ zz_valyria_make_magic_mystery_learner_list = {
 				}
 			}
 		}
+		every_concubine = {
+			limit = {
+				not = {
+					has_trait = dragon
+				}
+			}
+			scope:$MAGIC_USER$ = {
+				add_to_variable_list = {
+					name = magic_mystery_learner_list
+					target = prev
+				}
+			}
+		}
 		every_close_or_extended_family_member = {
 			limit = {
 				not = {
@@ -1306,6 +1523,20 @@ zz_valyria_make_magic_mystery_learner_not_mage_list = {
 			}
 		}
 		every_spouse = {
+			limit = {
+				not = {
+					has_trait = dragon
+					has_trait = zz_magister
+				}
+			}
+			scope:$MAGIC_USER$ = {
+				add_to_variable_list = {
+					name = magic_mystery_learner_not_mage_list
+					target = prev
+				}
+			}
+		}
+		every_concubine = {
 			limit = {
 				not = {
 					has_trait = dragon
@@ -1404,6 +1635,20 @@ zz_valyria_make_magic_mystery_learner_mage_list = {
 				}
 			}
 		}
+		every_concubine = {
+			limit = {
+				has_trait = zz_magister
+				not = {
+					has_trait = dragon
+				}
+			}
+			scope:$MAGIC_USER$ = {
+				add_to_variable_list = {
+					name = magic_mystery_learner_mage_list
+					target = prev
+				}
+			}
+		}
 		every_close_or_extended_family_member = {
 			limit = {
 				has_trait = zz_magister
@@ -1475,6 +1720,17 @@ zz_valyria_make_scroll_maker_list = {
 		}
 	}
 	every_spouse = {
+		limit = {
+			has_trait = zz_magister
+		}
+		scope:$MAGIC_USER$ = {
+			add_to_variable_list = {
+				name = scroll_maker_list
+				target = prev
+			}
+		}
+	}
+	every_concubine = {
 		limit = {
 			has_trait = zz_magister
 		}
@@ -1705,8 +1961,30 @@ zz_targeted_character_county_selection_list_effect = {
 zz_targed_character_army_selection_list_effect = {
 	clear_variable_list = possible_armies
 	remove_variable = selected_army
+	if = {
+		limit = {
+			exists = var:zz_selected_mystery_army
+		}
+		var:zz_selected_mystery_army = {
+			root = {
+				add_to_variable_list = {
+					name = possible_armies
+					target = prev
+				}
+				if = {
+					limit = {
+						NOT = { has_variable = selected_army }
+					}
+					set_variable = { name = selected_army value = prev }
+				}
+			}
+		}
+	}
 	scope:recipient = {
 		every_army = {
+			limit = {
+				NOT = { root.var:zz_selected_mystery_army ?= this }
+			}
 			root = {
 				add_to_variable_list = {
 					name = possible_armies
@@ -2046,6 +2324,7 @@ zz_valyria_spell_failure_effect = {
 	}
 	if = {
 		limit = {
+			exists = var:zz_miscast_count
 			var:zz_miscast_count >= zz_valyria_miscast_warning_1
 		}
 		send_interface_message = {
@@ -2125,115 +2404,111 @@ zz_valyria_magic_apply_character_modifier_effect = {
 }
 
 zz_enchant_apply_modifier_effect = {
-	if = {
-		limit = {
-			scope:modifier = flag:$MODIFIER$
-		}
-		if = { 
-			limit = { 
-				root = {
-					scope:modifier = flag:item_modifier_11
-				}
-			}
-			scope:secondary_recipient = {
-				set_variable = {
-					name = zz_manacost 
-					value = {
-						value = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_cost_01
-						subtract = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_cost
-					}
-				}
-				zz_valyria_mana_spend = yes
+
+	if = { 
+		limit = { 
+			root = {
+				scope:modifier = flag:item_modifier_11
 			}
 		}
-		if = { 
-			limit = { 
-				root = {
-					scope:modifier = flag:item_modifier_22
+		scope:secondary_recipient = {
+			set_variable = {
+				name = zz_manacost 
+				value = {
+					value = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_cost_01
+					subtract = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_cost
 				}
 			}
-			scope:secondary_recipient = {
-				set_variable = {
-					name = zz_manacost 
-					value = {
-						value = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_cost_02
-						subtract = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_cost
-					}
-				}
-				zz_valyria_mana_spend = yes
+			zz_valyria_mana_spend = yes
+		}
+	}
+	if = { 
+		limit = { 
+			root = {
+				scope:modifier = flag:item_modifier_22
 			}
 		}
-		scope:target = {
-			while = {
-				count = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value_01
-				if = { 
-					limit = { 
-						root = {
-							scope:modifier = flag:item_modifier_11
-						}
-					}
-					if = {
-						limit = {
-							exists = var:item_mana_gain
-						}
-						change_variable = {
-							name = item_mana_gain
-							add = 0.25
-						}
-					}
-					else = {
-						set_variable = {
-							name = item_mana_gain
-							value = 0.25
-						}
-					}
+		scope:secondary_recipient = {
+			set_variable = {
+				name = zz_manacost 
+				value = {
+					value = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_cost_02
+					subtract = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_cost
 				}
-				else_if = { 
-					limit = { 
-						root = {
-							scope:modifier = flag:item_modifier_01
-						}
-					}
-					if = {
-						limit = {
-							exists = var:item_mana_gain_mult
-						}
-						change_variable = {
-							name = item_mana_gain_mult
-							add = 0.01
-						}
-					}
-					else = {
-						set_variable = {
-							name = item_mana_gain_mult
-							value = 0.01
-						}
-					}
-				}
-				else_if = { 
-					limit = { 
-						root = {
-							scope:modifier = flag:item_modifier_22
-						}
-					}
-					if = {
-						limit = {
-							exists = var:item_mana_cap_add
-						}
-						change_variable = {
-							name = item_mana_cap_add
-							add = 5
-						}
-					}
-					else = {
-						set_variable = {
-							name = item_mana_cap_add
-							value = 5
-						}
-					}
-				}
-				add_artifact_modifier = $MODIFIER$
 			}
+			zz_valyria_mana_spend = yes
+		}
+	}
+	scope:target = {
+		while = {
+			count = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value_01
+			if = { 
+				limit = { 
+					root = {
+						scope:modifier = flag:item_modifier_11
+					}
+				}
+				if = {
+					limit = {
+						exists = var:item_mana_gain
+					}
+					change_variable = {
+						name = item_mana_gain
+						add = 0.25
+					}
+				}
+				else = {
+					set_variable = {
+						name = item_mana_gain
+						value = 0.25
+					}
+				}
+			}
+			else_if = { 
+				limit = { 
+					root = {
+						scope:modifier = flag:item_modifier_01
+					}
+				}
+				if = {
+					limit = {
+						exists = var:item_mana_gain_mult
+					}
+					change_variable = {
+						name = item_mana_gain_mult
+						add = 0.01
+					}
+				}
+				else = {
+					set_variable = {
+						name = item_mana_gain_mult
+						value = 0.01
+					}
+				}
+			}
+			else_if = { 
+				limit = { 
+					root = {
+						scope:modifier = flag:item_modifier_22
+					}
+				}
+				if = {
+					limit = {
+						exists = var:item_mana_cap_add
+					}
+					change_variable = {
+						name = item_mana_cap_add
+						add = 5
+					}
+				}
+				else = {
+					set_variable = {
+						name = item_mana_cap_add
+						value = 5
+					}
+				}
+			}
+			add_artifact_modifier = $MODIFIER$
 		}
 	}
 }
@@ -2273,20 +2548,7 @@ zz_valyria_mana_gain = {
 			}
 		}
 	}
-	
-	
-	while = {
-		limit = {
-			has_variable = zz_drops_of_power
-			var:zz_drops_of_power < zz_valyria_mana_cap
-		}
-		count = mana_gain_addition
-		change_variable = {
-			name = zz_drops_of_power
-			add = 1
-		}
-
-	}
+	zz_valyria_mana_add_capped_effect = yes
 	remove_variable = managain
 }
 zz_valyria_mana_gain_passive = {
@@ -2302,19 +2564,35 @@ zz_valyria_mana_gain_passive = {
 		}
 	}
 	set_variable = { name = managain value = this.zz_valyria_drops_power_passive_gain}	
-	while = {
+	zz_valyria_mana_add_capped_effect = yes
+	remove_variable = managain
+}
+
+# Adds var:managain to the drops of power in one step, with the same result as the old loop that added one drop at a time
+# while below the cap: whole drops (rounded), at least one (mana_gain_addition has min = 1), never past the cap, and nothing if
+# already at or over it. The cap (zz_valyria_mana_cap, which scans equipped artifacts) is worked out once, not once per drop
+zz_valyria_mana_add_capped_effect = {
+	set_variable = {
+		name = zz_mana_cap_temp
+		value = zz_valyria_mana_cap
+	}
+	if = {
 		limit = {
-			has_variable = zz_drops_of_power
-			var:zz_drops_of_power < zz_valyria_mana_cap
+			var:zz_drops_of_power < var:zz_mana_cap_temp
 		}
-		count = mana_gain_addition
 		change_variable = {
 			name = zz_drops_of_power
-			add = 1
+			add = {
+				value = mana_gain_addition
+				round = yes
+			}
 		}
-
+		clamp_variable = {
+			name = zz_drops_of_power
+			max = var:zz_mana_cap_temp
+		}
 	}
-	remove_variable = managain
+	remove_variable = zz_mana_cap_temp
 }
 
 zz_valyria_mana_spend_subtract = {
@@ -2327,15 +2605,15 @@ zz_valyria_mana_spend_subtract = {
 	}
 }
 
+# Takes the cost in one step rather than a drop at a time: whole drops (rounded), at least one (mana_cost_subtraction has min = 1)
 zz_valyria_mana_spend = {
-	while = {
-		count = mana_cost_subtraction
-		change_variable = {
-			name = zz_drops_of_power
-			subtract = 1
+	change_variable = {
+		name = zz_drops_of_power
+		subtract = {
+			value = mana_cost_subtraction
+			round = yes
 		}
 	}
-	
 	remove_variable = zz_manacost
 }
 
@@ -2615,6 +2893,9 @@ zz_ui_setup_effect = {
 			value = flag:mystery
 		}
 	}
+	scope:actor = {
+		remove_variable = zz_selected_mystery_army
+	}
 	scope:recipient = {
 		save_scope_as = zz_magic_target
 	}
@@ -2682,7 +2963,7 @@ zz_assign_spell_type = {
 		flag:zz_valyria_magic_blood_magic_014 = { zz_set_spell_type = { SPELL_TARGET_TYPE = unlimited }}
 		flag:zz_valyria_magic_blood_magic_015 = { zz_set_spell_type = { SPELL_TARGET_TYPE = unlimited }}
 		flag:zz_valyria_magic_blood_magic_016 = { zz_set_spell_type = { SPELL_TARGET_TYPE = armies_raised }}
-		flag:zz_valyria_magic_blood_magic_017 = { zz_set_spell_type = { SPELL_TARGET_TYPE = cannot_cast_on_caster_cannot_cast_on_self }}
+		flag:zz_valyria_magic_blood_magic_017 = { zz_set_spell_type = { SPELL_TARGET_TYPE = duel_move }}
 		flag:zz_valyria_magic_blood_magic_018 = { zz_set_spell_type = { SPELL_TARGET_TYPE = unlimited }}
 		flag:zz_valyria_magic_blood_magic_019 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_pregnant }}
 		flag:zz_valyria_magic_blood_magic_020 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_pregnant }}
@@ -2695,6 +2976,18 @@ zz_assign_spell_type = {
 		flag:zz_valyria_magic_blood_magic_027 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
 		flag:zz_valyria_magic_blood_magic_028 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
 		flag:zz_valyria_magic_blood_magic_029 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_blood_magic_030 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_blood_magic_031 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_blood_magic_032 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_blood_magic_033 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_blood_magic_034 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_blood_magic_035 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_blood_magic_036 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_blood_magic_037 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_blood_magic_038 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_blood_magic_039 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_blood_magic_040 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_cannot_cast_on_caster_cannot_cast_on_self }}
+		flag:zz_valyria_magic_blood_magic_041 = { zz_set_spell_type = { SPELL_TARGET_TYPE = duel_move }}
 
 		flag:zz_valyria_magic_dream_magic_001 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_cannot_cast_on_caster_cannot_cast_on_self }}
 		flag:zz_valyria_magic_dream_magic_002 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
@@ -2703,7 +2996,7 @@ zz_assign_spell_type = {
 		flag:zz_valyria_magic_dream_magic_005 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
 		flag:zz_valyria_magic_dream_magic_006 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
 		flag:zz_valyria_magic_dream_magic_007 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
-		flag:zz_valyria_magic_dream_magic_008 = { zz_set_spell_type = { SPELL_TARGET_TYPE = unlimited }}
+		flag:zz_valyria_magic_dream_magic_008 = { zz_set_spell_type = { SPELL_TARGET_TYPE = duel_move }}
 		flag:zz_valyria_magic_dream_magic_009 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
 		flag:zz_valyria_magic_dream_magic_010 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_mage }}
 		flag:zz_valyria_magic_dream_magic_011 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_scheme_owner }}
@@ -2769,6 +3062,37 @@ zz_assign_spell_type = {
 		flag:zz_valyria_magic_dream_magic_071 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_mage }}
 		flag:zz_valyria_magic_dream_magic_072 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_has_treasury }}
 		flag:zz_valyria_magic_dream_magic_073 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_has_provisions }}
+		flag:zz_valyria_magic_dream_magic_074 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_travelling }}
+		flag:zz_valyria_magic_dream_magic_075 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_travelling }}
+		flag:zz_valyria_magic_dream_magic_076 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_dream_magic_077 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_dream_magic_078 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_dream_magic_079 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_dream_magic_080 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_dream_magic_081 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_dream_magic_098 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_dream_magic_099 = { zz_set_spell_type = { SPELL_TARGET_TYPE = cannot_cast_on_caster_cannot_cast_on_self }}
+		flag:zz_valyria_magic_dream_magic_100 = { zz_set_spell_type = { SPELL_TARGET_TYPE = cannot_cast_on_caster_cannot_cast_on_self }}
+		flag:zz_valyria_magic_dream_magic_101 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_dream_magic_102 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_dream_magic_103 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_faction_member }}
+		flag:zz_valyria_magic_dream_magic_104 = { zz_set_spell_type = { SPELL_TARGET_TYPE = duel_move }}
+		flag:zz_valyria_magic_dream_magic_097 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_dream_magic_082 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_dream_magic_083 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
+		flag:zz_valyria_magic_dream_magic_084 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
+		flag:zz_valyria_magic_dream_magic_085 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
+		flag:zz_valyria_magic_dream_magic_086 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
+		flag:zz_valyria_magic_dream_magic_087 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
+		flag:zz_valyria_magic_dream_magic_088 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
+		flag:zz_valyria_magic_dream_magic_089 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
+		flag:zz_valyria_magic_dream_magic_090 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
+		flag:zz_valyria_magic_dream_magic_091 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_dream_magic_092 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_dream_magic_093 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_dream_magic_094 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_dream_magic_095 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_dream_magic_096 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
 
 		flag:zz_valyria_magic_alchemy_magic_001 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
 		flag:zz_valyria_magic_alchemy_magic_002 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
@@ -2786,9 +3110,27 @@ zz_assign_spell_type = {
 		flag:zz_valyria_magic_alchemy_magic_014 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
 		flag:zz_valyria_magic_alchemy_magic_015 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
 		flag:zz_valyria_magic_alchemy_magic_016 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
-		flag:zz_valyria_magic_alchemy_magic_017 = { zz_set_spell_type = { SPELL_TARGET_TYPE = cannot_cast_on_caster_cannot_cast_on_self }}
+		flag:zz_valyria_magic_alchemy_magic_017 = { zz_set_spell_type = { SPELL_TARGET_TYPE = duel_move }}
 		flag:zz_valyria_magic_alchemy_magic_018 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
 		flag:zz_valyria_magic_alchemy_magic_019 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_has_treasury }}
+		flag:zz_valyria_magic_alchemy_magic_020 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_alchemy_magic_021 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_alchemy_magic_024 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
+		flag:zz_valyria_magic_alchemy_magic_025 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_alchemy_magic_026 = { zz_set_spell_type = { SPELL_TARGET_TYPE = armies_raised }}
+		flag:zz_valyria_magic_alchemy_magic_027 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_alchemy_magic_028 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
+		flag:zz_valyria_magic_alchemy_magic_029 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
+		flag:zz_valyria_magic_alchemy_magic_030 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_alchemy_magic_031 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_alchemy_magic_032 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_alchemy_magic_033 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_alchemy_magic_034 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_alchemy_magic_035 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_alchemy_magic_036 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_alchemy_magic_037 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_alchemy_magic_038 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
+		flag:zz_valyria_magic_alchemy_magic_039 = { zz_set_spell_type = { SPELL_TARGET_TYPE = duel_move }}
 
 
 		flag:zz_valyria_magic_shadow_magic_001 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
@@ -2799,7 +3141,7 @@ zz_assign_spell_type = {
 		flag:zz_valyria_magic_shadow_magic_006 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
 		flag:zz_valyria_magic_shadow_magic_007 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
 		flag:zz_valyria_magic_shadow_magic_008 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
-		flag:zz_valyria_magic_shadow_magic_009 = { zz_set_spell_type = { SPELL_TARGET_TYPE = cannot_cast_on_caster_cannot_cast_on_self }}
+		flag:zz_valyria_magic_shadow_magic_009 = { zz_set_spell_type = { SPELL_TARGET_TYPE = duel_move }}
 		flag:zz_valyria_magic_shadow_magic_010 = { zz_set_spell_type = { SPELL_TARGET_TYPE = armies_raised }}
 		flag:zz_valyria_magic_shadow_magic_011 = { zz_set_spell_type = { SPELL_TARGET_TYPE = has_maa }}
 		flag:zz_valyria_magic_shadow_magic_012 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
@@ -2808,8 +3150,24 @@ zz_assign_spell_type = {
 		flag:zz_valyria_magic_shadow_magic_015 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
 		flag:zz_valyria_magic_shadow_magic_016 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
 		flag:zz_valyria_magic_shadow_magic_017 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
+		flag:zz_valyria_magic_shadow_magic_018 = { zz_set_spell_type = { SPELL_TARGET_TYPE = cannot_cast_on_caster_cannot_cast_on_self }}
+		flag:zz_valyria_magic_shadow_magic_019 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
+		flag:zz_valyria_magic_shadow_magic_020 = { zz_set_spell_type = { SPELL_TARGET_TYPE = cannot_cast_on_caster_cannot_cast_on_self }}
+		flag:zz_valyria_magic_shadow_magic_021 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_shadow_magic_022 = { zz_set_spell_type = { SPELL_TARGET_TYPE = cannot_cast_on_caster_cannot_cast_on_self }}
+		flag:zz_valyria_magic_shadow_magic_023 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
+		flag:zz_valyria_magic_shadow_magic_024 = { zz_set_spell_type = { SPELL_TARGET_TYPE = cannot_cast_on_caster_cannot_cast_on_self }}
+		flag:zz_valyria_magic_shadow_magic_025 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
+		flag:zz_valyria_magic_shadow_magic_026 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_secret_knower }}
+		flag:zz_valyria_magic_shadow_magic_027 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_scheme_target }}
+		flag:zz_valyria_magic_shadow_magic_028 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_imprisoned }}
+		flag:zz_valyria_magic_shadow_magic_029 = { zz_set_spell_type = { SPELL_TARGET_TYPE = cannot_cast_on_caster_cannot_cast_on_self }}
+		flag:zz_valyria_magic_shadow_magic_030 = { zz_set_spell_type = { SPELL_TARGET_TYPE = cannot_cast_on_caster_cannot_cast_on_self }}
+		flag:zz_valyria_magic_shadow_magic_031 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_shadow_magic_032 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
+		flag:zz_valyria_magic_shadow_magic_033 = { zz_set_spell_type = { SPELL_TARGET_TYPE = duel_move }}
 
-		flag:zz_valyria_magic_air_magic_001 = { zz_set_spell_type = { SPELL_TARGET_TYPE = cannot_cast_on_caster_cannot_cast_on_self }}
+		flag:zz_valyria_magic_air_magic_001 = { zz_set_spell_type = { SPELL_TARGET_TYPE = duel_move }}
 		flag:zz_valyria_magic_air_magic_002 = { zz_set_spell_type = { SPELL_TARGET_TYPE = has_maa }}
 		flag:zz_valyria_magic_air_magic_003 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
 		flag:zz_valyria_magic_air_magic_004 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
@@ -2826,8 +3184,24 @@ zz_assign_spell_type = {
 		flag:zz_valyria_magic_air_magic_015 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
 		flag:zz_valyria_magic_air_magic_016 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
 		flag:zz_valyria_magic_air_magic_017 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
+		flag:zz_valyria_magic_air_magic_018 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_air_magic_019 = { zz_set_spell_type = { SPELL_TARGET_TYPE = cannot_cast_on_caster_cannot_cast_on_self }}
+		flag:zz_valyria_magic_air_magic_020 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_air_magic_021 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_air_magic_022 = { zz_set_spell_type = { SPELL_TARGET_TYPE = cannot_cast_on_caster_cannot_cast_on_self }}
+		flag:zz_valyria_magic_air_magic_023 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
+		flag:zz_valyria_magic_air_magic_024 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
+		flag:zz_valyria_magic_air_magic_025 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_travelling }}
+		flag:zz_valyria_magic_air_magic_026 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_travelling }}
+		flag:zz_valyria_magic_air_magic_027 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_scheme_target }}
+		flag:zz_valyria_magic_air_magic_028 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_air_magic_029 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_scheme_target_has_agents }}
+		flag:zz_valyria_magic_air_magic_030 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_air_magic_031 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_air_magic_032 = { zz_set_spell_type = { SPELL_TARGET_TYPE = unlimited }}
+		flag:zz_valyria_magic_air_magic_033 = { zz_set_spell_type = { SPELL_TARGET_TYPE = duel_move }}
 
-		flag:zz_valyria_magic_fire_magic_001 = { zz_set_spell_type = { SPELL_TARGET_TYPE = cannot_cast_on_caster_cannot_cast_on_self }}
+		flag:zz_valyria_magic_fire_magic_001 = { zz_set_spell_type = { SPELL_TARGET_TYPE = duel_move }}
 		flag:zz_valyria_magic_fire_magic_002 = { zz_set_spell_type = { SPELL_TARGET_TYPE = armies_raised }}
 		flag:zz_valyria_magic_fire_magic_003 = { zz_set_spell_type = { SPELL_TARGET_TYPE = armies_raised }}
 		flag:zz_valyria_magic_fire_magic_004 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
@@ -2844,8 +3218,24 @@ zz_assign_spell_type = {
 		flag:zz_valyria_magic_fire_magic_015 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
 		flag:zz_valyria_magic_fire_magic_016 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
 		flag:zz_valyria_magic_fire_magic_017 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
+		flag:zz_valyria_magic_fire_magic_018 = { zz_set_spell_type = { SPELL_TARGET_TYPE = armies_raised }}
+		flag:zz_valyria_magic_fire_magic_019 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
+		flag:zz_valyria_magic_fire_magic_020 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_fire_magic_021 = { zz_set_spell_type = { SPELL_TARGET_TYPE = cannot_cast_on_caster_cannot_cast_on_self }}
+		flag:zz_valyria_magic_fire_magic_022 = { zz_set_spell_type = { SPELL_TARGET_TYPE = cannot_cast_on_caster_cannot_cast_on_self }}
+		flag:zz_valyria_magic_fire_magic_023 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
+		flag:zz_valyria_magic_fire_magic_024 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
+		flag:zz_valyria_magic_fire_magic_025 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
+		flag:zz_valyria_magic_fire_magic_026 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_fire_magic_027 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
+		flag:zz_valyria_magic_fire_magic_028 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
+		flag:zz_valyria_magic_fire_magic_029 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_fire_magic_030 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_fire_magic_031 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_fire_magic_032 = { zz_set_spell_type = { SPELL_TARGET_TYPE = unlimited }}
+		flag:zz_valyria_magic_fire_magic_033 = { zz_set_spell_type = { SPELL_TARGET_TYPE = duel_move }}
 
-		flag:zz_valyria_magic_water_magic_001 = { zz_set_spell_type = { SPELL_TARGET_TYPE = cannot_cast_on_caster_cannot_cast_on_self }}
+		flag:zz_valyria_magic_water_magic_001 = { zz_set_spell_type = { SPELL_TARGET_TYPE = duel_move }}
 		flag:zz_valyria_magic_water_magic_002 = { zz_set_spell_type = { SPELL_TARGET_TYPE = armies_raised }}
 		flag:zz_valyria_magic_water_magic_003 = { zz_set_spell_type = { SPELL_TARGET_TYPE = armies_raised }}
 		flag:zz_valyria_magic_water_magic_004 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
@@ -2862,6 +3252,22 @@ zz_assign_spell_type = {
 		flag:zz_valyria_magic_water_magic_015 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
 		flag:zz_valyria_magic_water_magic_016 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
 		flag:zz_valyria_magic_water_magic_017 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
+		flag:zz_valyria_magic_water_magic_018 = { zz_set_spell_type = { SPELL_TARGET_TYPE = has_maa }}
+		flag:zz_valyria_magic_water_magic_019 = { zz_set_spell_type = { SPELL_TARGET_TYPE = armies_raised }}
+		flag:zz_valyria_magic_water_magic_020 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
+		flag:zz_valyria_magic_water_magic_021 = { zz_set_spell_type = { SPELL_TARGET_TYPE = maa_damaged }}
+		flag:zz_valyria_magic_water_magic_022 = { zz_set_spell_type = { SPELL_TARGET_TYPE = cannot_cast_on_caster_cannot_cast_on_self }}
+		flag:zz_valyria_magic_water_magic_023 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_water_magic_024 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
+		flag:zz_valyria_magic_water_magic_025 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_water_magic_026 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_water_magic_027 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_water_magic_028 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_water_magic_029 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_secret_owner }}
+		flag:zz_valyria_magic_water_magic_030 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only_is_landed }}
+		flag:zz_valyria_magic_water_magic_031 = { zz_set_spell_type = { SPELL_TARGET_TYPE = human_only }}
+		flag:zz_valyria_magic_water_magic_032 = { zz_set_spell_type = { SPELL_TARGET_TYPE = armies_raised }}
+		flag:zz_valyria_magic_water_magic_033 = { zz_set_spell_type = { SPELL_TARGET_TYPE = duel_move }}
 
 		flag:zz_valyria_magic_dragon_magic_001 = { zz_set_spell_type = { SPELL_TARGET_TYPE = has_dead_dragon_egg }}
 		flag:zz_valyria_magic_dragon_magic_002 = { zz_set_spell_type = { SPELL_TARGET_TYPE = dragon_female_only }}
@@ -2870,6 +3276,8 @@ zz_assign_spell_type = {
 		flag:zz_valyria_magic_dragon_magic_005 = { zz_set_spell_type = { SPELL_TARGET_TYPE = dragon_only }}
 		flag:zz_valyria_magic_dragon_magic_006 = { zz_set_spell_type = { SPELL_TARGET_TYPE = has_dragon_egg_cradled_or_pitted }}
 		flag:zz_valyria_magic_dragon_magic_007 = { zz_set_spell_type = { SPELL_TARGET_TYPE = dragon_only }}
+		flag:zz_valyria_magic_dragon_magic_008 = { zz_set_spell_type = { SPELL_TARGET_TYPE = dragon_only }}
+		flag:zz_valyria_magic_dragon_magic_009 = { zz_set_spell_type = { SPELL_TARGET_TYPE = dragon_only }}
 	}
 }
 
@@ -2947,8 +3355,10 @@ zz_add_spell = {
 				}
 				add_trait_force_tooltip = zz_magister
 				
-				save_scope_as = zz_magic_user
-				zz_valyria_make_mage_list =  {MAGIC_USER = zz_magic_user}
+				# Own scope name: the callers (e.g. the scroll learning window) keep zz_magic_user saved as the player,
+				# and overwriting it made their list rebuilds fill the new mage's lists instead, leaving the window's empty
+				save_scope_as = zz_new_mage
+				zz_valyria_make_mage_list =  {MAGIC_USER = zz_new_mage}
 			}
 		}		
 	}
@@ -3248,6 +3658,20 @@ zz_spell_trigger_switch_effect = {
 		flag:zz_valyria_magic_blood_magic_027 = { $EFFECT$ = {MAGIC = blood NUMBER = 027} }
 		flag:zz_valyria_magic_blood_magic_028 = { $EFFECT$ = {MAGIC = blood NUMBER = 028} }
 		flag:zz_valyria_magic_blood_magic_029 = { $EFFECT$ = {MAGIC = blood NUMBER = 029} }
+		flag:zz_valyria_magic_blood_magic_030 = { $EFFECT$ = {MAGIC = blood NUMBER = 030} }
+		flag:zz_valyria_magic_blood_magic_031 = { $EFFECT$ = {MAGIC = blood NUMBER = 031} }
+		flag:zz_valyria_magic_blood_magic_032 = { $EFFECT$ = {MAGIC = blood NUMBER = 032} }
+		flag:zz_valyria_magic_blood_magic_033 = { $EFFECT$ = {MAGIC = blood NUMBER = 033} }
+		flag:zz_valyria_magic_blood_magic_034 = { $EFFECT$ = {MAGIC = blood NUMBER = 034} }
+		flag:zz_valyria_magic_blood_magic_035 = { $EFFECT$ = {MAGIC = blood NUMBER = 035} }
+		flag:zz_valyria_magic_blood_magic_036 = { $EFFECT$ = {MAGIC = blood NUMBER = 036} }
+		flag:zz_valyria_magic_blood_magic_037 = { $EFFECT$ = {MAGIC = blood NUMBER = 037} }
+		flag:zz_valyria_magic_blood_magic_038 = { $EFFECT$ = {MAGIC = blood NUMBER = 038} }
+		flag:zz_valyria_magic_blood_magic_039 = { $EFFECT$ = {MAGIC = blood NUMBER = 039} }
+		flag:zz_valyria_magic_blood_magic_040 = { $EFFECT$ = {MAGIC = blood NUMBER = 040} }
+		flag:zz_valyria_magic_blood_magic_041 = { $EFFECT$ = {MAGIC = blood NUMBER = 041} }
+
+
 
 		flag:zz_valyria_magic_dream_magic_001 = { $EFFECT$ = {MAGIC = dream NUMBER = 001} }
 		flag:zz_valyria_magic_dream_magic_002 = { $EFFECT$ = {MAGIC = dream NUMBER = 002} }
@@ -3322,6 +3746,37 @@ zz_spell_trigger_switch_effect = {
 		flag:zz_valyria_magic_dream_magic_071 = { $EFFECT$ = {MAGIC = dream NUMBER = 071} }
 		flag:zz_valyria_magic_dream_magic_072 = { $EFFECT$ = {MAGIC = dream NUMBER = 072} }
 		flag:zz_valyria_magic_dream_magic_073 = { $EFFECT$ = {MAGIC = dream NUMBER = 073} }
+		flag:zz_valyria_magic_dream_magic_074 = { $EFFECT$ = {MAGIC = dream NUMBER = 074} }
+		flag:zz_valyria_magic_dream_magic_075 = { $EFFECT$ = {MAGIC = dream NUMBER = 075} }
+		flag:zz_valyria_magic_dream_magic_076 = { $EFFECT$ = {MAGIC = dream NUMBER = 076} }
+		flag:zz_valyria_magic_dream_magic_077 = { $EFFECT$ = {MAGIC = dream NUMBER = 077} }
+		flag:zz_valyria_magic_dream_magic_078 = { $EFFECT$ = {MAGIC = dream NUMBER = 078} }
+		flag:zz_valyria_magic_dream_magic_079 = { $EFFECT$ = {MAGIC = dream NUMBER = 079} }
+		flag:zz_valyria_magic_dream_magic_080 = { $EFFECT$ = {MAGIC = dream NUMBER = 080} }
+		flag:zz_valyria_magic_dream_magic_081 = { $EFFECT$ = {MAGIC = dream NUMBER = 081} }
+		flag:zz_valyria_magic_dream_magic_098 = { $EFFECT$ = {MAGIC = dream NUMBER = 098} }
+		flag:zz_valyria_magic_dream_magic_099 = { $EFFECT$ = {MAGIC = dream NUMBER = 099} }
+		flag:zz_valyria_magic_dream_magic_100 = { $EFFECT$ = {MAGIC = dream NUMBER = 100} }
+		flag:zz_valyria_magic_dream_magic_101 = { $EFFECT$ = {MAGIC = dream NUMBER = 101} }
+		flag:zz_valyria_magic_dream_magic_102 = { $EFFECT$ = {MAGIC = dream NUMBER = 102} }
+		flag:zz_valyria_magic_dream_magic_103 = { $EFFECT$ = {MAGIC = dream NUMBER = 103} }
+		flag:zz_valyria_magic_dream_magic_104 = { $EFFECT$ = {MAGIC = dream NUMBER = 104} }
+		flag:zz_valyria_magic_dream_magic_097 = { $EFFECT$ = {MAGIC = dream NUMBER = 097} }
+		flag:zz_valyria_magic_dream_magic_082 = { $EFFECT$ = {MAGIC = dream NUMBER = 082} }
+		flag:zz_valyria_magic_dream_magic_083 = { $EFFECT$ = {MAGIC = dream NUMBER = 083} }
+		flag:zz_valyria_magic_dream_magic_084 = { $EFFECT$ = {MAGIC = dream NUMBER = 084} }
+		flag:zz_valyria_magic_dream_magic_085 = { $EFFECT$ = {MAGIC = dream NUMBER = 085} }
+		flag:zz_valyria_magic_dream_magic_086 = { $EFFECT$ = {MAGIC = dream NUMBER = 086} }
+		flag:zz_valyria_magic_dream_magic_087 = { $EFFECT$ = {MAGIC = dream NUMBER = 087} }
+		flag:zz_valyria_magic_dream_magic_088 = { $EFFECT$ = {MAGIC = dream NUMBER = 088} }
+		flag:zz_valyria_magic_dream_magic_089 = { $EFFECT$ = {MAGIC = dream NUMBER = 089} }
+		flag:zz_valyria_magic_dream_magic_090 = { $EFFECT$ = {MAGIC = dream NUMBER = 090} }
+		flag:zz_valyria_magic_dream_magic_091 = { $EFFECT$ = {MAGIC = dream NUMBER = 091} }
+		flag:zz_valyria_magic_dream_magic_092 = { $EFFECT$ = {MAGIC = dream NUMBER = 092} }
+		flag:zz_valyria_magic_dream_magic_093 = { $EFFECT$ = {MAGIC = dream NUMBER = 093} }
+		flag:zz_valyria_magic_dream_magic_094 = { $EFFECT$ = {MAGIC = dream NUMBER = 094} }
+		flag:zz_valyria_magic_dream_magic_095 = { $EFFECT$ = {MAGIC = dream NUMBER = 095} }
+		flag:zz_valyria_magic_dream_magic_096 = { $EFFECT$ = {MAGIC = dream NUMBER = 096} }
 
 		flag:zz_valyria_magic_alchemy_magic_001 = { $EFFECT$ = {MAGIC = alchemy NUMBER = 001} }
 		flag:zz_valyria_magic_alchemy_magic_002 = { $EFFECT$ = {MAGIC = alchemy NUMBER = 002} }
@@ -3340,8 +3795,27 @@ zz_spell_trigger_switch_effect = {
 		flag:zz_valyria_magic_alchemy_magic_015 = { $EFFECT$ = {MAGIC = alchemy NUMBER = 015} }
 		flag:zz_valyria_magic_alchemy_magic_016 = { $EFFECT$ = {MAGIC = alchemy NUMBER = 016} }
 		flag:zz_valyria_magic_alchemy_magic_017 = { $EFFECT$ = {MAGIC = alchemy NUMBER = 017} }
-		flag:zz_valyria_magic_alchemy_magic_018 = { $EFFECT$ = {MAGIC = alchemy NUMBER = 017} }
-		flag:zz_valyria_magic_alchemy_magic_019 = { $EFFECT$ = {MAGIC = alchemy NUMBER = 017} }
+		flag:zz_valyria_magic_alchemy_magic_018 = { $EFFECT$ = {MAGIC = alchemy NUMBER = 018} }
+		flag:zz_valyria_magic_alchemy_magic_019 = { $EFFECT$ = {MAGIC = alchemy NUMBER = 019} }
+		flag:zz_valyria_magic_alchemy_magic_020 = { $EFFECT$ = {MAGIC = alchemy NUMBER = 020} }
+		flag:zz_valyria_magic_alchemy_magic_021 = { $EFFECT$ = {MAGIC = alchemy NUMBER = 021} }
+		flag:zz_valyria_magic_alchemy_magic_024 = { $EFFECT$ = {MAGIC = alchemy NUMBER = 024} }
+		flag:zz_valyria_magic_alchemy_magic_025 = { $EFFECT$ = {MAGIC = alchemy NUMBER = 025} }
+		flag:zz_valyria_magic_alchemy_magic_026 = { $EFFECT$ = {MAGIC = alchemy NUMBER = 026} }
+		flag:zz_valyria_magic_alchemy_magic_027 = { $EFFECT$ = {MAGIC = alchemy NUMBER = 027} }
+		flag:zz_valyria_magic_alchemy_magic_028 = { $EFFECT$ = {MAGIC = alchemy NUMBER = 028} }
+		flag:zz_valyria_magic_alchemy_magic_029 = { $EFFECT$ = {MAGIC = alchemy NUMBER = 029} }
+		flag:zz_valyria_magic_alchemy_magic_030 = { $EFFECT$ = {MAGIC = alchemy NUMBER = 030} }
+		flag:zz_valyria_magic_alchemy_magic_031 = { $EFFECT$ = {MAGIC = alchemy NUMBER = 031} }
+		flag:zz_valyria_magic_alchemy_magic_032 = { $EFFECT$ = {MAGIC = alchemy NUMBER = 032} }
+		flag:zz_valyria_magic_alchemy_magic_033 = { $EFFECT$ = {MAGIC = alchemy NUMBER = 033} }
+		flag:zz_valyria_magic_alchemy_magic_034 = { $EFFECT$ = {MAGIC = alchemy NUMBER = 034} }
+		flag:zz_valyria_magic_alchemy_magic_035 = { $EFFECT$ = {MAGIC = alchemy NUMBER = 035} }
+		flag:zz_valyria_magic_alchemy_magic_036 = { $EFFECT$ = {MAGIC = alchemy NUMBER = 036} }
+		flag:zz_valyria_magic_alchemy_magic_037 = { $EFFECT$ = {MAGIC = alchemy NUMBER = 037} }
+		flag:zz_valyria_magic_alchemy_magic_038 = { $EFFECT$ = {MAGIC = alchemy NUMBER = 038} }
+		flag:zz_valyria_magic_alchemy_magic_039 = { $EFFECT$ = {MAGIC = alchemy NUMBER = 039} }
+
 
 		flag:zz_valyria_magic_shadow_magic_001 = { $EFFECT$ = {MAGIC = shadow NUMBER = 001} }
 		flag:zz_valyria_magic_shadow_magic_002 = { $EFFECT$ = {MAGIC = shadow NUMBER = 002} }
@@ -3360,6 +3834,22 @@ zz_spell_trigger_switch_effect = {
 		flag:zz_valyria_magic_shadow_magic_015 = { $EFFECT$ = {MAGIC = shadow NUMBER = 015} }
 		flag:zz_valyria_magic_shadow_magic_016 = { $EFFECT$ = {MAGIC = shadow NUMBER = 016} }
 		flag:zz_valyria_magic_shadow_magic_017 = { $EFFECT$ = {MAGIC = shadow NUMBER = 017} }
+		flag:zz_valyria_magic_shadow_magic_018 = { $EFFECT$ = {MAGIC = shadow NUMBER = 018} }
+		flag:zz_valyria_magic_shadow_magic_019 = { $EFFECT$ = {MAGIC = shadow NUMBER = 019} }
+		flag:zz_valyria_magic_shadow_magic_020 = { $EFFECT$ = {MAGIC = shadow NUMBER = 020} }
+		flag:zz_valyria_magic_shadow_magic_021 = { $EFFECT$ = {MAGIC = shadow NUMBER = 021} }
+		flag:zz_valyria_magic_shadow_magic_022 = { $EFFECT$ = {MAGIC = shadow NUMBER = 022} }
+		flag:zz_valyria_magic_shadow_magic_023 = { $EFFECT$ = {MAGIC = shadow NUMBER = 023} }
+		flag:zz_valyria_magic_shadow_magic_024 = { $EFFECT$ = {MAGIC = shadow NUMBER = 024} }
+		flag:zz_valyria_magic_shadow_magic_025 = { $EFFECT$ = {MAGIC = shadow NUMBER = 025} }
+		flag:zz_valyria_magic_shadow_magic_026 = { $EFFECT$ = {MAGIC = shadow NUMBER = 026} }
+		flag:zz_valyria_magic_shadow_magic_027 = { $EFFECT$ = {MAGIC = shadow NUMBER = 027} }
+		flag:zz_valyria_magic_shadow_magic_028 = { $EFFECT$ = {MAGIC = shadow NUMBER = 028} }
+		flag:zz_valyria_magic_shadow_magic_029 = { $EFFECT$ = {MAGIC = shadow NUMBER = 029} }
+		flag:zz_valyria_magic_shadow_magic_030 = { $EFFECT$ = {MAGIC = shadow NUMBER = 030} }
+		flag:zz_valyria_magic_shadow_magic_031 = { $EFFECT$ = {MAGIC = shadow NUMBER = 031} }
+		flag:zz_valyria_magic_shadow_magic_032 = { $EFFECT$ = {MAGIC = shadow NUMBER = 032} }
+		flag:zz_valyria_magic_shadow_magic_033 = { $EFFECT$ = {MAGIC = shadow NUMBER = 033} }
 
 		flag:zz_valyria_magic_air_magic_001 = { $EFFECT$ = {MAGIC = air NUMBER = 001} }
 		flag:zz_valyria_magic_air_magic_002 = { $EFFECT$ = {MAGIC = air NUMBER = 002} }
@@ -3378,6 +3868,22 @@ zz_spell_trigger_switch_effect = {
 		flag:zz_valyria_magic_air_magic_015 = { $EFFECT$ = {MAGIC = air NUMBER = 015} }
 		flag:zz_valyria_magic_air_magic_016 = { $EFFECT$ = {MAGIC = air NUMBER = 016} }
 		flag:zz_valyria_magic_air_magic_017 = { $EFFECT$ = {MAGIC = air NUMBER = 017} }
+		flag:zz_valyria_magic_air_magic_018 = { $EFFECT$ = {MAGIC = air NUMBER = 018} }
+		flag:zz_valyria_magic_air_magic_019 = { $EFFECT$ = {MAGIC = air NUMBER = 019} }
+		flag:zz_valyria_magic_air_magic_020 = { $EFFECT$ = {MAGIC = air NUMBER = 020} }
+		flag:zz_valyria_magic_air_magic_021 = { $EFFECT$ = {MAGIC = air NUMBER = 021} }
+		flag:zz_valyria_magic_air_magic_022 = { $EFFECT$ = {MAGIC = air NUMBER = 022} }
+		flag:zz_valyria_magic_air_magic_023 = { $EFFECT$ = {MAGIC = air NUMBER = 023} }
+		flag:zz_valyria_magic_air_magic_024 = { $EFFECT$ = {MAGIC = air NUMBER = 024} }
+		flag:zz_valyria_magic_air_magic_025 = { $EFFECT$ = {MAGIC = air NUMBER = 025} }
+		flag:zz_valyria_magic_air_magic_026 = { $EFFECT$ = {MAGIC = air NUMBER = 026} }
+		flag:zz_valyria_magic_air_magic_027 = { $EFFECT$ = {MAGIC = air NUMBER = 027} }
+		flag:zz_valyria_magic_air_magic_028 = { $EFFECT$ = {MAGIC = air NUMBER = 028} }
+		flag:zz_valyria_magic_air_magic_029 = { $EFFECT$ = {MAGIC = air NUMBER = 029} }
+		flag:zz_valyria_magic_air_magic_030 = { $EFFECT$ = {MAGIC = air NUMBER = 030} }
+		flag:zz_valyria_magic_air_magic_031 = { $EFFECT$ = {MAGIC = air NUMBER = 031} }
+		flag:zz_valyria_magic_air_magic_032 = { $EFFECT$ = {MAGIC = air NUMBER = 032} }
+		flag:zz_valyria_magic_air_magic_033 = { $EFFECT$ = {MAGIC = air NUMBER = 033} }
 
 		flag:zz_valyria_magic_fire_magic_001 = { $EFFECT$ = {MAGIC = fire NUMBER = 001} }
 		flag:zz_valyria_magic_fire_magic_002 = { $EFFECT$ = {MAGIC = fire NUMBER = 002} }
@@ -3396,6 +3902,22 @@ zz_spell_trigger_switch_effect = {
 		flag:zz_valyria_magic_fire_magic_015 = { $EFFECT$ = {MAGIC = fire NUMBER = 015} }
 		flag:zz_valyria_magic_fire_magic_016 = { $EFFECT$ = {MAGIC = fire NUMBER = 016} }
 		flag:zz_valyria_magic_fire_magic_017 = { $EFFECT$ = {MAGIC = fire NUMBER = 017} }
+		flag:zz_valyria_magic_fire_magic_018 = { $EFFECT$ = {MAGIC = fire NUMBER = 018} }
+		flag:zz_valyria_magic_fire_magic_019 = { $EFFECT$ = {MAGIC = fire NUMBER = 019} }
+		flag:zz_valyria_magic_fire_magic_020 = { $EFFECT$ = {MAGIC = fire NUMBER = 020} }
+		flag:zz_valyria_magic_fire_magic_021 = { $EFFECT$ = {MAGIC = fire NUMBER = 021} }
+		flag:zz_valyria_magic_fire_magic_022 = { $EFFECT$ = {MAGIC = fire NUMBER = 022} }
+		flag:zz_valyria_magic_fire_magic_023 = { $EFFECT$ = {MAGIC = fire NUMBER = 023} }
+		flag:zz_valyria_magic_fire_magic_024 = { $EFFECT$ = {MAGIC = fire NUMBER = 024} }
+		flag:zz_valyria_magic_fire_magic_025 = { $EFFECT$ = {MAGIC = fire NUMBER = 025} }
+		flag:zz_valyria_magic_fire_magic_026 = { $EFFECT$ = {MAGIC = fire NUMBER = 026} }
+		flag:zz_valyria_magic_fire_magic_027 = { $EFFECT$ = {MAGIC = fire NUMBER = 027} }
+		flag:zz_valyria_magic_fire_magic_028 = { $EFFECT$ = {MAGIC = fire NUMBER = 028} }
+		flag:zz_valyria_magic_fire_magic_029 = { $EFFECT$ = {MAGIC = fire NUMBER = 029} }
+		flag:zz_valyria_magic_fire_magic_030 = { $EFFECT$ = {MAGIC = fire NUMBER = 030} }
+		flag:zz_valyria_magic_fire_magic_031 = { $EFFECT$ = {MAGIC = fire NUMBER = 031} }
+		flag:zz_valyria_magic_fire_magic_032 = { $EFFECT$ = {MAGIC = fire NUMBER = 032} }
+		flag:zz_valyria_magic_fire_magic_033 = { $EFFECT$ = {MAGIC = fire NUMBER = 033} }
 
 		flag:zz_valyria_magic_water_magic_001 = { $EFFECT$ = {MAGIC = water NUMBER = 001} }
 		flag:zz_valyria_magic_water_magic_002 = { $EFFECT$ = {MAGIC = water NUMBER = 002} }
@@ -3414,6 +3936,22 @@ zz_spell_trigger_switch_effect = {
 		flag:zz_valyria_magic_water_magic_015 = { $EFFECT$ = {MAGIC = water NUMBER = 015} }
 		flag:zz_valyria_magic_water_magic_016 = { $EFFECT$ = {MAGIC = water NUMBER = 016} }
 		flag:zz_valyria_magic_water_magic_017 = { $EFFECT$ = {MAGIC = water NUMBER = 017} }
+		flag:zz_valyria_magic_water_magic_018 = { $EFFECT$ = {MAGIC = water NUMBER = 018} }
+		flag:zz_valyria_magic_water_magic_019 = { $EFFECT$ = {MAGIC = water NUMBER = 019} }
+		flag:zz_valyria_magic_water_magic_020 = { $EFFECT$ = {MAGIC = water NUMBER = 020} }
+		flag:zz_valyria_magic_water_magic_021 = { $EFFECT$ = {MAGIC = water NUMBER = 021} }
+		flag:zz_valyria_magic_water_magic_022 = { $EFFECT$ = {MAGIC = water NUMBER = 022} }
+		flag:zz_valyria_magic_water_magic_023 = { $EFFECT$ = {MAGIC = water NUMBER = 023} }
+		flag:zz_valyria_magic_water_magic_024 = { $EFFECT$ = {MAGIC = water NUMBER = 024} }
+		flag:zz_valyria_magic_water_magic_025 = { $EFFECT$ = {MAGIC = water NUMBER = 025} }
+		flag:zz_valyria_magic_water_magic_026 = { $EFFECT$ = {MAGIC = water NUMBER = 026} }
+		flag:zz_valyria_magic_water_magic_027 = { $EFFECT$ = {MAGIC = water NUMBER = 027} }
+		flag:zz_valyria_magic_water_magic_028 = { $EFFECT$ = {MAGIC = water NUMBER = 028} }
+		flag:zz_valyria_magic_water_magic_029 = { $EFFECT$ = {MAGIC = water NUMBER = 029} }
+		flag:zz_valyria_magic_water_magic_030 = { $EFFECT$ = {MAGIC = water NUMBER = 030} }
+		flag:zz_valyria_magic_water_magic_031 = { $EFFECT$ = {MAGIC = water NUMBER = 031} }
+		flag:zz_valyria_magic_water_magic_032 = { $EFFECT$ = {MAGIC = water NUMBER = 032} }
+		flag:zz_valyria_magic_water_magic_033 = { $EFFECT$ = {MAGIC = water NUMBER = 033} }
 
 		flag:zz_valyria_magic_dragon_magic_001 = { $EFFECT$ = {MAGIC = dragon NUMBER = 001} }
 		flag:zz_valyria_magic_dragon_magic_002 = { $EFFECT$ = {MAGIC = dragon NUMBER = 002} }
@@ -3422,6 +3960,8 @@ zz_spell_trigger_switch_effect = {
 		flag:zz_valyria_magic_dragon_magic_005 = { $EFFECT$ = {MAGIC = dragon NUMBER = 005} }
 		flag:zz_valyria_magic_dragon_magic_006 = { $EFFECT$ = {MAGIC = dragon NUMBER = 006} }
 		flag:zz_valyria_magic_dragon_magic_007 = { $EFFECT$ = {MAGIC = dragon NUMBER = 007} }
+		flag:zz_valyria_magic_dragon_magic_008 = { $EFFECT$ = {MAGIC = dragon NUMBER = 008} }
+		flag:zz_valyria_magic_dragon_magic_009 = { $EFFECT$ = {MAGIC = dragon NUMBER = 009} }
 	}
 }
 
@@ -3601,6 +4141,54 @@ zz_valyria_blood_magic_list = {
 	add_to_global_variable_list = {
 		name = zz_valyria_blood_magic_list 
 		target = flag:zz_valyria_magic_blood_magic_029
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_blood_magic_list 
+		target = flag:zz_valyria_magic_blood_magic_030
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_blood_magic_list 
+		target = flag:zz_valyria_magic_blood_magic_031
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_blood_magic_list 
+		target = flag:zz_valyria_magic_blood_magic_032
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_blood_magic_list 
+		target = flag:zz_valyria_magic_blood_magic_033
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_blood_magic_list 
+		target = flag:zz_valyria_magic_blood_magic_034
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_blood_magic_list 
+		target = flag:zz_valyria_magic_blood_magic_035
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_blood_magic_list 
+		target = flag:zz_valyria_magic_blood_magic_036
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_blood_magic_list 
+		target = flag:zz_valyria_magic_blood_magic_037
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_blood_magic_list 
+		target = flag:zz_valyria_magic_blood_magic_038
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_blood_magic_list 
+		target = flag:zz_valyria_magic_blood_magic_039
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_blood_magic_list 
+		target = flag:zz_valyria_magic_blood_magic_040
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_blood_magic_list 
+		target = flag:zz_valyria_magic_blood_magic_041
 	}
 }
 zz_valyria_dream_magic_list = { 
@@ -3898,6 +4486,130 @@ zz_valyria_dream_magic_list = {
 		name = zz_valyria_dream_magic_list 
 		target = flag:zz_valyria_magic_dream_magic_073
 	}
+	add_to_global_variable_list = {
+		name = zz_valyria_dream_magic_list 
+		target = flag:zz_valyria_magic_dream_magic_074
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_dream_magic_list 
+		target = flag:zz_valyria_magic_dream_magic_075
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_dream_magic_list 
+		target = flag:zz_valyria_magic_dream_magic_076
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_dream_magic_list 
+		target = flag:zz_valyria_magic_dream_magic_077
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_dream_magic_list 
+		target = flag:zz_valyria_magic_dream_magic_078
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_dream_magic_list 
+		target = flag:zz_valyria_magic_dream_magic_079
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_dream_magic_list 
+		target = flag:zz_valyria_magic_dream_magic_080
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_dream_magic_list 
+		target = flag:zz_valyria_magic_dream_magic_081
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_dream_magic_list 
+		target = flag:zz_valyria_magic_dream_magic_098
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_dream_magic_list 
+		target = flag:zz_valyria_magic_dream_magic_099
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_dream_magic_list 
+		target = flag:zz_valyria_magic_dream_magic_100
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_dream_magic_list 
+		target = flag:zz_valyria_magic_dream_magic_101
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_dream_magic_list 
+		target = flag:zz_valyria_magic_dream_magic_102
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_dream_magic_list 
+		target = flag:zz_valyria_magic_dream_magic_103
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_dream_magic_list 
+		target = flag:zz_valyria_magic_dream_magic_104
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_dream_magic_list 
+		target = flag:zz_valyria_magic_dream_magic_097
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_dream_magic_list 
+		target = flag:zz_valyria_magic_dream_magic_082
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_dream_magic_list 
+		target = flag:zz_valyria_magic_dream_magic_083
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_dream_magic_list 
+		target = flag:zz_valyria_magic_dream_magic_084
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_dream_magic_list 
+		target = flag:zz_valyria_magic_dream_magic_085
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_dream_magic_list 
+		target = flag:zz_valyria_magic_dream_magic_086
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_dream_magic_list 
+		target = flag:zz_valyria_magic_dream_magic_087
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_dream_magic_list 
+		target = flag:zz_valyria_magic_dream_magic_088
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_dream_magic_list 
+		target = flag:zz_valyria_magic_dream_magic_089
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_dream_magic_list 
+		target = flag:zz_valyria_magic_dream_magic_090
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_dream_magic_list 
+		target = flag:zz_valyria_magic_dream_magic_091
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_dream_magic_list 
+		target = flag:zz_valyria_magic_dream_magic_092
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_dream_magic_list 
+		target = flag:zz_valyria_magic_dream_magic_093
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_dream_magic_list 
+		target = flag:zz_valyria_magic_dream_magic_094
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_dream_magic_list 
+		target = flag:zz_valyria_magic_dream_magic_095
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_dream_magic_list 
+		target = flag:zz_valyria_magic_dream_magic_096
+	}
 }
 zz_valyria_alchemy_magic_list = { 
 	clear_global_variable_list = zz_valyria_alchemy_magic_list
@@ -3978,6 +4690,78 @@ zz_valyria_alchemy_magic_list = {
 		name = zz_valyria_alchemy_magic_list 
 		target = flag:zz_valyria_magic_alchemy_magic_019
 	}
+	add_to_global_variable_list = {
+		name = zz_valyria_alchemy_magic_list 
+		target = flag:zz_valyria_magic_alchemy_magic_020
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_alchemy_magic_list 
+		target = flag:zz_valyria_magic_alchemy_magic_021
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_alchemy_magic_list 
+		target = flag:zz_valyria_magic_alchemy_magic_024
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_alchemy_magic_list 
+		target = flag:zz_valyria_magic_alchemy_magic_025
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_alchemy_magic_list 
+		target = flag:zz_valyria_magic_alchemy_magic_026
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_alchemy_magic_list 
+		target = flag:zz_valyria_magic_alchemy_magic_027
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_alchemy_magic_list 
+		target = flag:zz_valyria_magic_alchemy_magic_028
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_alchemy_magic_list 
+		target = flag:zz_valyria_magic_alchemy_magic_029
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_alchemy_magic_list 
+		target = flag:zz_valyria_magic_alchemy_magic_030
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_alchemy_magic_list 
+		target = flag:zz_valyria_magic_alchemy_magic_031
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_alchemy_magic_list 
+		target = flag:zz_valyria_magic_alchemy_magic_032
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_alchemy_magic_list 
+		target = flag:zz_valyria_magic_alchemy_magic_033
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_alchemy_magic_list 
+		target = flag:zz_valyria_magic_alchemy_magic_034
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_alchemy_magic_list 
+		target = flag:zz_valyria_magic_alchemy_magic_035
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_alchemy_magic_list 
+		target = flag:zz_valyria_magic_alchemy_magic_036
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_alchemy_magic_list 
+		target = flag:zz_valyria_magic_alchemy_magic_037
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_alchemy_magic_list 
+		target = flag:zz_valyria_magic_alchemy_magic_038
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_alchemy_magic_list 
+		target = flag:zz_valyria_magic_alchemy_magic_039
+	}
 }
 zz_valyria_shadow_magic_list = { 
 	
@@ -4051,6 +4835,70 @@ zz_valyria_shadow_magic_list = {
 		name = zz_valyria_shadow_magic_list 
 		target = flag:zz_valyria_magic_shadow_magic_017
 	}
+	add_to_global_variable_list = {
+		name = zz_valyria_shadow_magic_list 
+		target = flag:zz_valyria_magic_shadow_magic_018
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_shadow_magic_list 
+		target = flag:zz_valyria_magic_shadow_magic_019
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_shadow_magic_list 
+		target = flag:zz_valyria_magic_shadow_magic_020
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_shadow_magic_list 
+		target = flag:zz_valyria_magic_shadow_magic_021
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_shadow_magic_list 
+		target = flag:zz_valyria_magic_shadow_magic_022
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_shadow_magic_list 
+		target = flag:zz_valyria_magic_shadow_magic_023
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_shadow_magic_list 
+		target = flag:zz_valyria_magic_shadow_magic_024
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_shadow_magic_list 
+		target = flag:zz_valyria_magic_shadow_magic_025
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_shadow_magic_list 
+		target = flag:zz_valyria_magic_shadow_magic_026
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_shadow_magic_list 
+		target = flag:zz_valyria_magic_shadow_magic_027
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_shadow_magic_list 
+		target = flag:zz_valyria_magic_shadow_magic_028
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_shadow_magic_list 
+		target = flag:zz_valyria_magic_shadow_magic_029
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_shadow_magic_list 
+		target = flag:zz_valyria_magic_shadow_magic_030
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_shadow_magic_list 
+		target = flag:zz_valyria_magic_shadow_magic_031
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_shadow_magic_list 
+		target = flag:zz_valyria_magic_shadow_magic_032
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_shadow_magic_list 
+		target = flag:zz_valyria_magic_shadow_magic_033
+	}
 }
 zz_valyria_air_magic_list = { 
 	clear_global_variable_list = zz_valyria_air_magic_list
@@ -4122,6 +4970,70 @@ zz_valyria_air_magic_list = {
 	add_to_global_variable_list = {
 		name = zz_valyria_air_magic_list 
 		target = flag:zz_valyria_magic_air_magic_017
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_air_magic_list 
+		target = flag:zz_valyria_magic_air_magic_018
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_air_magic_list 
+		target = flag:zz_valyria_magic_air_magic_019
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_air_magic_list 
+		target = flag:zz_valyria_magic_air_magic_020
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_air_magic_list 
+		target = flag:zz_valyria_magic_air_magic_021
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_air_magic_list 
+		target = flag:zz_valyria_magic_air_magic_022
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_air_magic_list 
+		target = flag:zz_valyria_magic_air_magic_023
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_air_magic_list 
+		target = flag:zz_valyria_magic_air_magic_024
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_air_magic_list 
+		target = flag:zz_valyria_magic_air_magic_025
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_air_magic_list 
+		target = flag:zz_valyria_magic_air_magic_026
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_air_magic_list 
+		target = flag:zz_valyria_magic_air_magic_027
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_air_magic_list 
+		target = flag:zz_valyria_magic_air_magic_028
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_air_magic_list 
+		target = flag:zz_valyria_magic_air_magic_029
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_air_magic_list 
+		target = flag:zz_valyria_magic_air_magic_030
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_air_magic_list 
+		target = flag:zz_valyria_magic_air_magic_031
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_air_magic_list 
+		target = flag:zz_valyria_magic_air_magic_032
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_air_magic_list 
+		target = flag:zz_valyria_magic_air_magic_033
 	}
 }
 zz_valyria_fire_magic_list = { 
@@ -4195,6 +5107,70 @@ zz_valyria_fire_magic_list = {
 		name = zz_valyria_fire_magic_list 
 		target = flag:zz_valyria_magic_fire_magic_017
 	}
+	add_to_global_variable_list = {
+		name = zz_valyria_fire_magic_list 
+		target = flag:zz_valyria_magic_fire_magic_018
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_fire_magic_list 
+		target = flag:zz_valyria_magic_fire_magic_019
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_fire_magic_list 
+		target = flag:zz_valyria_magic_fire_magic_020
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_fire_magic_list 
+		target = flag:zz_valyria_magic_fire_magic_021
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_fire_magic_list 
+		target = flag:zz_valyria_magic_fire_magic_022
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_fire_magic_list 
+		target = flag:zz_valyria_magic_fire_magic_023
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_fire_magic_list 
+		target = flag:zz_valyria_magic_fire_magic_024
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_fire_magic_list 
+		target = flag:zz_valyria_magic_fire_magic_025
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_fire_magic_list 
+		target = flag:zz_valyria_magic_fire_magic_026
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_fire_magic_list 
+		target = flag:zz_valyria_magic_fire_magic_027
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_fire_magic_list 
+		target = flag:zz_valyria_magic_fire_magic_028
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_fire_magic_list 
+		target = flag:zz_valyria_magic_fire_magic_029
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_fire_magic_list 
+		target = flag:zz_valyria_magic_fire_magic_030
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_fire_magic_list 
+		target = flag:zz_valyria_magic_fire_magic_031
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_fire_magic_list 
+		target = flag:zz_valyria_magic_fire_magic_032
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_fire_magic_list 
+		target = flag:zz_valyria_magic_fire_magic_033
+	}
 }
 zz_valyria_water_magic_list = { 
 	clear_global_variable_list = zz_valyria_water_magic_list
@@ -4267,6 +5243,70 @@ zz_valyria_water_magic_list = {
 		name = zz_valyria_water_magic_list 
 		target = flag:zz_valyria_magic_water_magic_017
 	}
+	add_to_global_variable_list = {
+		name = zz_valyria_water_magic_list 
+		target = flag:zz_valyria_magic_water_magic_018
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_water_magic_list 
+		target = flag:zz_valyria_magic_water_magic_019
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_water_magic_list 
+		target = flag:zz_valyria_magic_water_magic_020
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_water_magic_list 
+		target = flag:zz_valyria_magic_water_magic_021
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_water_magic_list 
+		target = flag:zz_valyria_magic_water_magic_022
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_water_magic_list 
+		target = flag:zz_valyria_magic_water_magic_023
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_water_magic_list 
+		target = flag:zz_valyria_magic_water_magic_024
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_water_magic_list 
+		target = flag:zz_valyria_magic_water_magic_025
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_water_magic_list 
+		target = flag:zz_valyria_magic_water_magic_026
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_water_magic_list 
+		target = flag:zz_valyria_magic_water_magic_027
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_water_magic_list 
+		target = flag:zz_valyria_magic_water_magic_028
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_water_magic_list 
+		target = flag:zz_valyria_magic_water_magic_029
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_water_magic_list 
+		target = flag:zz_valyria_magic_water_magic_030
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_water_magic_list 
+		target = flag:zz_valyria_magic_water_magic_031
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_water_magic_list 
+		target = flag:zz_valyria_magic_water_magic_032
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_water_magic_list 
+		target = flag:zz_valyria_magic_water_magic_033
+	}
 }
 zz_valyria_dragon_magic_list = { 
 	clear_global_variable_list = zz_valyria_dragon_magic_list
@@ -4298,6 +5338,14 @@ zz_valyria_dragon_magic_list = {
 	add_to_global_variable_list = {
 		name = zz_valyria_dragon_magic_list 
 		target = flag:zz_valyria_magic_dragon_magic_007
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_dragon_magic_list 
+		target = flag:zz_valyria_magic_dragon_magic_008
+	}
+	add_to_global_variable_list = {
+		name = zz_valyria_dragon_magic_list 
+		target = flag:zz_valyria_magic_dragon_magic_009
 	}
 }
 zz_valyria_spell_master_magic_list = {
@@ -4361,79 +5409,147 @@ zz_valyria_spell_master_magic_list = {
 	}
 }
 
-zz_face_list = {
-	add_to_global_variable_list = {
-		name = zz_valyria_face_list
-		target = character:Dummy_Setenon_01
+# Casts on scope:selected_province, from the province cast button or the casting map mode
+zz_valyria_province_cast_effect = {
+	save_scope_as = actor 
+
+	set_variable = {
+		name = zz_selected_mystery_province 
+		value = scope:selected_province
 	}
-	add_to_global_variable_list = {
-		name = zz_valyria_face_list
-		target = character:Dummy_Setenon_02
+	set_variable = {
+		name = zz_selected_mystery_county 
+		value = scope:selected_province.county
 	}
-	add_to_global_variable_list = {
-		name = zz_valyria_face_list
-		target = character:Dummy_Setenon_03
+	# Provinces with no holding built have no owner of their own, so use the county's holder
+	scope:selected_province = {
+		if = {
+			limit = {
+				exists = province_owner
+			}
+			province_owner = {
+				save_scope_as = recipient
+			}
+		}
+		else = {
+			county.holder ?= {
+				save_scope_as = recipient
+			}
+		}
 	}
-	add_to_global_variable_list = {
-		name = zz_valyria_face_list
-		target = character:Dummy_Setenon_04
+	if = {
+		limit = {
+			exists = scope:recipient
+		}
+		zz_ui_setup_effect = yes
 	}
-	add_to_global_variable_list = {
-		name = zz_valyria_face_list
-		target = character:Dummy_Setenon_05
+
+}
+
+# Sets up event_window_counter_selection for a spell
+# CURRENT is the value now, LOWER and RAISE how far the spell can move it down and up, START is where the counter begins: base, min or max
+zz_valyria_magic_event_window_counter_selection_setup = {
+	set_variable = {
+		name = zz_valyria_spell_counter_selection
+		value = flag:zz_valyria_magic_$SPELLSCHOOL$_magic_$SPELL$
 	}
-	add_to_global_variable_list = {
-		name = zz_valyria_face_list
-		target = character:Dummy_Setenon_06
+	set_variable = {
+		name = zz_valyria_magic_event_window_counter_selection_counter_base
+		value = $CURRENT$
 	}
-	add_to_global_variable_list = {
-		name = zz_valyria_face_list
-		target = character:Dummy_Setenon_07
+	set_variable = {
+		name = zz_valyria_magic_event_window_counter_selection_counter_min
+		value = {
+			value = $CURRENT$
+			subtract = $LOWER$
+			min = 0
+		}
 	}
-	add_to_global_variable_list = {
-		name = zz_valyria_face_list
-		target = character:Dummy_Setenon_08
+	set_variable = {
+		name = zz_valyria_magic_event_window_counter_selection_counter_max
+		value = {
+			value = $CURRENT$
+			add = $RAISE$
+		}
 	}
-	add_to_global_variable_list = {
-		name = zz_valyria_face_list
-		target = character:Dummy_Setenon_09
-	}
-	add_to_global_variable_list = {
-		name = zz_valyria_face_list
-		target = character:Setenon_21
-	}
-	add_to_global_variable_list = {
-		name = zz_valyria_face_list
-		target = character:Setenon_22
-	}
-	add_to_global_variable_list = {
-		name = zz_valyria_face_list
-		target = character:Setenon_23
-	}
-	add_to_global_variable_list = {
-		name = zz_valyria_face_list
-		target = character:Setenon_24
-	}
-	add_to_global_variable_list = {
-		name = zz_valyria_face_list
-		target = character:Setenon_25
-	}
-	add_to_global_variable_list = {
-		name = zz_valyria_face_list
-		target = character:Setenon_26
-	}
-	add_to_global_variable_list = {
-		name = zz_valyria_face_list
-		target = character:Setenon_27
-	}
-	add_to_global_variable_list = {
-		name = zz_valyria_face_list
-		target = character:Setenon_28
-	}
-	add_to_global_variable_list = {
-		name = zz_valyria_face_list
-		target = character:Setenon_29
+	set_variable = {
+		name = zz_valyria_magic_event_window_counter_selection_counter
+		value = var:zz_valyria_magic_event_window_counter_selection_counter_$START$
 	}
 }
 
+# Clears the counter once the spell's event closes
+zz_valyria_magic_event_window_counter_selection_clear = {
+	remove_variable = zz_valyria_spell_counter_selection
+	remove_variable = zz_valyria_magic_event_window_counter_selection_counter
+	remove_variable = zz_valyria_magic_event_window_counter_selection_counter_base
+	remove_variable = zz_valyria_magic_event_window_counter_selection_counter_min
+	remove_variable = zz_valyria_magic_event_window_counter_selection_counter_max
+}
 
+# Makes scope:zz_magic_caster the caster for scope:zz_magic_user and rebuilds the spell lists
+# Used by the zz_valyria_magic_caster scripted GUI and zz_valyria_select_caster_interaction
+zz_valyria_magic_set_caster_effect = {
+	set_variable = {
+		name = zz_magic_caster
+		value = scope:zz_magic_caster
+	}
+	if = {
+		limit = { NOT = { exists = scope:zz_magic_user.var:zz_miscast_count } }
+		scope:zz_magic_user ?= {
+			set_variable = {
+				name = zz_miscast_count
+				value = 0
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { exists = scope:zz_magic_caster.var:zz_miscast_count } }
+		scope:zz_magic_caster ?= {
+			set_variable = {
+				name = zz_miscast_count
+				value = 0
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { exists = scope:zz_magic_user.var:zz_miscast_count } }
+		scope:zz_magic_user ?= {
+			set_variable = {
+				name = zz_miscast_count
+				value = 0
+			}
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:zz_magic_user.var:zz_magic_target
+		}
+		scope:zz_magic_caster ?= {
+			set_variable = {
+				name = zz_magic_target
+				value = scope:zz_magic_user.var:zz_magic_target
+			}
+		}
+	}
+	zz_valyria_make_spell_list = {MAGIC_USER = zz_magic_user MAGIC_CASTER = zz_magic_caster}
+}
+
+# Deferred cast (test): an event option calls this instead of zz_valyria_magic_cast_effect, so building the option's tooltip
+# only walks a trigger_event rather than the whole spell. The spell runs from zz_valyria_magic_deferred_cast (on_action),
+# which keeps the saved scopes. Being tested on Dream 063 and Alchemy 011 before every spell uses it
+zz_valyria_magic_cast_deferred_effect = {
+	save_scope_value_as = {
+		name = zz_deferred_spell
+		value = flag:zz_valyria_magic_$SKILL$_$SPELL$
+	}
+	trigger_event = { on_action = zz_valyria_magic_deferred_cast }
+}
+
+# Called through zz_spell_trigger_switch_effect, which gives the school without "_magic"
+zz_valyria_magic_deferred_cast_switch_effect = {
+	zz_valyria_magic_cast_effect = {
+		SKILL = $MAGIC$_magic
+		SPELL = $NUMBER$
+	}
+}

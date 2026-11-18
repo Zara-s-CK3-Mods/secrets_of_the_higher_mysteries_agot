@@ -4377,6 +4377,7 @@ release_from_prison_interaction = {
 					scope:agot_strip_knighthood = no
 					scope:agot_send_to_nw = no
 					scope:agot_ransom_artifact = no
+					scope:agot_strip_lordship = no
 				}
 				desc = RELEASE_PRISONER_OFFER
 			}
@@ -4747,6 +4748,14 @@ release_from_prison_interaction = {
 				# Recruit Character
 				if = {
 					limit = { scope:recruit = yes }
+					#AGOT Added
+					scope:recipient = {
+						set_variable = {
+							name = recruited_prisoner_var
+							value = yes
+							days = 1
+						}
+					}
 					if = {
 						limit = {
 							scope:actor = {
@@ -5075,6 +5084,13 @@ release_from_prison_interaction = {
 					}
 					agot_strip_knighthood_as_punishment_effect = { STRIPPER = scope:actor KNIGHT = scope:recipient }
 				}
+				#AGOT Added, Strip Lordship
+				if = {
+					limit = {
+						scope:agot_strip_lordship = yes
+					}
+					agot_strip_lordship_as_punishment_effect = { STRIPPER = scope:actor LORD = scope:recipient }
+				}
 
 				# No Demands Added
 				if = {
@@ -5095,6 +5111,7 @@ release_from_prison_interaction = {
 						scope:agot_strip_knighthood = no
 						scope:agot_send_to_nw = no
 						scope:agot_ransom_artifact = no
+						scope:agot_strip_lordship = no
 					}
 					# Notification to the imprisoner
 					scope:actor = {
@@ -5599,6 +5616,11 @@ release_from_prison_interaction = {
 				object = scope:recipient
 				scope:agot_send_to_nw = no
 			}
+			custom_description = {
+				text = "agot_release_strip_lordship_banish"
+				object = scope:recipient
+				scope:agot_strip_lordship = no
+			}
 		}
 	}
 
@@ -6076,6 +6098,30 @@ release_from_prison_interaction = {
 		}
 	}
 
+	#AGOT Added - AGOT Strip Lordship
+	send_option = {
+		flag = agot_strip_lordship
+		localization = "agot_strip_lordship"
+		is_shown = {
+			custom_tooltip = {
+				text = "agot_strip_lordship"
+				agot_can_revoke_lordship_punishment_trigger = { STRIPPER = scope:actor STRIP_TARGET = scope:recipient }
+			}
+		}
+		is_valid = {
+			custom_description = {
+				text = "agot_release_strip_lordship_send_to_nw"
+				object = scope:recipient
+				scope:agot_send_to_nw = no
+			}
+			custom_description = {
+				text = "agot_release_strip_lordship_banish"
+				object = scope:recipient
+				scope:banish = no
+			}
+		}
+	}
+
 	#AGOT Added - AGOT Send to NW
 	send_option = {
 		flag = agot_send_to_nw
@@ -6122,6 +6168,11 @@ release_from_prison_interaction = {
 				object = scope:recipient
 				scope:banish = no
 			}
+			custom_description = {
+				text = "agot_release_strip_lordship_send_to_nw"
+				object = scope:recipient
+				scope:agot_strip_lordship = no
+			}
 		}
 	}
 
@@ -6155,6 +6206,7 @@ release_from_prison_interaction = {
 		scope:agot_strip_knighthood = no
 		scope:agot_send_to_nw = no
 		scope:agot_ransom_artifact = no
+		scope:agot_strip_lordship = no
 	}
 
 	ai_accept = {
@@ -6656,6 +6708,88 @@ release_from_prison_interaction = {
 			desc = "RELIGIOUS_ATTACHED_TO_KNIGHTHOOD_REASON"
 		}
 
+		#AGOT Added, Strip Lordship
+		modifier = {
+			trigger = {
+				scope:recipient = { has_trait = ambitious }
+				scope:agot_strip_lordship = yes
+			}
+			add = -50
+			desc = "INTERACTION_AMBITIOUS"
+		}
+		modifier = {
+			trigger = {
+				scope:recipient = { has_trait = arrogant }
+				scope:agot_strip_lordship = yes
+			}
+			add = -50
+			desc = "INTERACTION_ARROGANT"
+		}
+		modifier = {
+			trigger = {
+				scope:recipient = { has_trait = greedy }
+				scope:agot_strip_lordship = yes
+			}
+			add = -50
+			desc = "INTERACTION_GREEDY"
+		}
+		modifier = {
+			trigger = {
+				scope:recipient = { has_trait = brave }
+				scope:agot_strip_lordship = yes
+			}
+			add = -50
+			desc = "INTERACTION_BRAVE"
+		}
+		modifier = {
+			trigger = {
+				scope:recipient = { has_trait = paranoid }
+				scope:agot_strip_lordship = yes
+			}
+			add = -50
+			desc = "INTERACTION_PARANOID"
+		}
+		modifier = {
+			trigger = {
+				scope:recipient = { has_trait = content }
+				scope:agot_strip_lordship = yes
+			}
+			add = 50
+			desc = "INTERACTION_CONTENT"
+		}
+		modifier = {
+			trigger = {
+				scope:recipient = { has_trait = humble }
+				scope:agot_strip_lordship = yes
+			}
+			add = 50
+			desc = "INTERACTION_HUMBLE"
+		}
+		modifier = {
+			trigger = {
+				scope:recipient = { has_trait = craven }
+				scope:agot_strip_lordship = yes
+			}
+			add = 50
+			desc = "INTERACTION_CRAVEN"
+		}
+		modifier = {
+			trigger = {
+				scope:recipient = { highest_held_title_tier < tier_duchy }
+				scope:agot_strip_lordship = yes
+			}
+			add = -75
+			desc = "RELUCTANT_TO_LOSE_LORDSHIP"
+		}
+		modifier = {
+			trigger = {
+				scope:recipient = { highest_held_title_tier >= tier_duchy }
+				scope:agot_strip_lordship = yes
+			}
+			add = -200
+			desc = "HIGH_LORDS_HAVE_MUCH_TO_LOSE"
+		}
+
 		#AGOT Added, Send to NW
 		modifier = {
 			trigger = {
@@ -6713,6 +6847,7 @@ release_from_prison_interaction = {
 							has_variable = stolen_artifact
 							has_variable = valyrian_steel
 						}
+						save_temporary_scope_as = ransomed_artifact
 						add = -100
 						if = {
 							limit = { scope:recipient.house.house_head ?= scope:actor }
@@ -6723,8 +6858,19 @@ release_from_prison_interaction = {
 							add = 25
 						}
 						else_if = {
-							limit = { scope:recipient = { is_close_family_of = scope:actor } }
+							limit = {
+								OR = {
+									scope:recipient.house ?= scope:actor.house
+									scope:recipient = { is_close_family_of = scope:actor }
+								}
+							}
 							add = 10
+						}
+						if = {
+							limit = {
+								scope:actor = { has_artifact_claim = scope:ransomed_artifact }
+							}
+							add = 5
 						}
 					}
 				}
@@ -6740,17 +6886,28 @@ release_from_prison_interaction = {
 							has_variable = stolen_artifact
 							has_variable = dragon_egg
 						}
-						add = -50
+						add = -100
 						if = {
 							limit = { scope:recipient.house.house_head ?= scope:actor }
-							add = 25
+							add = 50
 						}
 						else_if = {
 							limit = { scope:recipient.primary_heir ?= scope:actor }
-							add = 12
+							add = 25
 						}
 						else_if = {
-							limit = { scope:recipient = { is_close_family_of = scope:actor } }
+							limit = {
+								OR = {
+									scope:recipient.house ?= scope:actor.house
+									scope:recipient = { is_close_family_of = scope:actor }
+								}
+							}
+							add = 10
+						}
+						if = {
+							limit = {
+								scope:actor = { has_artifact_claim = scope:ransomed_artifact }
+							}
 							add = 5
 						}
 					}
@@ -6785,8 +6942,19 @@ release_from_prison_interaction = {
 							add = 25
 						}
 						else_if = {
-							limit = { scope:recipient = { is_close_family_of = scope:actor } }
+							limit = {
+								OR = {
+									scope:recipient.house ?= scope:actor.house
+									scope:recipient = { is_close_family_of = scope:actor }
+								}
+							}
 							add = 10
+						}
+						if = {
+							limit = {
+								scope:actor = { has_artifact_claim = scope:ransomed_artifact }
+							}
+							add = 5
 						}
 					}
 				}
@@ -6820,7 +6988,18 @@ release_from_prison_interaction = {
 							add = 12
 						}
 						else_if = {
-							limit = { scope:recipient = { is_close_family_of = scope:actor } }
+							limit = {
+								OR = {
+									scope:recipient.house ?= scope:actor.house
+									scope:recipient = { is_close_family_of = scope:actor }
+								}
+							}
+							add = 5
+						}
+						if = {
+							limit = {
+								scope:actor = { has_artifact_claim = scope:ransomed_artifact }
+							}
 							add = 5
 						}
 					}
@@ -6855,8 +7034,19 @@ release_from_prison_interaction = {
 							add = 6
 						}
 						else_if = {
-							limit = { scope:recipient = { is_close_family_of = scope:actor } }
+							limit = {
+								OR = {
+									scope:recipient.house ?= scope:actor.house
+									scope:recipient = { is_close_family_of = scope:actor }
+								}
+							}
 							add = 3
+						}
+						if = {
+							limit = {
+								scope:actor = { has_artifact_claim = scope:ransomed_artifact }
+							}
+							add = 5
 						}
 					}
 				}
@@ -6890,8 +7080,19 @@ release_from_prison_interaction = {
 							add = 2
 						}
 						else_if = {
-							limit = { scope:recipient = { is_close_family_of = scope:actor } }
+							limit = {
+								OR = {
+									scope:recipient.house ?= scope:actor.house
+									scope:recipient = { is_close_family_of = scope:actor }
+								}
+							}
 							add = 1
+						}
+						if = {
+							limit = {
+								scope:actor = { has_artifact_claim = scope:ransomed_artifact }
+							}
+							add = 5
 						}
 					}
 				}
@@ -7580,6 +7781,16 @@ execute_prisoner_interaction = {
 				faith = { has_doctrine_parameter = cannot_execute_criminals }
 			}
 		}
+
+		#AGOT Added - Landed Knights do not have rights to pit or gallows
+		custom_tooltip = {
+			text = agot_landed_knight_no_executions_tt
+			NOT = {
+				scope:actor = {
+					vassal_contract_has_flag = has_landed_knight_contract
+				}
+			}
+		}		
 	}
 
 	cost = {

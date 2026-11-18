@@ -473,9 +473,16 @@ commander_killed = {
 					right_icon = scope:enemy_knight
 
 					# Kill the commander.
-					death = {
-						death_reason = death_battle
-						killer = scope:enemy_knight
+					#zz_valyria Modified: a Soothsaying (Battle) vision turns this death aside
+					if = {
+						limit = { zz_valyria_battle_ward_trigger = yes }
+						trigger_event = { on_action = zz_valyria_battle_ward }
+					}
+					else = {
+						death = {
+							death_reason = death_battle
+							killer = scope:enemy_knight
+						}
 					}
 				}
 			}
@@ -493,8 +500,15 @@ commander_killed = {
 				title = commander_killed_no_enemy_interface_friendly
 				left_icon = scope:commander
 				# Kill the commander.
-				death = {
-					death_reason = death_battle
+				#zz_valyria Modified: a Soothsaying (Battle) vision turns this death aside
+				if = {
+					limit = { zz_valyria_battle_ward_trigger = yes }
+					trigger_event = { on_action = zz_valyria_battle_ward }
+				}
+				else = {
+					death = {
+						death_reason = death_battle
+					}
 				}
 			}
 		}

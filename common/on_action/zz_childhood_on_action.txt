@@ -1,17 +1,4 @@
-﻿on_birth_child = {
-	on_actions = {
-		zz_birth_effects
-	}
-}
-zz_birth_effects = {
-	trigger = {
-			root.dynasty ?= dynasty:dynn_Setenon
-	}
-	on_actions = {
-		zz_valyria_magic_strong_seed
-	}
-}
-on_birthday_education_events = {	
+﻿on_birthday_education_events = {	
 	on_actions = {
 		zz_mages_education
 	}
@@ -23,7 +10,7 @@ zz_mages_education = {
 		save_scope_as = child
 		court_owner ?= {
 			save_scope_as = court_owner
-			every_court_position_holder ?= {
+			every_court_position_holder = {
 				type = zz_valyria_court_mages_court_position
 				if = {
 					limit = { has_variable = court_tutor_teach_kids }

@@ -14,10 +14,7 @@
   lifestyle_07:0 "Prowess Lifestyle"
   lifestyle_08:0 "Leadership Lifestyle"
   
-  dynn_Setenon:0 "Setenonys"
-  dynn_Setenon_motto:0 "Through Spells of Word and Feats of Mind"
 
-  d_laamp_Zaret_A:0 "the Hidden Scholars"
 
   DRAGON_SWAP_PIT:0 "Swap Dragon Pit"
 
@@ -95,13 +92,12 @@
 
   zz_cast:0 "Caster"
   ## Magic Toast
-  zz_toast_01:0 "By the secret arts of"
-  zz_toast_02:0 " [secondary_recipient.GetFirstName] has enacted a [zz_mystery],"
+  zz_toast_01:0 "[secondary_recipient.Custom('zz_valyria_magic_cast_arts')]"
+  zz_toast_02:0 " [secondary_recipient.Custom('zz_valyria_magic_cast_enacted')]"
 
-  zz_toast_03:0 "but it failed to be realised."
+  zz_toast_03:0 "[secondary_recipient.Custom('zz_valyria_magic_cast_failed')]"
 
 
-  zz_valyria_magic_enact_mystery.interaction:0 "Enact Mystery"
   zz_valyria_magic_enact_mystery.interaction.interaction.desc:0 "Have a Mage in your realm attemtp to eaact a mystery targeting the selected character."
 
   zz_valyria_magic_cannot_cast_on_self:0 "Cannot Enact on Self"
@@ -201,19 +197,12 @@
   set_homosexual:0 "Change Sexuality: Homosexual"
   
 
-  zz_valyria_magic_change_face.interaction:0 "Change Face"
-  zz_valyria_magic_change_face.interaction.desc:0 "The flesh is but clay to those who know the songs of Old Valyria. By invoking the higher mysteries of blood and shadow, I shall reshape my features—or those of another—into a form of my choosing."
-  take_face_01:0 "Take face Zaret"
-  take_face_02:0 "Take face Rhaegar"
-  take_face_03:0 "Take face Bloodraven"
-  take_face_04:0 "Take face Aerion"
-  take_face_05:0 "Take face Jaehaerys"
-  take_face_06:0 "Take face Aemon"
-  take_face_07:0 "Take face Viserys"
-  take_face_08:0 "Take face Daemon"
-  take_face_09:0 "Take face Aegon`"
+
 
  ZZ_CAST_MYSTERY_TT:0 "Enact a Mystery against this character."
+ ZZ_MAGIC_CASTING_MAP_TT:0 "#T Mystery Casting#!\nWhile this map mode is on, selecting a province on the map opens the Mysteries window, targeting that province and its [county|E]."
+ zz_magic_casting:0 "Mystery Casting"
+ zz_magic_casting_desc:0 "$ZZ_MAGIC_CASTING_MAP_TT$"
 
 
  zz_fire_wizards:0 "Valyrian Pyromancers" 
@@ -260,8 +249,10 @@
  
 
 ## relations
- zz_magic_master: "Master" #"[elder|E]"
- zz_magic_apprentice: "Apprentice" #"[disciple|E]"
+ # zz_magic_master was "[elder|E]"; comments after a value can break the text formatter
+ zz_magic_master: "Master"
+ # zz_magic_apprentice was "[disciple|E]"; comments after a value can break the text formatter
+ zz_magic_apprentice: "Apprentice"
 
 ### house_aspirations 
 
@@ -277,7 +268,7 @@
   zz_valyria_dop_gain_dynasty:0 "Dynasty"
   zz_valyria_dop_gain_starwalker:0 "[GetTrait('starwalker').GetName(ROOT.Char )]"
   zz_valyria_dop_gain_item_modifier_11:0 "$item_modifier_11$"
-  zz_valyria_dop_gain_zz_valyria_magic_dream_magic_010_story:0 "$zz_valyria_dop_gain_zz_valyria_magic_dream_magic_010_story$"
+  zz_valyria_dop_gain_zz_valyria_magic_dream_magic_010_story:0 "$zz_valyria_magic_dream_magic.010.name$"
   zz_valyria_dop_gain_zz_drops_of_power_passive_gain:0 "Magical Engineering"
 
   
@@ -295,7 +286,7 @@
   zz_valyria_dop_mult_court_mage:0 "Court Mages (Own)"
   zz_valyria_dop_mult_host_court_mage:0 "Court Mages (Employer)"
   zz_valyria_dop_mult_tradition_zz_sorcerous_studies:0 "$tradition_zz_sorcerous_studies_name$"
-  zz_valyria_dop_mult_zz_valyria_magocracy_law:0 "$freehold_type_magocracy$"
+  zz_valyria_dop_mult_zz_valyria_magocracy_law:0 "Magocracy"
   zz_valyria_dop_mult_born_beneath_the_comet:0 "[GetTrait('born_beneath_the_comet').GetName(ROOT.Char )]"
   zz_valyria_dop_mult_starwalker_01:0 "[GetTrait('starwalker').GetName(ROOT.Char )]"
   zz_valyria_dop_mult_zz_mage_lords:0 "$arcane_mage_lords_house_power$"
@@ -311,3 +302,43 @@
   ZZ_BREAKDOWN_ENTRY_FORMAT:0 "$KEY$:"
   ZZ_BREAKDOWN_ENTRY_PLUS_MINUS_FORMAT:0 "$KEY$: $VALUE|=+0$"
   ZZ_BREAKDOWN_ENTRY_PERCENTAGE_FORMAT:0 "$KEY$: $VALUE|=+0%/$"
+  zz_valyria_learner_already_knows_mystery_tt:0 "The learner does not already know this [zz_mystery]"
+
+  ## event_window_counter_selection: the counter label is <spell flag>.counter
+  zz_counter_selection_change:0 "Change: [GetPlayer.MakeScope.ScriptValue('zz_valyria_magic_event_window_counter_selection_counter_change')|+0]"
+  zz_counter_selection_range:0 "From [GetPlayer.MakeScope.ScriptValue('zz_valyria_magic_event_window_counter_selection_counter_min')|0] to [GetPlayer.MakeScope.ScriptValue('zz_valyria_magic_event_window_counter_selection_counter_max')|0]"
+  zz_valyria_magic_blood_magic_005.counter:0 "Age"
+  zz_valyria_magic_alchemy_magic_010.counter:0 "Age"
+  zz_valyria_magic_alchemy_magic_011.counter:0 "Age"
+  zz_valyria_magic_blood_magic_034.counter:0 "Diplomacy"
+  zz_valyria_magic_blood_magic_035.counter:0 "Martial"
+  zz_valyria_magic_blood_magic_036.counter:0 "Stewardship"
+  zz_valyria_magic_blood_magic_037.counter:0 "Intrigue"
+  zz_valyria_magic_blood_magic_038.counter:0 "Learning"
+  zz_valyria_magic_blood_magic_039.counter:0 "Prowess"
+  zz_valyria_magic_dream_magic_091.counter:0 "Diplomacy"
+  zz_valyria_magic_dream_magic_092.counter:0 "Martial"
+  zz_valyria_magic_dream_magic_093.counter:0 "Stewardship"
+  zz_valyria_magic_dream_magic_094.counter:0 "Intrigue"
+  zz_valyria_magic_dream_magic_095.counter:0 "Learning"
+  zz_valyria_magic_dream_magic_096.counter:0 "Prowess"
+  zz_valyria_magic_alchemy_magic_032.counter:0 "Diplomacy"
+  zz_valyria_magic_alchemy_magic_033.counter:0 "Martial"
+  zz_valyria_magic_alchemy_magic_034.counter:0 "Stewardship"
+  zz_valyria_magic_alchemy_magic_035.counter:0 "Intrigue"
+  zz_valyria_magic_alchemy_magic_036.counter:0 "Learning"
+  zz_valyria_magic_alchemy_magic_037.counter:0 "Prowess"
+  zz_valyria_magic_dream_magic_048.counter:0 "Visions"
+  zz_valyria_magic_dream_magic_049.counter:0 "Visions"
+  zz_valyria_magic_dream_magic_077.counter:0 "Visions"
+  zz_valyria_magic_dream_magic_078.counter:0 "Visions"
+  zz_valyria_magic_dream_magic_079.counter:0 "Visions"
+  zz_valyria_magic_dream_magic_101.counter:0 "Visions"
+  zz_valyria_magic_dream_magic_102.counter:0 "Visions"
+  zz_valyria_magic_dream_magic_080.counter:0 "Visions"
+  zz_valyria_magic_dream_magic_081.counter:0 "Visions"
+  zz_valyria_magic_dream_magic_082.counter:0 "Visions"
+  zz_valyria_magic_dream_magic_097.counter:0 "Visions"
+  zz_valyria_magic_dream_magic_098.counter:0 "Visions"
+  zz_character_selection_popup_choose:0 "Choose a character..."
+  zz_valyria_magic_duel_move_only:0 "Used as a Move in [single_combat_fight|E], Not Enacted"

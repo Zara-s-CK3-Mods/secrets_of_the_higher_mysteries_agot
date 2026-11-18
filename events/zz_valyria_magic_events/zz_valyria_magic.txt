@@ -1871,7 +1871,7 @@ zz_valyria_magic_management.002 = {
 				}
 			}
 		}
-		gui = "event_window_character_selection"
+		gui = "event_window_character_selection_popup"
 		container = "custom_widgets_container"
 	}
 	option = {
@@ -2087,7 +2087,7 @@ zz_valyria_magic_management.003 = {
 					}
 				}
 			}
-			gui = "event_window_character_selection"
+			gui = "event_window_character_selection_popup"
 			container = "custom_widgets_container"
 		}
 		widget = {
@@ -2322,7 +2322,6 @@ zz_valyria_magic_management.004 = {
 					target = PREV
 				}
 			}
-			
 		}
 		ordered_in_list = {
 			variable = zz_valyria_possible_characters
@@ -2352,15 +2351,15 @@ zz_valyria_magic_management.004 = {
 				}
 			}
 		}
-		gui = "event_window_character_selection"
+		gui = "event_window_character_selection_popup"
 		container = "custom_widgets_container"
 	}
 	option = {
-		name = zz_valyria_magic_management.004a
+		name = zz_valyria_magic_management.004.a
 		copy_inheritable_appearance_from = var:zz_valyria_selected_character
 	}
 	option = {
-		name = zz_valyria_magic_management.004z
+		name = zz_valyria_magic_management.004.z
 	}
 }
 

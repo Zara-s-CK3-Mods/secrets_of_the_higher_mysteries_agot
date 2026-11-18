@@ -19,7 +19,7 @@
 			has_trait = zz_magister
 			has_character_flag = zz_valyria_magic_search
 		}
-		scope:employer.highest_held_title_tier = tier_county
+		scope:employer.highest_held_title_tier >= tier_county
 	}
 	valid_to_accept = {
 		# Standard triggers.
@@ -364,7 +364,7 @@ zz_valyria_magic_secrets_of_the_dooom = {
 				task_contract_taker = {
 					send_interface_toast = {
 						title = poi_valyria_magic_volcano.visit
-						left_icon = root
+						left_icon = this # the contract taker; root is the contract
 						custom_tooltip = poi_valyria_magic_volcano.effect
 						add_trait_xp = { 
 							trait = starwalker 
@@ -399,7 +399,7 @@ zz_valyria_magic_secrets_of_the_dooom = {
 				task_contract_taker = {
 					send_interface_toast = {
 						title = poi_valyria_magic_volcano.visit
-						left_icon = root
+						left_icon = this # the contract taker; root is the contract
 						custom_tooltip = poi_valyria_magic_volcano.effect
 						add_trait_xp = { 
 							trait = starwalker 
@@ -471,7 +471,7 @@ zz_valyria_magic_practical_magic_experiments_higher_mysteries = {
 			track = secrets_of_the_higher_mysteries
 			value < 100
 		}
-		scope:employer.highest_held_title_tier = tier_county
+		scope:employer.highest_held_title_tier >= tier_county
 	}
 	valid_to_accept = {
 		# Standard triggers.
@@ -643,7 +643,7 @@ zz_valyria_magic_practical_magic_experiments_blood_magic = {
 			track = blood_magic
 			value < 100
 		}
-		scope:employer.highest_held_title_tier = tier_county
+		scope:employer.highest_held_title_tier >= tier_county
 	}
 	valid_to_accept = {
 		# Standard triggers.
@@ -815,7 +815,7 @@ zz_valyria_magic_practical_magic_experiments_dream_magic = {
 			track = dream_magic
 			value < 100
 		}
-		scope:employer.highest_held_title_tier = tier_county
+		scope:employer.highest_held_title_tier >= tier_county
 	}
 	valid_to_accept = {
 		# Standard triggers.
@@ -987,7 +987,7 @@ zz_valyria_magic_practical_magic_experiments_alchemy_magic = {
 			track = alchemy_magic
 			value < 100
 		}
-		scope:employer.highest_held_title_tier = tier_county
+		scope:employer.highest_held_title_tier >= tier_county
 	}
 	valid_to_accept = {
 		# Standard triggers.
@@ -1159,7 +1159,7 @@ zz_valyria_magic_practical_magic_experiments_shadow_magic = {
 			track = shadow_magic
 			value < 100
 		}
-		scope:employer.highest_held_title_tier = tier_county
+		scope:employer.highest_held_title_tier >= tier_county
 	}
 	valid_to_accept = {
 		# Standard triggers.
@@ -1331,7 +1331,7 @@ zz_valyria_magic_practical_magic_experiments_air_magic = {
 			track = air_magic
 			value < 100
 		}
-		scope:employer.highest_held_title_tier = tier_county
+		scope:employer.highest_held_title_tier >= tier_county
 	}
 	valid_to_accept = {
 		# Standard triggers.
@@ -1503,7 +1503,7 @@ zz_valyria_magic_practical_magic_experiments_fire_magic = {
 			track = fire_magic
 			value < 100
 		}
-		scope:employer.highest_held_title_tier = tier_county
+		scope:employer.highest_held_title_tier >= tier_county
 	}
 	valid_to_accept = {
 		# Standard triggers.
@@ -1675,7 +1675,7 @@ zz_valyria_magic_practical_magic_experiments_water_magic = {
 			track = water_magic
 			value < 100
 		}
-		scope:employer.highest_held_title_tier = tier_county
+		scope:employer.highest_held_title_tier >= tier_county
 	}
 	valid_to_accept = {
 		# Standard triggers.
@@ -1847,7 +1847,7 @@ zz_valyria_magic_practical_magic_experiments_dragon_magic = {
 			track = dragon_magic
 			value < 100
 		}
-		scope:employer.highest_held_title_tier = tier_county
+		scope:employer.highest_held_title_tier >= tier_county
 	}
 	valid_to_accept = {
 		# Standard triggers.
@@ -2012,7 +2012,7 @@ zz_valyria_magic_study_magic_mystery = {
 			has_trait = zz_magister
 			has_character_flag = zz_valyria_magic_search
 		}
-		scope:employer.highest_held_title_tier = tier_county
+		scope:employer.highest_held_title_tier >= tier_county
 	}
 	valid_to_accept = {
 		# Standard triggers.
@@ -2121,7 +2121,7 @@ zz_valyria_magic_forge_valyrian_steel_ingot = {
 			has_trait = zz_magister
 			has_character_flag = zz_valyria_magic_search
 		}
-		scope:employer.highest_held_title_tier = tier_county
+		scope:employer.highest_held_title_tier >= tier_county
 	}
 	valid_to_accept = {
 		# Standard triggers.
@@ -2219,6 +2219,7 @@ zz_valyria_magic_forge_valyrian_steel_ingot = {
 			effect = {
 				task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_success_on_contract" }
 				task_contract_taker = {
+					zz_valyria_create_artifact_vs_ingot_effect = { OWNER =  THIS  }
 					add_trait_xp = {
 						trait = zz_magister
 						track = secrets_of_the_higher_mysteries
@@ -2238,6 +2239,7 @@ zz_valyria_magic_forge_valyrian_steel_ingot = {
 			effect = {
 				task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_success_on_contract" }
 				task_contract_taker = {
+					zz_valyria_create_artifact_vs_ingot_effect = { OWNER =  THIS  }
 					add_trait_xp = {
 						trait = zz_magister
 						track = secrets_of_the_higher_mysteries

@@ -1,8 +1,8 @@
-window = {
+﻿window = {
 	name = "inventory_view"
 	widgetid = "inventory_view"
 	visible = "[And( InventoryView.IsVisible, Not(IsGameViewOpen('barbershop')) )]"
-	size = { 1322 840 }
+	size = { 1352 840 } # SOTHM: +130 for the scroll slot
 	layer = middle
 
 	position = { 620 100 }
@@ -52,9 +52,8 @@ window = {
 			###LEFT SIDE
 			widget = {
 				name = "left side"
-				layoutpolicy_horizontal = expanding
 				layoutpolicy_vertical = expanding
-				size = { 510 0 }
+				size = { 640 0 } # SOTHM: +130 for the scroll slot
 
 				background = {
 					texture = "gfx/interface/icons/inventory/character_paperdoll.dds"
@@ -78,6 +77,7 @@ window = {
 						align = center|nobaseline
 						text = "INVENTORY_EQUIPPED_ARTIFACTS_HEADER"
 						margin = { 0 2 }
+						max_width = 300
 					}
 				}
 
@@ -106,7 +106,7 @@ window = {
 									size = { 30 30 }
 
 									texture = "gfx/interface/icons/flat_icons/plus.dds"
-								}	
+								}
 							}
 
 							blockoverride "portrait_button_no_character_text"
@@ -116,7 +116,8 @@ window = {
 						}
 
 						text_single = {
-							text = "ANTIQUARIAN"
+							text = "[GetCourtPositionType( 'antiquarian_court_position' ).GetName]"
+							max_width = 120
 						}
 					}
 				}
@@ -139,55 +140,62 @@ window = {
 					name = "regalia_slot"
 					datacontext = "[Inventory.GetSlot('regalia')]"
 					parentanchor = vcenter|right
-					position = { 0 -50 }
+					position = { 0 -30 }
 				}
 
 				widget_inventory_slot = {
 					name = "weapon_slot"
 					datacontext = "[Inventory.GetSlot('weapon')]"
 					parentanchor = vcenter|left
-					position = { 0 -50 }
+					position = { 0 -30 }
 				}
 
 				widget_inventory_slot = {
 					name = "armor_slot"
 					datacontext = "[Inventory.GetSlot('armor')]"
 					parentanchor = center
-					position = { 0 -50 }
+					position = { 0 -30 }
+				}
+
+				widget_inventory_slot = {
+					name = "brooch_slot"
+					datacontext = "[Inventory.GetSlot('brooch')]"
+					parentanchor = bottom|left
+					position = { -8 -120 }
 				}
 
 				widget = {
 					name = "trinket_widget_hight"
-					parentanchor = bottom|hcenter
-					position = { 0 -120 }
+					parentanchor = bottom|right
+					position = { -385 -120 } # SOTHM: was -255
 					allow_outside = yes
 
 					widget_inventory_slot = {
 						name = "trinket_1_slot"
 						datacontext = "[Inventory.GetSlot('trinket_1')]"
 						parentanchor = bottom|hcenter
-						position = { -185 0 }
+						position = { -62 0 }
 					}
 
 					widget_inventory_slot = {
 						name = "trinket_2_slot"
 						datacontext = "[Inventory.GetSlot('trinket_2')]"
 						parentanchor = bottom|hcenter
-						position = { -62 0 }
+						position = { 62 0 }
 					}
 
 					widget_inventory_slot = {
 						name = "trinket_3_slot"
 						datacontext = "[Inventory.GetSlot('trinket_3')]"
 						parentanchor = bottom|hcenter
-						position = { 62 0 }
+						position = { 185 0 }
 					}
 
 					widget_inventory_slot = {
-						name = "trinket_4_slot"
-						datacontext = "[Inventory.GetSlot('trinket_4')]"
+						name = "trinket_4_slot" # SOTHM: magic scrolls
+						datacontext = "[Inventory.GetSlot('scroll')]"
 						parentanchor = bottom|hcenter
-						position = { 185 0 }
+						position = { 309 0 }
 					}
 				}
 
@@ -200,6 +208,93 @@ window = {
 					vbox = {
 						hbox = {
 							spacing = 10
+							allow_outside = yes
+
+							# sanctify artifacts
+							widget = {
+								size = { 45 40 }
+								allow_outside = yes
+
+								container = {
+									visible = "[Character.IsLocalPlayer]"
+
+									# you are allowed to use it with HoF or a challenger
+									flowcontainer = {
+										direction = vertical
+										ignoreinvisible = yes
+										spacing = 10
+
+										container = {
+											datacontext = "[GetPlayer.GetFaith.GetReligiousHead]"
+											visible = "[And( Character.IsValid, Not( GetPlayer.GetChallenger.IsValid ) )]"
+
+											button_round_interaction = {
+												name = "sanctify_artifact_interaction"
+
+												blockoverride "icon" {
+													button_icon_highlight = {
+														parentanchor = center
+														position = { 0 1 }
+														size = { 25 25 }
+														texture = "gfx/interface/icons/flat_icons/sanctify_artifact_hof_interaction.dds"
+														alwaystransparent = yes
+													}
+												}
+											}
+										}
+
+										button_round_interaction = {
+											datacontext = "[GetPlayer.GetChallenger]"
+											name = "sanctify_artifact_interaction"
+
+											blockoverride "icon" {
+												button_icon_highlight = {
+													parentanchor = center
+													position = { 0 1 }
+													size = { 25 25 }
+													texture = "gfx/interface/icons/flat_icons/sanctify_artifact_hof_interaction.dds"
+													alwaystransparent = yes
+												}
+											}
+										}
+
+										# or court chaplain
+										container = {
+											datacontext = "[GetPlayer.GetCouncillor( 'councillor_court_chaplain' )]"
+											visible = "[Character.IsValid]"
+
+											button_round_interaction = {
+												name = "sanctify_artifact_interaction"
+
+												blockoverride "icon" {
+													button_icon_highlight = {
+														parentanchor = center
+														position = { 0 1 }
+														size = { 25 25 }
+														texture = "gfx/interface/icons/flat_icons/sanctify_artifact_hof_interaction.dds"
+														alwaystransparent = yes
+													}
+												}
+											}
+										}
+									}
+								}
+
+								# as HoF, you can sanctify others' artifacts and your own
+								button_round_interaction = {
+									name = "sanctify_artifact_hof_interaction"
+
+									blockoverride "icon" {
+										button_icon_highlight = {
+											parentanchor = center
+											position = { 0 1 }
+											size = { 25 25 }
+											texture = "gfx/interface/icons/flat_icons/sanctify_artifact_hof_interaction.dds"
+											alwaystransparent = yes
+										}
+									}
+								}
+							}
 
 							button_standard = {
 								datacontext = "[AccessLocalPlayerCachedData.AccessNewArtifacts]"
@@ -207,6 +302,7 @@ window = {
 								text = "INVENTORY_TAB_COURT_ARTIFACTS"
 
 								tooltip = "[SelectLocalization( Inventory.HasAnyCourtArtifact, 'INVENTORY_TAB_COURT_ARTIFACTS_TOOLTIP', 'NO_COURT_ARTIFACTS' )]"
+								using = tooltip_se
 
 								onclick = "[VariableSystem.Toggle( 'court_artifacts' )]"
 								onclick = "[VariableSystem.Clear( 'claims' )]"
@@ -229,11 +325,11 @@ window = {
 								text = "ROYAL_COURT"
 
 								tooltip = "INVENTORY_COURT_ARTIFACTS_BUTTON_TOOLTIP"
+								using = tooltip_se
 
 								onclick = "[VariableSystem.Set( 'artifacts_tab', 'artifacts' )]"
 								onclick = "[Character.OpenRoyalCourtView( 'artifacts' )]"
 
-								onclick = "[InventoryView.Close]"
 								onclick = "[LocalPlayerNewArtifacts.ClearNewArtifactsOfCategory( 'court' )]"
 
 								button_round = {
@@ -250,9 +346,25 @@ window = {
 								text = "INVENTORY_TAB_CLAIMS_HIS_HER_MY"
 								enabled = "[And( DataModelHasItems( ArtifactClaimsList.GetClaims ), Not( InventoryView.HasSelectedSlot ) )]"
 								tooltip = "[SelectLocalization( DataModelHasItems( ArtifactClaimsList.GetClaims ), 'INVENTORY_TAB_CLAIMS_TOOLTIP', 'NO_ARTIFACT_CLAIMS' )]"
+								using = tooltip_se
 								onclick = "[VariableSystem.Toggle( 'claims' )]"
 								onclick = "[VariableSystem.Clear( 'court_artifacts' )]"
 								down = "[VariableSystem.Exists( 'claims' )]"
+
+								text_single = {
+									min_width = 30
+									margin_right = 10
+									parentanchor = vcenter|right
+
+									autoresize = no
+									align = center|nobaseline
+									text = "[GetDataModelSize(ArtifactClaimsList.GetClaims)]"
+									default_format = "#clickable"
+								}
+							}
+
+							spacer = {
+								size = { 45 40 }
 							}
 						}
 
@@ -329,6 +441,7 @@ window = {
 									visible = "[Decision.IsPossibleForPlayer]"
 									text = "[Decision.GetTitleForPlayer]"
 									layoutpolicy_horizontal = growing
+									autoresize = no
 
 									align = nobaseline
 									default_format = "#clickable"
@@ -338,6 +451,7 @@ window = {
 									name = "title2"
 									visible = "[Not(Decision.IsPossibleForPlayer)]"
 									layoutpolicy_horizontal = growing
+									autoresize = no
 									text = "[Decision.GetTitleForPlayer]"
 
 									align = nobaseline
@@ -368,8 +482,6 @@ window = {
 				name = "right_side"
 				layoutpolicy_vertical = expanding
 				layoutpolicy_horizontal = expanding
-				minimumsize = { 690 -1 }
-				maximumsize = { 690 -1 }
 
 				vbox = {
 					name = "equip_artifacts_top_bar"
@@ -393,6 +505,7 @@ window = {
 
 						button_tab = { # Show all artifacts tab
 							size = { 110 42 }
+							shortcut = "all_artifacts"
 
 							onclick = "[InventoryView.ClearSelectedSlot]"
 							down = "[Not( InventoryView.HasSelectedSlot )]"
@@ -400,19 +513,22 @@ window = {
 							tooltip = ARTIFACT_SORTING_TAB_ALL_TOOLTIP
 							using = tooltip_above
 
-							hbox = {
-								margin = { 10 0 }
+							blockoverride "icon_visible"
+							{
+								visible = no
+							}
 
-								text_single = {
-									layoutpolicy_horizontal = expanding
-									align = center
-									text = "ARTIFACT_SORTING_ALL_BUTTON"
-								}
+							blockoverride "tab_label"
+							{
+								text = "ARTIFACT_SORTING_ALL_BUTTON"
+							}
 
+							blockoverride "extra_info"
+							{
 								text_single = {
-									min_width = 30
-									align = center
 									text = "[Inventory.GetNumOfArtifactInCategory( 'inventory' )]"
+									align = nobaseline
+									margin_top = 3
 								}
 							}
 						}
@@ -448,7 +564,7 @@ window = {
 						layoutpolicy_horizontal = expanding
 						text = "CHARACTER_WITHOUT_ROYAL_COURT_COURT_ARTIFACT_TAB"
 						autoresize = yes
-						align = center 
+						align = center
 						default_format = "#weak"
 						max_width = 520
 					}
@@ -459,11 +575,12 @@ window = {
 					visible = "[And( Not( InventoryView.HasSelectedSlot ), VariableSystem.Exists( 'claims' ) )]"
 					layoutpolicy_horizontal = expanding
 
+					margin_top = 10
+
 					text_label_center = {
 						layoutpolicy_horizontal = expanding
-						align = center|nobaseline
+						align = center
 						text = "[artifact_claims|E]"
-						margin = { 0 2 }
 						max_width = 440
 					}
 				}
@@ -721,79 +838,12 @@ types InventoryViewTypes
 {
 	type widget_inventory_slot = widget
 	{
+		datacontext = "[AccessLocalPlayerCachedData.AccessNewArtifacts]"
 		size = { 150 140 }
 
-
-		datacontext = "[AccessLocalPlayerCachedData.AccessNewArtifacts]"
-
-		icon = { # Glow Effect
-			#	visible = "[And(RoyalCourtWindow.IsSelectedSlot( InventorySlot.Self ), InventorySlot.IsEmpty)]"
+		# Glow animation when selecting an item slot
+		glow_effect = {
 			visible = "[InventoryView.IsSelectedSlot( InventorySlot.Self )]"
-			size = { 120% 120% }
-			texture = "gfx/interface/colors/white.dds"
-			using = Color_Bright_Yellow
-			alpha = 0.7
-			parentanchor=center
-
-			state = {
-				name = _show
-				using = Animation_Curve_Default
-				duration = 0.3
-				alpha = 0.7
-			}
-
-			state = {
-				name = _hide
-				using = Animation_Curve_Default
-				duration = 0.6
-				alpha = 0
-			}
-
-			state = {
-				name = "a"
-				next = "b"
-				trigger_on_create = yes
-				alpha = 0.7
-
-				modify_texture = {
-					name = "glow_1"
-					rotate_uv = 0
-				}
-
-				modify_texture = {
-					name = "glow_2"
-					rotate_uv = 0
-				}
-			}
-
-			state = {
-				name = "b"
-				next = "a"
-				duration = 7
-
-				modify_texture = {
-					name = "glow_1"
-					rotate_uv = 360
-				}
-
-				modify_texture = {
-					name = "glow_2"
-					rotate_uv = 360
-				}
-			}
-
-			modify_texture = {
-				name = "glow_1"
-				texture = "gfx/interface/component_masks/mask_glow.dds"
-				blend_mode = alphamultiply
-			}
-
-			modify_texture = {
-				name = "glow_2"
-				texture = "gfx/interface/component_masks/mask_glow.dds"
-				blend_mode = alphamultiply
-				mirror = horizontal
-			}
 		}
 
 		widget = {
@@ -805,6 +855,7 @@ types InventoryViewTypes
 			parentanchor = top|hcenter
 			text = "[InventorySlot.GetName]"
 			position = { 0 -6 }
+			max_width = 100
 		}
 
 		button_artifact = {
@@ -956,12 +1007,13 @@ types InventoryViewTypes
 		}
 	}
 
-	type widget_inventory_slot_tab = button_tab
+	type widget_inventory_slot_tab = button_tab_icon_only
 	{
-		size = { 85 42 }
+		size = { 65 42 }
 		datacontext = "[AccessLocalPlayerCachedData.AccessNewArtifacts]"
 		down = "[InventoryView.SelectedSlotHasType( InventorySlotType.Self )]"
 		onclick = "[InventoryView.OnClickSlotTypeTab( InventorySlotType.Self )]"
+		using = TabShortcut
 
 		tooltip = ARTIFACT_SORTING_TAB_TOOLTIP
 		using = tooltip_above
@@ -972,6 +1024,7 @@ types InventoryViewTypes
 			size = { 30 30 }
 			texture = "[InventorySlotType.GetIcon]"
 			alwaystransparent = yes
+			down = "[InventoryView.SelectedSlotHasType( InventorySlotType.Self )]"
 		}
 
 		button_round = {
@@ -1061,22 +1114,23 @@ types InventoryViewTypes
 			spriteborder = { 10 10 }
 
 			icon =  {
+				parentanchor = hcenter
+				size = { 99% 15% }
 				texture = "[Illustration.GetTexture( Artifact.GetCulture.MakeScope )]"
 				spriteType = Corneredtiled
-				size = { 100% 15% }
 				color = "[Artifact.GetRarityColor]"
 				alpha = 0.2
 				alwaystransparent = yes
 			}
 
 			icon =  {
+				parentanchor = bottom|hcenter
+				size = { 99% 15% }
 				texture = "[Illustration.GetTexture( Artifact.GetCulture.MakeScope )]"
 				spriteType = Corneredtiled
-				size = { 100% 15% }
 				color = "[Artifact.GetRarityColor]"
 				alpha = 0.2
 				alwaystransparent = yes
-				parentanchor = bottom
 			}
 
 			icon = {
@@ -1195,11 +1249,19 @@ types InventoryViewTypes
 
 				expand = {}
 
-				text_single = {
+				hbox = {
 					layoutpolicy_horizontal = expanding
-					text = "[Artifact.GetRarityAndSlotType]"
-					max_width = 300
-					using = Font_Size_Small
+
+					block "rarity_level" {}
+
+					text_single = {
+						layoutpolicy_horizontal = expanding
+						text = "[Artifact.GetRarityAndSlotType]"
+						max_width = 300
+						using = Font_Size_Small
+						align = nobaseline
+					}
+					expand = {}
 				}
 
 				text_multi = {
@@ -1688,6 +1750,23 @@ types InventoryViewTypes
 
 		tooltipwidget = {
 			artifact_tooltip = {}
+		}
+	}
+
+	type hbox_artifact_rarity_level = hbox {
+		margin_right = 6
+		spacing = 6
+
+		text_single = {
+			text = "[Artifact.Custom('artifact_rarity_ledger')]"
+			fonttintcolor = "[Artifact.GetRarityColor]"
+			default_format = "#z"
+			tooltip = "[Artifact.GetRarityAndType]"
+			align = nobaseline
+		}
+		text_single = {
+			raw_text = "-"
+			align = nobaseline
 		}
 	}
 }

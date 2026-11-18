@@ -155,6 +155,59 @@ zz_valyria_magic_dragon_magic_008_value = {
 		}
 	}
 }
+# Dragon 008 - Draconic Discipline: _01 is the levels of education gained, +1 per 100 skill and at least 1; _02 is the same as a loss
+zz_valyria_magic_dragon_magic_008_value_01 = {
+	value = 0
+	add = {
+		scope:secondary_recipient = {
+			value = zz_valyria_magic_dragon_magic_base_value
+			divide = 100
+			floor = yes
+			min = 1
+		}
+	}
+}
+zz_valyria_magic_dragon_magic_008_value_02 = {
+	value = zz_valyria_magic_dragon_magic_008_value_01
+	multiply = -1
+}
+# _03 is the education level the recipient ends on, raised or lowered by the choice in the event (scope:option), kept between Feral (1) and Noble (5)
+zz_valyria_magic_dragon_magic_008_value_03 = {
+	value = scope:recipient.zz_valyria_dragon_magic_education_level
+	if = {
+		limit = { scope:option ?= flag:zz_dragon_education_lower }
+		add = zz_valyria_magic_dragon_magic_008_value_02
+	}
+	else = {
+		add = zz_valyria_magic_dragon_magic_008_value_01
+	}
+	min = 1
+	max = 5
+}
+# A dragon's education as a level: 1 Feral to 5 Noble, 0 with none
+zz_valyria_dragon_magic_education_level = {
+	value = 0
+	if = {
+		limit = { has_trait = education_dragon_1 }
+		value = 1
+	}
+	else_if = {
+		limit = { has_trait = education_dragon_2 }
+		value = 2
+	}
+	else_if = {
+		limit = { has_trait = education_dragon_3 }
+		value = 3
+	}
+	else_if = {
+		limit = { has_trait = education_dragon_4 }
+		value = 4
+	}
+	else_if = {
+		limit = { has_trait = education_dragon_5 }
+		value = 5
+	}
+}
 zz_valyria_magic_dragon_magic_009_value = {
 	value = 0
 	add = { 

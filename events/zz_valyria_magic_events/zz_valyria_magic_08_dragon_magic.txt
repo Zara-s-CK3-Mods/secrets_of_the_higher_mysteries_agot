@@ -1,10 +1,17 @@
 ﻿namespace = zz_valyria_magic_dragon_magic
 
+# Spell: Dragon 001 - Mystery of Draconic Rejuvenation
 zz_valyria_magic_dragon_magic.001 = {
 	type = character_event
 	window = zz_valyria_magic_character_event
 	title = zz_valyria_magic_dragon_magic.001.t
-	desc = zz_valyria_magic_dragon_magic.001.desc
+	desc = {
+		random_valid = {
+			desc = zz_valyria_magic_dragon_magic.001.desc
+			desc = zz_valyria_magic_dragon_magic.001.desc_02
+			desc = zz_valyria_magic_dragon_magic.001.desc_03
+		}
+	}
 	theme = university 
 	override_background = {
 		reference = zz_dragon_magic
@@ -43,7 +50,7 @@ zz_valyria_magic_dragon_magic.001 = {
 			var:zz_valyria_selected_artifact?= { 
 				save_scope_as = target
 			}
-			zz_valyria_magic_cast_effect = { 
+			zz_valyria_magic_cast_deferred_effect = { 
 				SKILL = dragon_magic
 				SPELL = 001
 			}
@@ -54,11 +61,18 @@ zz_valyria_magic_dragon_magic.001 = {
 	}
 }
 
+# Spell: Dragon 002 - Mystery of Clutch Laying
 zz_valyria_magic_dragon_magic.002 = {
 	type = character_event
 	window = zz_valyria_magic_character_event
 	title = zz_valyria_magic_dragon_magic.002.t
-	desc = zz_valyria_magic_dragon_magic.002.desc
+	desc = {
+		random_valid = {
+			desc = zz_valyria_magic_dragon_magic.002.desc
+			desc = zz_valyria_magic_dragon_magic.002.desc_02
+			desc = zz_valyria_magic_dragon_magic.002.desc_03
+		}
+	}
 	theme = university 
 	override_background = {
 		reference = zz_dragon_magic
@@ -72,7 +86,7 @@ zz_valyria_magic_dragon_magic.002 = {
 	option = {
 		name = zz_valyria_magic_dragon_magic.002.opt.a
 		hidden_effect = {
-			zz_valyria_magic_cast_effect = { 
+			zz_valyria_magic_cast_deferred_effect = { 
 				SKILL = dragon_magic
 				SPELL = 002
 			}
@@ -83,11 +97,18 @@ zz_valyria_magic_dragon_magic.002 = {
 	}
 }
 
+# Spell: Dragon 003 - Mystery of Blessing (Dragon Growth)
 zz_valyria_magic_dragon_magic.003 = {
 	type = character_event
 	window = zz_valyria_magic_character_event
 	title = zz_valyria_magic_dragon_magic.003.t
-	desc = zz_valyria_magic_dragon_magic.003.desc
+	desc = {
+		random_valid = {
+			desc = zz_valyria_magic_dragon_magic.003.desc
+			desc = zz_valyria_magic_dragon_magic.003.desc_02
+			desc = zz_valyria_magic_dragon_magic.003.desc_03
+		}
+	}
 	theme = university 
 	override_background = {
 		reference = zz_blood_magic
@@ -106,7 +127,7 @@ zz_valyria_magic_dragon_magic.003 = {
 			}
 		}
 		hidden_effect = {
-			zz_valyria_magic_cast_effect = { 
+			zz_valyria_magic_cast_deferred_effect = { 
 				SKILL = dragon_magic
 				SPELL = 003
 			}
@@ -116,11 +137,18 @@ zz_valyria_magic_dragon_magic.003 = {
 		name = zz_valyria_magic_dragon_magic.003.opt.z
 	}
 }
+# Spell: Dragon 004 - Mystery of Draconic Blood
 zz_valyria_magic_dragon_magic.004 = {
 	type = character_event
 	window = zz_valyria_magic_character_event
 	title = zz_valyria_magic_dragon_magic.004.t
-	desc = zz_valyria_magic_dragon_magic.004.desc
+	desc = {
+		random_valid = {
+			desc = zz_valyria_magic_dragon_magic.004.desc
+			desc = zz_valyria_magic_dragon_magic.004.desc_02
+			desc = zz_valyria_magic_dragon_magic.004.desc_03
+		}
+	}
 	theme = university 
 	override_background = {
 		reference = zz_blood_magic
@@ -141,7 +169,7 @@ zz_valyria_magic_dragon_magic.004 = {
 			}
 		}
 		hidden_effect = {
-			zz_valyria_magic_cast_effect = { 
+			zz_valyria_magic_cast_deferred_effect = { 
 				SKILL = dragon_magic
 				SPELL = 004
 			}
@@ -152,11 +180,18 @@ zz_valyria_magic_dragon_magic.004 = {
 	}
 }
 
+# Spell: Dragon 005 - Mystery of Draconic Genetics
 zz_valyria_magic_dragon_magic.005 = {
 	type = character_event
 	window = zz_valyria_magic_character_event
 	title = zz_valyria_magic_dragon_magic.005.t
-	desc = zz_valyria_magic_dragon_magic.005.desc
+	desc = {
+		random_valid = {
+			desc = zz_valyria_magic_dragon_magic.005.desc
+			desc = zz_valyria_magic_dragon_magic.005.desc_02
+			desc = zz_valyria_magic_dragon_magic.005.desc_03
+		}
+	}
 	theme = university 
 	override_background = {
 		reference = zz_blood_magic
@@ -261,7 +296,7 @@ zz_valyria_magic_dragon_magic.005 = {
 				save_scope_as = trait 
 			}
 	
-			zz_valyria_magic_cast_effect = { 
+			zz_valyria_magic_cast_deferred_effect = { 
 				SKILL = dragon_magic
 				SPELL = 005
 			}
@@ -272,11 +307,18 @@ zz_valyria_magic_dragon_magic.005 = {
 	}
 }
 
+# Spell: Dragon 006 - Mystery of Dragon Hatching
 zz_valyria_magic_dragon_magic.006 = {
 	type = character_event
 	window = zz_valyria_magic_character_event
 	title = zz_valyria_magic_dragon_magic.006.t
-	desc = zz_valyria_magic_dragon_magic.006.desc
+	desc = {
+		random_valid = {
+			desc = zz_valyria_magic_dragon_magic.006.desc
+			desc = zz_valyria_magic_dragon_magic.006.desc_02
+			desc = zz_valyria_magic_dragon_magic.006.desc_03
+		}
+	}
 	theme = university 
 	override_background = {
 		reference = zz_dragon_magic
@@ -313,7 +355,7 @@ zz_valyria_magic_dragon_magic.006 = {
 			var:zz_valyria_selected_artifact?= { 
 				save_scope_as = target
 			}
-			zz_valyria_magic_cast_effect = { 
+			zz_valyria_magic_cast_deferred_effect = { 
 				SKILL = dragon_magic
 				SPELL = 006
 			}
@@ -324,11 +366,18 @@ zz_valyria_magic_dragon_magic.006 = {
 	}
 }
 
+# Spell: Dragon 007 - Mystery of Draconic Longevity
 zz_valyria_magic_dragon_magic.007 = {
 	type = character_event
 	window = zz_valyria_magic_character_event
 	title = zz_valyria_magic_dragon_magic.007.t
-	desc = zz_valyria_magic_dragon_magic.007.desc
+	desc = {
+		random_valid = {
+			desc = zz_valyria_magic_dragon_magic.007.desc
+			desc = zz_valyria_magic_dragon_magic.007.desc_02
+			desc = zz_valyria_magic_dragon_magic.007.desc_03
+		}
+	}
 	theme = university 
 	override_background = {
 		reference = zz_blood_magic
@@ -347,7 +396,7 @@ zz_valyria_magic_dragon_magic.007 = {
 			}
 		}
 		hidden_effect = {
-			zz_valyria_magic_cast_effect = { 
+			zz_valyria_magic_cast_deferred_effect = { 
 				SKILL = dragon_magic
 				SPELL = 007
 			}
@@ -359,11 +408,18 @@ zz_valyria_magic_dragon_magic.007 = {
 }
 
 ## Dragon Education 
+# Spell: Dragon 008 - Mystery of Draconic Discipline
 zz_valyria_magic_dragon_magic.008 = {
 	type = character_event
 	window = zz_valyria_magic_character_event
 	title = zz_valyria_magic_dragon_magic.008.t
-	desc = zz_valyria_magic_dragon_magic.008.desc
+	desc = {
+		random_valid = {
+			desc = zz_valyria_magic_dragon_magic.008.desc
+			desc = zz_valyria_magic_dragon_magic.008.desc_02
+			desc = zz_valyria_magic_dragon_magic.008.desc_03
+		}
+	}
 	theme = university 
 	override_background = {
 		reference = zz_blood_magic
@@ -375,74 +431,48 @@ zz_valyria_magic_dragon_magic.008 = {
 	lower_center_portrait = scope:recipient
 
 	immediate = {
-		clear_variable_list = possible_traits
-		remove_variable = selected_trait
-		trait:education_dragon_1 = {
-			root = {
-				add_to_variable_list = {
-					name = possible_traits
-					target = prev
-				}
-				if = {
-					limit = {
-						NOT = { has_variable = selected_trait }
-					}
-					set_variable = { name = selected_trait value = prev }
-				}
+		remove_variable = selected_flag
+		clear_variable_list = possible_flags
+		if = {
+			limit = {
+				scope:recipient = { zz_valyria_dragon_magic_education_level < 5 }
+			}
+			add_to_variable_list = { name = possible_flags target = flag:zz_dragon_education_raise }
+			if = {
+				limit = { NOT = { has_variable = selected_flag } }
+				set_variable = { name = selected_flag value = flag:zz_dragon_education_raise }
 			}
 		}
-		trait:education_dragon_2 = {
-			root = {
-				add_to_variable_list = {
-					name = possible_traits
-					target = prev
-				}
+		if = {
+			limit = {
+				scope:recipient = { zz_valyria_dragon_magic_education_level > 1 }
+			}
+			add_to_variable_list = { name = possible_flags target = flag:zz_dragon_education_lower }
+			if = {
+				limit = { NOT = { has_variable = selected_flag } }
+				set_variable = { name = selected_flag value = flag:zz_dragon_education_lower }
 			}
 		}
-		trait:education_dragon_3 = {
-			root = {
-				add_to_variable_list = {
-					name = possible_traits
-					target = prev
-				}
-			}
-		}
-		trait:education_dragon_4 = {
-			root = {
-				add_to_variable_list = {
-					name = possible_traits
-					target = prev
-				}
-			}
-		}
-		trait:education_dragon_5 = {
-			root = {
-				add_to_variable_list = {
-					name = possible_traits
-					target = prev
-				}
-			}
-		}		
 	}
-
-	widget = {
-		is_shown = {
+	widgets = {
+		widget = {
+			is_shown = { is_ai = no }
+			gui = "event_window_flag_selection"
+			container = "custom_widgets_container"
 		}
-		gui = "event_window_trait_selection"
-		container = "custom_widgets_container"
 	}
 	option = {
 		name = zz_valyria_magic_dragon_magic.008.opt.a
-		trigger = { 
-		}
 		hidden_effect = {
-			var:selected_trait ?= {
-				save_scope_as = trait 
-			}
-	
-			zz_valyria_magic_cast_effect = { 
-				SKILL = dragon_magic
-				SPELL = 008
+			if = {
+				limit = {
+					exists = var:selected_flag
+				}
+				var:selected_flag = { save_scope_as = option }
+				zz_valyria_magic_cast_deferred_effect = {
+					SKILL = dragon_magic
+					SPELL = 008
+				}
 			}
 		}
 	}
@@ -452,11 +482,18 @@ zz_valyria_magic_dragon_magic.008 = {
 }
 
 ## Dragon Personality 
+# Spell: Dragon 009 - Mystery of Draconic Temperament
 zz_valyria_magic_dragon_magic.009 = {
 	type = character_event
 	window = zz_valyria_magic_character_event
 	title = zz_valyria_magic_dragon_magic.009.t
-	desc = zz_valyria_magic_dragon_magic.009.desc
+	desc = {
+		random_valid = {
+			desc = zz_valyria_magic_dragon_magic.009.desc
+			desc = zz_valyria_magic_dragon_magic.009.desc_02
+			desc = zz_valyria_magic_dragon_magic.009.desc_03
+		}
+	}
 	theme = university 
 	override_background = {
 		reference = zz_blood_magic
@@ -490,6 +527,12 @@ zz_valyria_magic_dragon_magic.009 = {
 					name = possible_traits
 					target = prev
 				}
+				if = {
+					limit = {
+						NOT = { has_variable = selected_trait }
+					}
+					set_variable = { name = selected_trait value = prev }
+				}
 			}
 		}
 		trait:dragon_solitary = {
@@ -497,6 +540,12 @@ zz_valyria_magic_dragon_magic.009 = {
 				add_to_variable_list = {
 					name = possible_traits
 					target = prev
+				}
+				if = {
+					limit = {
+						NOT = { has_variable = selected_trait }
+					}
+					set_variable = { name = selected_trait value = prev }
 				}
 			}
 		}
@@ -506,6 +555,12 @@ zz_valyria_magic_dragon_magic.009 = {
 					name = possible_traits
 					target = prev
 				}
+				if = {
+					limit = {
+						NOT = { has_variable = selected_trait }
+					}
+					set_variable = { name = selected_trait value = prev }
+				}
 			}
 		}
 		trait:dragon_imperious = {
@@ -513,6 +568,12 @@ zz_valyria_magic_dragon_magic.009 = {
 				add_to_variable_list = {
 					name = possible_traits
 					target = prev
+				}
+				if = {
+					limit = {
+						NOT = { has_variable = selected_trait }
+					}
+					set_variable = { name = selected_trait value = prev }
 				}
 			}
 		}
@@ -522,6 +583,12 @@ zz_valyria_magic_dragon_magic.009 = {
 					name = possible_traits
 					target = prev
 				}
+				if = {
+					limit = {
+						NOT = { has_variable = selected_trait }
+					}
+					set_variable = { name = selected_trait value = prev }
+				}
 			}
 		}
 		trait:dragon_impulsive = {
@@ -529,6 +596,12 @@ zz_valyria_magic_dragon_magic.009 = {
 				add_to_variable_list = {
 					name = possible_traits
 					target = prev
+				}
+				if = {
+					limit = {
+						NOT = { has_variable = selected_trait }
+					}
+					set_variable = { name = selected_trait value = prev }
 				}
 			}
 		}
@@ -538,6 +611,12 @@ zz_valyria_magic_dragon_magic.009 = {
 					name = possible_traits
 					target = prev
 				}
+				if = {
+					limit = {
+						NOT = { has_variable = selected_trait }
+					}
+					set_variable = { name = selected_trait value = prev }
+				}
 			}
 		}
 		trait:dragon_voracious = {
@@ -545,6 +624,12 @@ zz_valyria_magic_dragon_magic.009 = {
 				add_to_variable_list = {
 					name = possible_traits
 					target = prev
+				}
+				if = {
+					limit = {
+						NOT = { has_variable = selected_trait }
+					}
+					set_variable = { name = selected_trait value = prev }
 				}
 			}
 		}
@@ -554,6 +639,12 @@ zz_valyria_magic_dragon_magic.009 = {
 					name = possible_traits
 					target = prev
 				}
+				if = {
+					limit = {
+						NOT = { has_variable = selected_trait }
+					}
+					set_variable = { name = selected_trait value = prev }
+				}
 			}
 		}
 		trait:dragon_defiant = {
@@ -561,6 +652,12 @@ zz_valyria_magic_dragon_magic.009 = {
 				add_to_variable_list = {
 					name = possible_traits
 					target = prev
+				}
+				if = {
+					limit = {
+						NOT = { has_variable = selected_trait }
+					}
+					set_variable = { name = selected_trait value = prev }
 				}
 			}
 		}
@@ -570,14 +667,25 @@ zz_valyria_magic_dragon_magic.009 = {
 					name = possible_traits
 					target = prev
 				}
+				if = {
+					limit = {
+						NOT = { has_variable = selected_trait }
+					}
+					set_variable = { name = selected_trait value = prev }
+				}
 			}
 		}
-
 		trait:dragon_bloodthirsty = {
 			root = {
 				add_to_variable_list = {
 					name = possible_traits
 					target = prev
+				}
+				if = {
+					limit = {
+						NOT = { has_variable = selected_trait }
+					}
+					set_variable = { name = selected_trait value = prev }
 				}
 			}
 		}
@@ -587,6 +695,12 @@ zz_valyria_magic_dragon_magic.009 = {
 					name = possible_traits
 					target = prev
 				}
+				if = {
+					limit = {
+						NOT = { has_variable = selected_trait }
+					}
+					set_variable = { name = selected_trait value = prev }
+				}
 			}
 		}
 		trait:dragon_cannibal = {
@@ -594,6 +708,12 @@ zz_valyria_magic_dragon_magic.009 = {
 				add_to_variable_list = {
 					name = possible_traits
 					target = prev
+				}
+				if = {
+					limit = {
+						NOT = { has_variable = selected_trait }
+					}
+					set_variable = { name = selected_trait value = prev }
 				}
 			}
 		}
@@ -608,13 +728,14 @@ zz_valyria_magic_dragon_magic.009 = {
 	option = {
 		name = zz_valyria_magic_dragon_magic.009.opt.a
 		trigger = { 
+			has_variable = selected_trait
 		}
 		hidden_effect = {
 			var:selected_trait ?= {
 				save_scope_as = trait 
 			}
 	
-			zz_valyria_magic_cast_effect = { 
+			zz_valyria_magic_cast_deferred_effect = { 
 				SKILL = dragon_magic
 				SPELL = 009
 			}
@@ -626,11 +747,18 @@ zz_valyria_magic_dragon_magic.009 = {
 }
 
 ## Dragon Healing 
+# Spell: Dragon 010 - (unnamed)
 zz_valyria_magic_dragon_magic.010 = {
 	type = character_event
 	window = zz_valyria_magic_character_event
 	title = zz_valyria_magic_dragon_magic.001.t
-	desc = zz_valyria_magic_dragon_magic.001.desc
+	desc = {
+		random_valid = {
+			desc = zz_valyria_magic_dragon_magic.001.desc
+			desc = zz_valyria_magic_dragon_magic.001.desc_02
+			desc = zz_valyria_magic_dragon_magic.001.desc_03
+		}
+	}
 	theme = university 
 	override_background = {
 		reference = zz_dragon_magic
@@ -669,7 +797,7 @@ zz_valyria_magic_dragon_magic.010 = {
 			var:zz_valyria_selected_artifact?= { 
 				save_scope_as = target
 			}
-			zz_valyria_magic_cast_effect = { 
+			zz_valyria_magic_cast_deferred_effect = { 
 				SKILL = dragon_magic
 				SPELL = 001
 			}
@@ -681,11 +809,18 @@ zz_valyria_magic_dragon_magic.010 = {
 }
 
 ## Dragon Destined 
+# Spell: Dragon 011 - (unnamed)
 zz_valyria_magic_dragon_magic.011 = {
 	type = character_event
 	window = zz_valyria_magic_character_event
 	title = zz_valyria_magic_dragon_magic.001.t
-	desc = zz_valyria_magic_dragon_magic.001.desc
+	desc = {
+		random_valid = {
+			desc = zz_valyria_magic_dragon_magic.001.desc
+			desc = zz_valyria_magic_dragon_magic.001.desc_02
+			desc = zz_valyria_magic_dragon_magic.001.desc_03
+		}
+	}
 	theme = university 
 	override_background = {
 		reference = zz_dragon_magic
@@ -724,7 +859,7 @@ zz_valyria_magic_dragon_magic.011 = {
 			var:zz_valyria_selected_artifact?= { 
 				save_scope_as = target
 			}
-			zz_valyria_magic_cast_effect = { 
+			zz_valyria_magic_cast_deferred_effect = { 
 				SKILL = dragon_magic
 				SPELL = 001
 			}

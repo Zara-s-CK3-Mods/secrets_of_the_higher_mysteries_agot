@@ -3,7 +3,7 @@ window = {
 
 	parentanchor = center
 	widgetanchor = center
-	size = { 1620 985 }
+	size = { 1200 720 }
 	layer = events
 	allow_outside = yes
 	alpha = 1
@@ -11,6 +11,31 @@ window = {
 	datacontext = "[EventWindow.AccessEventWindowData]"
 
 	using = Event_Window_Debug_OptionTooltips
+	# Single-choice picker window for event_window_character_selection_popup
+	zz_character_selection_popup_view = {
+		blockoverride "close_other_windows" {
+			on_start = "[GetVariableSystem.Clear( 'zz_character_selection_popup_view_01' )]"
+			on_start = "[GetVariableSystem.Clear( 'zz_character_selection_popup_view_02' )]"
+			on_start = "[GetVariableSystem.Clear( 'zz_character_selection_popup_view_03' )]"
+			on_start = "[GetVariableSystem.Clear( 'zz_character_selection_popup_view_04' )]"
+			on_start = "[GetVariableSystem.Clear( 'zz_character_selection_popup_view_05' )]"
+			on_start = "[GetVariableSystem.Clear( 'zz_character_selection_popup_view_06' )]"
+			on_start = "[GetVariableSystem.Clear( 'zz_character_selection_popup_view_07' )]"
+		}
+		blockoverride "visible" {
+			visible = "[GetVariableSystem.Exists( 'zz_character_selection_popup_view' )]"
+		}
+		blockoverride "button_window_close"
+		{
+			onclick = "[GetVariableSystem.Clear( 'zz_character_selection_popup_view' )]"
+		}
+		blockoverride "datamodel" {
+			datamodel = "[GetPlayer.MakeScope.GetList('zz_valyria_possible_characters')]"
+		}
+		blockoverride "datacontext" {
+			datacontext = "[GetScriptedGui('zz_valyria_character_selecting')]"
+		}
+	}
 	zz_character_selection_popup_view = {
 		blockoverride "close_other_windows" {
 			on_start = "[GetVariableSystem.Clear( 'zz_character_selection_popup_view_02' )]"
@@ -179,6 +204,15 @@ window = {
 		duration = 0.7
 
 		on_start = "[GetVariableSystem.Clear( 'event_window_mouse_leave')]"
+		# Close any character picker windows left open by a previous event
+		on_start = "[GetVariableSystem.Clear( 'zz_character_selection_popup_view' )]"
+		on_start = "[GetVariableSystem.Clear( 'zz_character_selection_popup_view_01' )]"
+		on_start = "[GetVariableSystem.Clear( 'zz_character_selection_popup_view_02' )]"
+		on_start = "[GetVariableSystem.Clear( 'zz_character_selection_popup_view_03' )]"
+		on_start = "[GetVariableSystem.Clear( 'zz_character_selection_popup_view_04' )]"
+		on_start = "[GetVariableSystem.Clear( 'zz_character_selection_popup_view_05' )]"
+		on_start = "[GetVariableSystem.Clear( 'zz_character_selection_popup_view_06' )]"
+		on_start = "[GetVariableSystem.Clear( 'zz_character_selection_popup_view_07' )]"
 
 		start_sound = {
 			soundeffect = "event:/SFX/Events/Panels/sfx_event_panel_large"
@@ -593,8 +627,9 @@ window = {
 								layoutpolicy_horizontal = expanding
 								scrollbox = {
 									name = "event_scrollarea"
-									layoutpolicy_vertical = expanding layoutpolicy_horizontal = expanding
-									minimumsize = { 350 130 }
+									layoutpolicy_vertical = expanding 
+									layoutpolicy_horizontal = expanding
+									minimumsize = { 350 100 }
 										
 									blockoverride "scrollbox_content"{
 										fixedgridbox = {

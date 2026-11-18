@@ -384,6 +384,18 @@ agot_become_the_dragon = {
 	}
 	if = {
 		limit = {
+			any_relation = {
+				type = lover
+				exists = this
+			}
+		}
+		every_relation = {
+			type = lover
+			remove_relation_lover = prev
+		}
+	}
+	if = {
+		limit = {
 			is_concubine = yes
 		}
 		this.concubinist = {
@@ -431,6 +443,7 @@ agot_become_the_dragon = {
 			remove_trait = squire
 		}
 	}
+	agot_wipe_all_patrons_effect = yes
 	if = {
 		limit = {
 			exists = house
@@ -2055,6 +2068,7 @@ agot_generate_dragon_baby_name = {
 				random_list = {
 					1 = { save_scope_value_as = { name = name_suggestion value = flag:ThisIsBearPleaseSendHelp } }
 					1 = { save_scope_value_as = { name = name_suggestion value = flag:ADragonHasNoName } }
+					1 = { save_scope_value_as = { name = name_suggestion value = flag:Meepix } }
 					1 = { save_scope_value_as = { name = name_suggestion value = flag:Orca }
 						trigger = { has_game_rule = agot_silly_mode }
 					}
@@ -2194,6 +2208,7 @@ agot_set_dragon_baby_name = {
 				scope:name_suggestion = flag:Dragonfly
 				scope:name_suggestion = flag:Knightslayer
 				scope:name_suggestion = flag:Lemoncake
+				scope:name_suggestion = flag:Meepix
 				scope:name_suggestion = flag:Momo
 				scope:name_suggestion = flag:Moonbaby
 				scope:name_suggestion = flag:Orca
@@ -2221,6 +2236,7 @@ agot_set_dragon_baby_name = {
 				flag:Dragonfly = { scope:dragon = { change_first_name = Dragonfly } }
 				flag:Knightslayer = { scope:dragon = { change_first_name = Knightslayer } }
 				flag:Lemoncake = { scope:dragon = { change_first_name = Lemoncake } }
+				flag:Meepix = { scope:dragon = { change_first_name = Meepix } }
 				flag:Momo = { scope:dragon = { change_first_name = Momo } }
 				flag:Moonbaby = { scope:dragon = { change_first_name = Moonbaby } }
 				flag:Orca = { scope:dragon = { change_first_name = Orca } }
@@ -2330,6 +2346,22 @@ agot_historical_dragon_transfer_vars_to_story_cycle_effect = {
 			value = 0
 		}
 		set_variable = {
+			name = gene_dragon_fire_color_template
+			value = $gene_dragon_fire_color_template$
+		}
+		set_variable = {
+			name = gene_dragon_fire_color_value
+			value = $gene_dragon_fire_color_value$
+		}
+		set_variable = {
+			name = gene_dragon_fire_smoke_template
+			value = $gene_dragon_fire_smoke_template$
+		}
+		set_variable = {
+			name = gene_dragon_fire_smoke_value
+			value = $gene_dragon_fire_smoke_value$
+		}
+		set_variable = {
 			name = gene_dragon_primary_color_value
 			value = $gene_dragon_primary_color_value$
 		}
@@ -2382,8 +2414,16 @@ agot_historical_dragon_transfer_vars_to_story_cycle_effect = {
 			value = $gene_dragon_body_shading_template$
 		}
 		set_variable = {
+			name = gene_dragon_body_pattern_template
+			value = $gene_dragon_body_pattern_template$
+		}
+		set_variable = {
 			name = gene_dragon_body_shading_value
 			value = $gene_dragon_body_shading_value$
+		}
+		set_variable = {
+			name = gene_dragon_body_pattern_value
+			value = $gene_dragon_body_pattern_value$
 		}
 		set_variable = {
 			name = gene_dragon_wings_shading_template
@@ -2400,6 +2440,34 @@ agot_historical_dragon_transfer_vars_to_story_cycle_effect = {
 		set_variable = {
 			name = gene_dragon_metallic_scales_strength
 			value = $gene_dragon_metallic_scales_strength$
+		}
+		set_variable = {
+			name = gene_dragon_scale_shadows
+			value = $gene_dragon_scale_shadows$
+		}
+		set_variable = {
+			name = gene_dragon_scale_highlights
+			value = $gene_dragon_scale_highlights$
+		}
+		set_variable = {
+			name = gene_dragon_primary_color_saturation
+			value = $gene_dragon_primary_color_saturation$
+		}
+		set_variable = {
+			name = gene_dragon_secondary_saturation
+			value = $gene_dragon_secondary_saturation$
+		}
+		set_variable = {
+			name = gene_dragon_tertiary_saturation
+			value = $gene_dragon_tertiary_saturation$
+		}
+		set_variable = {
+			name = gene_dragon_eye_color_saturation
+			value = $gene_dragon_eye_color_saturation$
+		}
+		set_variable = {
+			name = gene_dragon_horn_color_saturation
+			value = $gene_dragon_horn_color_saturation$
 		}
 		set_variable = {
 			name = gene_dragon_wounded
@@ -2981,6 +3049,8 @@ agot_dead_dragon_effect = {
 #     gene_dragon_main_horn_shape_value =
 #     gene_dragon_body_shading_template =
 #     gene_dragon_body_shading_value =
+#     gene_dragon_body_pattern_template =
+#     gene_dragon_body_pattern_value =
 #     gene_dragon_wings_shading_template =
 #     gene_dragon_wings_shading_value =
 #     gene_dragon_jaw_width =
@@ -3001,9 +3071,20 @@ agot_dead_dragon_effect = {
 #     gene_dragon_snout_end_width =
 #     gene_dragon_neck_length =
 #     gene_dragon_metallic_scales_strength =
+#     gene_dragon_scale_shadows =
+#     gene_dragon_scale_highlights =
+#     gene_dragon_primary_color_saturation =
+#     gene_dragon_secondary_saturation =
+#     gene_dragon_tertiary_saturation =
+#     gene_dragon_eye_color_saturation =
+#     gene_dragon_horn_color_saturation =
 #     gene_dragon_wounded =
 #     gene_dragon_tail_length =
 #     gene_dragon_primary_color_hue =
+#     gene_dragon_fire_color_template =
+#     gene_dragon_fire_color_value =
+#     gene_dragon_fire_smoke_template =
+#     gene_dragon_fire_smoke_value =
 # }
 
 agot_dragonrider_xp_effect = {
@@ -3102,5 +3183,191 @@ agot_calculate_and_set_dragon_wild_status_effect = {
 		}
 		# Becomes wild and leaves
 		agot_dragon_flees_province = yes
+	}
+}
+
+
+# This is only to be used in the accursed movement block manager in agot_story_cycle_dragon, within the story_owner scope
+agot_move_dragon_to_bondee_or_rider_effect = {
+	save_scope_as = dragon_story_owner
+	if = {
+		limit = { # Dragon has somehow left rider court
+			exists = $CURRENT_RIDER_OR_BONDEE$
+			$CURRENT_RIDER_OR_BONDEE$ = { is_alive = yes is_ruler = yes }
+			NOT = { court_owner = $CURRENT_RIDER_OR_BONDEE$ }
+		}
+		set_employer = $CURRENT_RIDER_OR_BONDEE$
+		if = {
+			limit = { NOT = { has_character_flag = dragon_put_in_different_pit } }
+			return_to_court = yes
+			# If the dragon's owner is landed and they're not in their court, free them from the pit and send them to their owner
+			if = {
+				limit = {
+					has_character_flag = in_dragonpit
+				}
+				save_scope_as = i_am_a_dragon_in_pit
+				agot_remove_from_dragonpit_skip_county_effects = { DRAGON = scope:i_am_a_dragon_in_pit }
+			}
+		}
+	}
+	else_if = { # If the rider does have a dragonpit in their new capital, remove the dragon from their pit and bring them to the rider's capital's dragonpit
+		limit = {
+			exists = $CURRENT_RIDER_OR_BONDEE$
+			$CURRENT_RIDER_OR_BONDEE$ = {
+				is_alive = yes
+				is_ruler = yes
+				capital_county = {
+					agot_title_is_an_active_dragonpit = yes
+				}
+			}
+			court_owner = $CURRENT_RIDER_OR_BONDEE$
+			has_character_flag = in_dragonpit
+			NOT = { var:pitted_dragon_location = $CURRENT_RIDER_OR_BONDEE$.capital_county }
+			NOT = { has_character_flag = dragon_put_in_different_pit }
+		}
+		save_scope_as = i_am_a_dragon_in_pit
+		agot_remove_from_dragonpit_skip_county_effects = { DRAGON = scope:i_am_a_dragon_in_pit }
+		agot_send_to_dragonpit_no_event = {
+			DRAGON = scope:i_am_a_dragon_in_pit
+			DRAGONPIT_COUNTY = $CURRENT_RIDER_OR_BONDEE$.capital_county
+		}
+		$CURRENT_RIDER_OR_BONDEE$ = {
+			capital_county = {
+				save_scope_as = capital
+			}
+			send_interface_toast = {
+				title = agot_dragon_pit_moved_to_capital_pit.t
+				custom_tooltip = agot_dragon_pit_moved_to_capital_pit.tt
+				left_icon = scope:i_am_a_dragon_in_pit
+			}
+		}
+	}
+	else_if = { # If the rider does NOT have a dragonpit, remove the dragon from their pit (which is NOT held by their rider) and bring them to the rider's new court location
+		limit = {
+			exists = $CURRENT_RIDER_OR_BONDEE$
+			$CURRENT_RIDER_OR_BONDEE$ = {
+				is_alive = yes
+				is_ruler = yes
+				capital_county = {
+					agot_title_is_an_active_dragonpit = no
+				}
+			}
+			court_owner = $CURRENT_RIDER_OR_BONDEE$
+			has_character_flag = in_dragonpit
+			NOT = {
+				var:pitted_dragon_location.holder = $CURRENT_RIDER_OR_BONDEE$
+			}
+			NOT = { var:pitted_dragon_location = $CURRENT_RIDER_OR_BONDEE$.capital_county }
+		}
+		save_scope_as = i_am_a_dragon_in_pit
+		agot_remove_from_dragonpit_skip_county_effects = { DRAGON = scope:i_am_a_dragon_in_pit }
+	}
+	else_if = { # Sometimes when freed from the pit they will stick to that location instead of returning to their ruler-rider
+		limit = {
+			exists = $CURRENT_RIDER_OR_BONDEE$
+			$CURRENT_RIDER_OR_BONDEE$ = {
+				is_alive = yes
+				is_ruler = yes
+			}
+			court_owner = $CURRENT_RIDER_OR_BONDEE$
+			NOR = {
+				location = $CURRENT_RIDER_OR_BONDEE$.location
+				has_character_flag = in_dragonpit
+			}
+		}
+		set_location = $CURRENT_RIDER_OR_BONDEE$.location
+	}
+	else_if = {
+		limit = { # Dragon is wandering
+			NOT = { exists = court_owner }
+		}
+		if = { # If rider is in court, make dragon join court
+			limit = {
+				exists = $CURRENT_RIDER_OR_BONDEE$
+				exists = $CURRENT_RIDER_OR_BONDEE$.court_owner
+				$CURRENT_RIDER_OR_BONDEE$ = { # Rider is courtier
+					is_alive = yes
+					is_courtier_of = court_owner
+				}
+			}
+			set_employer = $CURRENT_RIDER_OR_BONDEE$.court_owner
+			return_to_court = yes
+		}
+		else_if = {
+			limit = {
+				exists = $CURRENT_RIDER_OR_BONDEE$
+				exists = $CURRENT_RIDER_OR_BONDEE$.court_owner
+				$CURRENT_RIDER_OR_BONDEE$ = { # Rider is visiting court
+					NOT = { is_courtier_of = court_owner }
+					is_alive = yes
+				}
+			}
+			$CURRENT_RIDER_OR_BONDEE$.court_owner = {
+				add_visiting_courtier = scope:dragon_story_owner
+			}
+		}
+		# Else dragon and rider are both wandering and can continue till rider joins a court
+	}
+	else_if = {
+		limit = { # Rider is wandering
+			exists = court_owner
+			exists = $CURRENT_RIDER_OR_BONDEE$
+			$CURRENT_RIDER_OR_BONDEE$ = {
+				is_alive = yes
+			}
+			NOT = { exists = $CURRENT_RIDER_OR_BONDEE$.court_owner }
+		}
+		move_to_pool = yes
+		# If the dragonrider is wandering, free the dragon from the pit
+		if = {
+			limit = {
+				has_character_flag = in_dragonpit
+			}
+			save_scope_as = i_am_a_dragon_in_pit
+			agot_remove_from_dragonpit_skip_county_effects = { DRAGON = scope:i_am_a_dragon_in_pit }
+		}
+	}
+	else_if = {
+		limit = { # Dragon has left mutual court
+			exists = $CURRENT_RIDER_OR_BONDEE$
+			$CURRENT_RIDER_OR_BONDEE$ = {
+				is_alive = yes
+				is_ruler = no
+			}
+			NOT = { court_owner = $CURRENT_RIDER_OR_BONDEE$.court_owner }
+		}
+		set_employer = $CURRENT_RIDER_OR_BONDEE$.court_owner
+		return_to_court = yes
+		# If the dragonrider is NOT a ruler, and the dragon is NOT in the same court but IS pitted, release the dragon from the pit and move them to the rider's court
+		if = {
+			limit = {
+				has_character_flag = in_dragonpit
+			}
+			save_scope_as = i_am_a_dragon_in_pit
+			agot_remove_from_dragonpit_skip_county_effects = { DRAGON = scope:i_am_a_dragon_in_pit }
+		}
+	}
+	else_if = {
+		limit = { # if the dragon is stuck "away at [a location different from the rider/bonder who HAS a court owner that is the same court owner as the dragon]"
+			is_away_from_court = yes
+			NOT = {
+				has_character_flag = dragon_put_in_different_pit
+			}
+			exists = $CURRENT_RIDER_OR_BONDEE$
+			$CURRENT_RIDER_OR_BONDEE$ = {
+				is_alive = yes
+				is_ruler = no
+			}
+			court_owner = $CURRENT_RIDER_OR_BONDEE$.court_owner
+		}
+		set_location = $CURRENT_RIDER_OR_BONDEE$.location
+		# If the dragonrider is NOT a ruler, and the dragon is NOT in the same court but IS pitted, release the dragon from the pit and move them to the rider's court
+		if = {
+			limit = {
+				has_character_flag = in_dragonpit
+			}
+			save_scope_as = i_am_a_dragon_in_pit
+			agot_remove_from_dragonpit_skip_county_effects = { DRAGON = scope:i_am_a_dragon_in_pit }
+		}
 	}
 }

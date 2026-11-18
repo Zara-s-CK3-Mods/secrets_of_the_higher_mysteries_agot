@@ -3,20 +3,20 @@
 	visualization = {
 		character = {
 			variable_name = "mystery_caster"
-			label = "Caster"
+			label = "ZZ_VALYRIA_STORY_CASTER"
 		}
 		character = {
 			variable_name = "dragon_rider"
-			label = "Dragon Rider"
+			label = "ZZ_VALYRIA_STORY_DRAGON_RIDER"
 		}
 		basic_counter = {
 			variable_name = "mystery_potency"
-			label = "Mystery Strength"
+			label = "ZZ_VALYRIA_STORY_MYSTERY_STRENGTH"
 			
 		}
 		basic_counter = {
 			variable_name = "mystery_duration"
-			label = "Years Remaining"
+			label = "ZZ_VALYRIA_STORY_YEARS_REMAINING"
 		}
 	}
 	on_setup = {

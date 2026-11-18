@@ -4,16 +4,18 @@ l_english:
 
 
   ## Interaction
-  zz_valyria_magic_dragon_magic_001.tooltip.desc:0 "Effects:\n$zz_dop$\n$zz_tci$\n$zz_rdde$\n\nThe use of the arcane forces of [dragon_magic|E] to restore the life of a dragon turned to stone. Through this spell, it is possible to let the stone egg become alive with dragon's fire once more."
+  zz_valyria_magic_dragon_magic_001.tooltip.desc:0 "Effects:\n$zz_dop$\n$zz_tci$\n$zz_rdde$\n\nThe use of the arcane forces of [dragon_magic|E] to restore the life of a dragon egg that has turned to stone.\n\nNot every dragon egg hatches. Most cool, harden, and become little more than beautiful stones, prized as treasures but empty of life. The dragon-sorcerers of the Freehold held that the fire within such eggs was not extinguished, merely asleep, and that a sufficiently skilled practitioner could wake it again.\n\nThrough this mystery, blood and flame are poured into the dead shell until the ember at its heart stirs. The egg grows warm to the touch once more, and the faint pulse of a living heart can be felt beneath its scales.\n\nThe rite does not hatch the egg. It only restores the possibility of hatching, and that possibility, in a world where dragons grow ever fewer, is worth more than a kingdom."
   ##Spell Options
   ## event
   zz_valyria_magic_dragon_magic.001.t:0 "[dragon_magic|E] - $zz_valyria_magic_dragon_magic.001.name$"
-  zz_valyria_magic_dragon_magic.001.desc:0 "[secondary_recipient.GetFirstName] stands ready to enact a mystery. \nAs freely shed blood begins to flow from their veins, a dark and unsettling energy takes the room. \nNow is the moment to choose, whether you wish to intrude into the realm of life and death, to take the stone remains of a dragon egg and restore it to life. Do you wish to intrude upon the realm of the Gods?"
-  zz_valyria_magic_dragon_magic.001.opt.a:0 "Yes, I am closer to a God than a Man!"
+  zz_valyria_magic_dragon_magic.001.desc:0 "[secondary_recipient.Custom('zz_valyria_magic_cast_opener_dragon_magic')]\n\nAs freely shed blood begins to flow from their veins, a dark and unsettling energy takes the room. The stone egg upon the altar drinks the blood as it falls, and where each drop lands, a hairline of red light spreads through the dead shell like the veins of a leaf.\n\nThe dragonlords kept vaults of such stone eggs, and their sorcerers spent lifetimes learning to coax them back to life. Some families of the Freehold owed their greatness to a single egg that had been given up for dead.\n\n[secondary_recipient.Custom('zz_valyria_magic_cast_moment')] You may intrude upon the realm of life and death, and restore the fire to the stone egg held by [recipient.GetFirstName]. Will you wake the sleeping dragon?"
+  zz_valyria_magic_dragon_magic.001.desc_02:0 "[secondary_recipient.Custom('zz_valyria_magic_cast_opener_dragon_magic')]\n\nThe stone egg is set in a nest of hot coals and banked with ash, and the caster lays a bloodied hand upon its shell. For a long while nothing happens. Then, faint as a heartbeat heard through a wall, something within the stone begins to tap.\n\nThe dragonlords never threw away an egg that had turned to stone. They knew that the fire inside might only be sleeping, and that blood could wake it.\n\n[secondary_recipient.Custom('zz_valyria_magic_cast_moment')] You may intrude upon the realm of life and death, and restore the fire to the stone egg held by [recipient.GetFirstName]. Will you wake the sleeping dragon?"
+  zz_valyria_magic_dragon_magic.001.desc_03:0 "[secondary_recipient.Custom('zz_valyria_magic_cast_opener_dragon_magic')]\n\nA ring of candles burns around the petrified egg, and the caster lets their blood fall upon it slowly, one drop at a time. Each drop sinks into the shell without a trace, and with each, the grey stone grows a shade warmer, and a shade less grey.\n\nIn the Freehold, a single egg brought back from stone could raise a minor house to greatness. The sorcerers who could do it were never short of patrons.\n\n[secondary_recipient.Custom('zz_valyria_magic_cast_moment')] You may intrude upon the realm of life and death, and restore the fire to the stone egg held by [recipient.GetFirstName]. Will you wake the sleeping dragon?"
+  zz_valyria_magic_dragon_magic.001.opt.a:0 "Wake the fire within!"
   zz_valyria_magic_dragon_magic.001.opt.z:0 "No, do not cast!"
   ## Spell Toast
   zz_valyria_magic_dragon_magic.001.toast.t:0 "[dragon_magic|E] - $zz_valyria_magic_dragon_magic.001.name$"
-  zz_valyria_magic_dragon_magic.001.toast.desc:0 "$zz_toast_01$ [dragon_magic], $zz_toast_02$ restoring the life to the dragon egg of [recipient.GetFirstName]."
+  zz_valyria_magic_dragon_magic.001.toast.desc:0 "$zz_toast_01$ [dragon_magic], $zz_toast_02$ restoring the fire of life to the dragon egg of [recipient.GetFirstName]."
   zz_valyria_magic_dragon_magic.001.toast.tt:0 "$zz_valyria_magic_dragon_magic.001.toast.desc$"
 
   zz_valyria_magic_dragon_magic.001.f.toast.t:0 " Failure [dragon_magic|E] - $zz_valyria_magic_dragon_magic.001.name$"
@@ -21,16 +23,18 @@ l_english:
   zz_valyria_magic_dragon_magic.001.f.toast.tt:0 "$zz_valyria_magic_dragon_magic.001.f.toast.desc$"
 
 ## Interaction
-  zz_valyria_magic_dragon_magic_002.tooltip.desc:0 "Effects:\n$zz_dop$\n$zz_td$\n$zz_cl$\n\nThe use of the arcane forces of [dragon_magic|E] to bring forth life. Your chosen Dragon shall feel the flame made flesh within begin to stir, as a new clutch of dragon eggs are lain."
+  zz_valyria_magic_dragon_magic_002.tooltip.desc:0 "Effects:\n$zz_dop$\n$zz_td$\n$zz_cl$\n\nThe use of the arcane forces of [dragon_magic|E] to stir a chosen dragon into laying a clutch of eggs.\n\nDragons breed seldom and unpredictably, and the dragonlords of the Freehold were never content to leave so precious a thing to chance. Through this mystery, the flame made flesh within a dragon is roused to fertility, and a new clutch of eggs is laid.\n\nEach clutch is a promise of new dragons for the realm, and so of new riders, new bonds, and new power. The Freehold's mastery of the world rested upon its ability to keep its dragons numerous.\n\nThe working is said to be draining for the dragon, and the old masters cautioned against inducing it too often, lest the beast weaken or turn upon those who demand so much of it."
   ##Spell Options
   ## event
   zz_valyria_magic_dragon_magic.002.t:0 "[dragon_magic|E] - $zz_valyria_magic_dragon_magic.002.name$"
-  zz_valyria_magic_dragon_magic.002.desc:0 "[secondary_recipient.GetFirstName] stands ready to enact a mystery. \nAs freely shed blood begins to flow from their veins, a dark and unsettling energy takes the room. \nNow is the moment to choose. Being a creation of blood and fire, it is possible to induce in [recipient.GetFirstName] the laying of a clutch of eggs. This will let you expand the population of dragons within your realm and make it more ready for war. It is unnatural, but do you wish to proceed?"
-  zz_valyria_magic_dragon_magic.002.opt.a:0 "Yes, let fire become flesh!"
+  zz_valyria_magic_dragon_magic.002.desc:0 "[secondary_recipient.Custom('zz_valyria_magic_cast_opener_dragon_magic')]\n\nAs freely shed blood begins to flow from their veins, a dark and unsettling energy takes the room. The heat rises steadily, and a smell of sulphur and hot stone fills the air, like the breath of a dragon's lair.\n\nThe breeding-masters of the Freehold sang to their dragons in the deep caverns of the Fourteen Flames, and the dragons, it was said, sang back. From those songs came the eggs that filled the dragonlords' vaults.\n\n[secondary_recipient.Custom('zz_valyria_magic_cast_moment')] Being a creature of blood and fire, [recipient.GetFirstName] may be stirred to lay a clutch of eggs, enlarging the brood of dragons within your realm and strengthening its power. Will you call forth new life?"
+  zz_valyria_magic_dragon_magic.002.desc_02:0 "[secondary_recipient.Custom('zz_valyria_magic_cast_opener_dragon_magic')]\n\nThe caster lays their bloodied palm against the dragon's flank and begins to hum, low and steady, a note the dragon seems to answer from somewhere deep within its chest. The heat in the chamber rises, and the dragon settles, coiling about itself like a hen upon a nest.\n\nThe breeding-masters of the Freehold coaxed clutch after clutch from their dragons, and the vaults of the dragonlords were never empty.\n\n[secondary_recipient.Custom('zz_valyria_magic_cast_moment')] Being a creature of blood and fire, [recipient.GetFirstName] may be stirred to lay a clutch of eggs, enlarging the brood of dragons within your realm and strengthening its power. Will you call forth new life?"
+  zz_valyria_magic_dragon_magic.002.desc_03:0 "[secondary_recipient.Custom('zz_valyria_magic_cast_opener_dragon_magic')]\n\nA bowl of the caster's blood is set before the dragon, mixed with ash and sulphur, and the beast lowers its head and drinks. As it does, its scales begin to glow faintly, and a smell of hot stone fills the chamber, the smell of a lair where eggs are about to be laid.\n\nIn Valyria, the dragons bred when their masters wished, not when nature willed. The sorcerers saw to it.\n\n[secondary_recipient.Custom('zz_valyria_magic_cast_moment')] Being a creature of blood and fire, [recipient.GetFirstName] may be stirred to lay a clutch of eggs, enlarging the brood of dragons within your realm and strengthening its power. Will you call forth new life?"
+  zz_valyria_magic_dragon_magic.002.opt.a:0 "Let fire become flesh!"
   zz_valyria_magic_dragon_magic.002.opt.z:0 "No, do not cast!"
   ## Spell Toast
   zz_valyria_magic_dragon_magic.002.toast.t:0 "[dragon_magic|E] - $zz_valyria_magic_dragon_magic.002.name$"
-  zz_valyria_magic_dragon_magic.002.toast.desc:0 "$zz_toast_01$ [dragon_magic], $zz_toast_02$ initating a clutch of dragon eggs to be born within [recipient.GetFirstName]."
+  zz_valyria_magic_dragon_magic.002.toast.desc:0 "$zz_toast_01$ [dragon_magic], $zz_toast_02$ stirring [recipient.GetFirstName] to lay a clutch of dragon eggs."
   zz_valyria_magic_dragon_magic.002.toast.tt:0 "$zz_valyria_magic_dragon_magic.002.toast.desc$"
 
   zz_valyria_magic_dragon_magic.002.f.toast.t:0 " Failure [dragon_magic|E] - $zz_valyria_magic_dragon_magic.002.name$"
@@ -38,16 +42,18 @@ l_english:
   zz_valyria_magic_dragon_magic.002.f.toast.tt:0 "$zz_valyria_magic_dragon_magic.002.f.toast.desc$"
 
   ## Interaction
-  zz_valyria_magic_dragon_magic_003.tooltip.desc:0 "Effects:\n$zz_dop$\n$zz_td$\n$zz_edg$\n\nThe use of the arcane forces of [dragon_magic|E] to encourage growth in a dragon. The chosen Dragon shall gain a boosted growth each year dependent on the [dragon_magic|E] skill of your chosen blood mage."
+  zz_valyria_magic_dragon_magic_003.tooltip.desc:0 "Effects:\n$zz_dop$\n$zz_td$\n$zz_edg$\n\nThe use of the arcane forces of [dragon_magic|E] to quicken the growth of a chosen dragon.\n\nA dragon never stops growing, but it grows slowly, over decades and centuries. The Valyrians, ever impatient, learned to hasten the process through this mystery, binding a constant stream of fire and vitality into the beast's blood.\n\nEach year, the blessed dragon grows larger and stronger than nature alone would allow, the extent of its growth depending on the skill of the sorcerer who laid the blessing.\n\nA dragon so blessed may reach the size of a war-mount in a fraction of the usual time, and become a weapon of terrible power while its rider is still young."
   ##Spell Options
   ## event
   zz_valyria_magic_dragon_magic.003.t:0 "[dragon_magic|E] - $zz_valyria_magic_dragon_magic.003.name$"
-  zz_valyria_magic_dragon_magic.003.desc:0 "[secondary_recipient.GetFirstName] stands ready to enact a mystery. \nAs freely shed blood begins to flow from their veins, a dark and unsettling energy takes the room. \nNow is the moment to choose. Being a creation of blood and fire, it is possible to induce in faster growth in power and size in [recipient.GetFirstName]. This will make them a more powerful weapon of war, but do you wish to proceed?"
-  zz_valyria_magic_dragon_magic.003.opt.a:0 "Yes, empower fire become flesh!"
+  zz_valyria_magic_dragon_magic.003.desc:0 "[secondary_recipient.Custom('zz_valyria_magic_cast_opener_dragon_magic')]\n\nAs freely shed blood begins to flow from their veins, a dark and unsettling energy takes the room. The air hums with a deep, resonant note, like the beat of enormous wings heard from far away.\n\nThe dragonlords of the Freehold raised their mounts to maturity with this blessing, so that no rider would grow old waiting for their dragon to be large enough for war.\n\n[secondary_recipient.Custom('zz_valyria_magic_cast_moment')] Being a creature of blood and fire, [recipient.GetFirstName] may be blessed with swifter growth in size and power, becoming a more formidable weapon of war. Will you grant the blessing?"
+  zz_valyria_magic_dragon_magic.003.desc_02:0 "[secondary_recipient.Custom('zz_valyria_magic_cast_opener_dragon_magic')]\n\nThe caster traces a long line of blood along the dragon's spine, from crown to tail. The line glows red and then sinks into the scales, and the dragon stretches, its wings unfolding wider than before, its body seeming to lengthen as the caster watches.\n\nThe dragonlords of the Freehold did not wait for their mounts to grow. Their sorcerers grew them.\n\n[secondary_recipient.Custom('zz_valyria_magic_cast_moment')] Being a creature of blood and fire, [recipient.GetFirstName] may be blessed with swifter growth in size and power, becoming a more formidable weapon of war. Will you grant the blessing?"
+  zz_valyria_magic_dragon_magic.003.desc_03:0 "[secondary_recipient.Custom('zz_valyria_magic_cast_opener_dragon_magic')]\n\nA great iron cauldron is set over a fire, and the caster pours their blood into it along with meat and bone and powdered stone. The dragon eats from it eagerly, and as it does, it seems to swell with each mouthful, growing heavier and broader and stronger.\n\nIn Valyria, it was said that a dragon fed on blood and magic would grow in a year what a wild dragon grew in ten.\n\n[secondary_recipient.Custom('zz_valyria_magic_cast_moment')] Being a creature of blood and fire, [recipient.GetFirstName] may be blessed with swifter growth in size and power, becoming a more formidable weapon of war. Will you grant the blessing?"
+  zz_valyria_magic_dragon_magic.003.opt.a:0 "Let them grow mighty!"
   zz_valyria_magic_dragon_magic.003.opt.z:0 "No, do not cast!"
   ## Spell Toast
   zz_valyria_magic_dragon_magic.003.toast.t:0 "[dragon_magic|E] - $zz_valyria_magic_dragon_magic.003.name$"
-  zz_valyria_magic_dragon_magic.003.toast.desc:0 "$zz_toast_01$ [dragon_magic], $zz_toast_02$ empowering the growth of [recipient.GetFirstName]."
+  zz_valyria_magic_dragon_magic.003.toast.desc:0 "$zz_toast_01$ [dragon_magic], $zz_toast_02$ blessing [recipient.GetFirstName] with swifter growth."
   zz_valyria_magic_dragon_magic.003.toast.tt:0 "$zz_valyria_magic_dragon_magic.003.toast.desc$"
 
   zz_valyria_magic_dragon_magic.003.f.toast.t:0 " Failure [dragon_magic|E] - $zz_valyria_magic_dragon_magic.003.name$"
@@ -55,16 +61,18 @@ l_english:
   zz_valyria_magic_dragon_magic.003.f.toast.tt:0 "$zz_valyria_magic_dragon_magic.003.f.toast.desc$"
   ## Interaction
 
-  zz_valyria_magic_dragon_magic_004.tooltip.desc:0 "Effects:\n$zz_dop$\n$zz_tc$\n$zz_gdb$\n\nThe use of the arcane forces of [dragon_magic|E] to infuse the chosen character with dragon blood, making taming of Dragons a reasonable possibility."
+  zz_valyria_magic_dragon_magic_004.tooltip.desc:0 "Effects:\n$zz_dop$\n$zz_tc$\n$zz_gdb$\n\nThe use of the arcane forces of [dragon_magic|E] to infuse a chosen subject with the blood of dragons.\n\nThe dragonlords did not tame their dragons by skill alone. They were bound to them by blood, and it was this bond that let them master creatures that would otherwise have burned them to ash.\n\nThrough this mystery, the blood of dragons is worked into a chosen subject, making them a dragonseed. Thereafter they and their descendants carry a kinship with dragonkind, and the taming of a dragon becomes a real possibility rather than a suicidal dream.\n\nThe old texts are careful to note that dragon blood does not make one a dragonlord. It only opens the door. What lies beyond it must still be faced with courage."
   ##Spell Options
   ## event
   zz_valyria_magic_dragon_magic.004.t:0 "[dragon_magic|E] - $zz_valyria_magic_dragon_magic.004.name$"
-  zz_valyria_magic_dragon_magic.004.desc:0 "[secondary_recipient.GetFirstName] stands ready to enact a mystery. \nAs freely shed blood begins to flow from their veins, a dark and unsettling energy takes the room. \nNow is the moment to choose. The old rituals of Valyria talk of making men like dragons. It is possible to enfuse [recipient.GetFirstName] with Dragon's blood. This will make them a dragon seed, one whose essence is connected at a most fundamental level to the dragons. This may aid in preparations for war, but do you really need more dragonlords?"
-  zz_valyria_magic_dragon_magic.004.opt.a:0 "Yes, By the Blood and Fire!"
+  zz_valyria_magic_dragon_magic.004.desc:0 "[secondary_recipient.Custom('zz_valyria_magic_cast_opener_dragon_magic')]\n\nAs freely shed blood begins to flow from their veins, a dark and unsettling energy takes the room. The blood glows with a faint, inner light, and those who look upon it too long see shapes in it: wings, and scales, and eyes like molten gold.\n\nThe old rituals of Valyria speak of making men like dragons. Some of the great houses of the Freehold were said to have begun in exactly this way, with an ambitious ancestor and a sorcerer willing to share the secret.\n\n[secondary_recipient.Custom('zz_valyria_magic_cast_moment')] You may infuse [recipient.GetFirstName] with the blood of dragons, binding their essence and that of their descendants to dragonkind. Will you make them a dragonseed?"
+  zz_valyria_magic_dragon_magic.004.desc_02:0 "[secondary_recipient.Custom('zz_valyria_magic_cast_opener_dragon_magic')]\n\nA cup of dragon's blood, still warm and faintly smoking, is set beside the caster's own bleeding wound. As the incantation is spoken, the two bloods reach for one another across the stone, and where they meet, they burn with a pale and steady flame.\n\nThe great houses of the Freehold boasted of the dragon in their blood. Some of them meant it more literally than others knew.\n\n[secondary_recipient.Custom('zz_valyria_magic_cast_moment')] You may infuse [recipient.GetFirstName] with the blood of dragons, binding their essence and that of their descendants to dragonkind. Will you make them a dragonseed?"
+  zz_valyria_magic_dragon_magic.004.desc_03:0 "[secondary_recipient.Custom('zz_valyria_magic_cast_opener_dragon_magic')]\n\nThe caster bleeds into a bowl of dragon's ash, and the ash drinks the blood and begins to glow from within. The subject is bidden to breathe the smoke that rises from it, and as they do, a fire seems to kindle in their chest that will never quite go out.\n\nIn Valyria, the blood of dragons and men was mixed in rites like this one. The families that came of it ruled the Freehold for a thousand years.\n\n[secondary_recipient.Custom('zz_valyria_magic_cast_moment')] You may infuse [recipient.GetFirstName] with the blood of dragons, binding their essence and that of their descendants to dragonkind. Will you make them a dragonseed?"
+  zz_valyria_magic_dragon_magic.004.opt.a:0 "By blood and fire!"
   zz_valyria_magic_dragon_magic.004.opt.z:0 "No, do not cast!"
   ## Spell Toast
   zz_valyria_magic_dragon_magic.004.toast.t:0 "[dragon_magic|E] - $zz_valyria_magic_dragon_magic.004.name$"
-  zz_valyria_magic_dragon_magic.004.toast.desc:0 "$zz_toast_01$ [dragon_magic], $zz_toast_02$ enfusing [recipient.GetFirstName] with dragon's blood."
+  zz_valyria_magic_dragon_magic.004.toast.desc:0 "$zz_toast_01$ [dragon_magic], $zz_toast_02$ infusing [recipient.GetFirstName] with the blood of dragons."
   zz_valyria_magic_dragon_magic.004.toast.tt:0 "$zz_toast_01$ [dragon_magic], $zz_toast_02$ enfusing [recipient.GetFirstName] with dragon's blood."
   zz_valyria_magic_dragon_magic.004.toast_1.desc:0 "[recipient.GetFirstName] is enfused with Dragon Blood, making it more likely for them to be able to mount a dragon. "
 
@@ -74,92 +82,106 @@ l_english:
 
 
   ## Interaction
-  zz_valyria_magic_dragon_magic_005.tooltip.desc:0 "Effects:\n$zz_dop$\n$zz_td$\n$zz_cpt$\n\nThe use of the arcane forces of [dragon_magic|E] to restructure a Dragon's genetics."
+  zz_valyria_magic_dragon_magic_005.tooltip.desc:0 "Effects:\n$zz_dop$\n$zz_td$\n$zz_cpt$\n\nThe use of the arcane forces of [dragon_magic|E] to reshape the physique of a chosen dragon.\n\nDragons are creatures of magic as much as of flesh, and their bodies can be shaped by sorcery in ways that the bodies of other beasts cannot. Through this mystery, the very form of a chosen dragon is unmade and remade, its physique strengthened or diminished according to the caster's will.\n\nThe breeders of the Freehold used such workings to produce mounts of particular temper and build: swift dragons for scouting, heavy dragons for war, graceful dragons for the parades of the Fourteen Flames.\n\nThe results are not always as intended. Dragons resent being shaped, and the flame within them has a will of its own."
   ##Spell Options
   ## event
   zz_valyria_magic_dragon_magic.005.t:0 "[dragon_magic|E] - $zz_valyria_magic_dragon_magic.005.name$"
-  zz_valyria_magic_dragon_magic.005.desc:0 "[secondary_recipient.GetFirstName] stands ready to enact a mystery. \nAs freely shed blood begins to flow from their veins, a dark and unsettling energy takes the room. \nNow is the moment to choose. Dragon's are creatures of magic as much oas of flesh. It is possible to manipulate the genetics of [recipient.GetFirstName]. But will perhaps some power take offense at the manipulation?"
-  zz_valyria_magic_dragon_magic.005.opt.a:0 "Yes, twist and shape!"
+  zz_valyria_magic_dragon_magic.005.desc:0 "[secondary_recipient.Custom('zz_valyria_magic_cast_opener_dragon_magic')]\n\nAs freely shed blood begins to flow from their veins, a dark and unsettling energy takes the room. The dragon shudders, and beneath its scales something shifts, bone and sinew moving like the coils of a serpent under silk.\n\nThe flesh-sculptors of Valyria practised their art first upon slaves, then upon beasts, and at last upon dragons. Their masterpieces flew in the skies of the Freehold; their failures were quietly fed to the others.\n\n[secondary_recipient.Custom('zz_valyria_magic_cast_moment')] You may reshape the physique of [recipient.GetFirstName], for better or for worse. But will the power that sleeps within the dragon take offence at being moulded?"
+  zz_valyria_magic_dragon_magic.005.desc_02:0 "[secondary_recipient.Custom('zz_valyria_magic_cast_opener_dragon_magic')]\n\nThe caster lays a bloodied hand upon the dragon's brow and speaks slowly in High Valyrian. Beneath their palm, the dragon's scales ripple and shift, their colours changing, their shapes sharpening, as though the beast were being redrawn by an unseen hand.\n\nThe flesh-sculptors of the Freehold shaped their dragons as artists shape clay. Their finest works were the wonder of the world.\n\n[secondary_recipient.Custom('zz_valyria_magic_cast_moment')] You may reshape the physique of [recipient.GetFirstName], for better or for worse. But will the power that sleeps within the dragon take offence at being moulded?"
+  zz_valyria_magic_dragon_magic.005.desc_03:0 "[secondary_recipient.Custom('zz_valyria_magic_cast_opener_dragon_magic')]\n\nA pattern of sigils is painted upon the dragon's flank in the caster's blood, and the beast shudders as the paint sinks into its hide. Something moves beneath its scales, bone and muscle shifting into new and unfamiliar shapes.\n\nIn Valyria, it was said that every dragon of the Freehold bore the mark of some sorcerer's hand. Not all of those marks could be seen.\n\n[secondary_recipient.Custom('zz_valyria_magic_cast_moment')] You may reshape the physique of [recipient.GetFirstName], for better or for worse. But will the power that sleeps within the dragon take offence at being moulded?"
+  zz_valyria_magic_dragon_magic.005.opt.a:0 "Reshape them."
   zz_valyria_magic_dragon_magic.005.opt.z:0 "No, do not cast!"
   ## Spell Toast
   zz_valyria_magic_dragon_magic.005.toast.t:0 "[dragon_magic|E] - $zz_valyria_magic_dragon_magic.005.name$"
-  zz_valyria_magic_dragon_magic.005.toast.desc:0 "$zz_toast_05$ [dragon_magic], $zz_toast_02$ manipulating the genetics of [recipient.GetFirstName]."
+  zz_valyria_magic_dragon_magic.005.toast.desc:0 "$zz_toast_01$ [dragon_magic], $zz_toast_02$ reshaping the physique of [recipient.GetFirstName]."
   zz_valyria_magic_dragon_magic.005.toast.tt:0 "$zz_valyria_magic_dragon_magic.005.toast.desc$"
 
   zz_valyria_magic_dragon_magic.005.f.toast.t:0 " Failure [dragon_magic|E] - $zz_valyria_magic_dragon_magic.005.name$"
-  zz_valyria_magic_dragon_magic.005.f.toast.desc:0 "$zz_toast_05$ [dragon_magic],$zz_toast_02$ $zz_toast_03$."
+  zz_valyria_magic_dragon_magic.005.f.toast.desc:0 "$zz_toast_01$ [dragon_magic],$zz_toast_02$ $zz_toast_03$."
   zz_valyria_magic_dragon_magic.005.f.toast.tt:0 "$zz_valyria_magic_dragon_magic.005.f.toast.desc$"
 
 
   ## Interaction
-  zz_valyria_magic_dragon_magic_006.tooltip.desc:0 "Effects:\n$zz_dop$\n$zz_td$\n$zz_cpt$\n\nThe use of the arcane forces of [dragon_magic|E] to restructure a Dragon's genetics."
+  zz_valyria_magic_dragon_magic_006.tooltip.desc:0 "Effects:\n$zz_dop$\n$zz_tci$\n$zz_hde$\n\nThe use of the arcane forces of [dragon_magic|E] to hatch a dragon egg and bind the hatchling to its owner.\n\nA dragon egg may lie dormant for years, waiting for some signal that never comes. Through this mystery, that signal is given: the fire within the egg is called forth, the shell cracks, and a hatchling emerges into the world.\n\nThe newborn dragon is bound at once to the one who holds the egg, recognising them as its own. This is the beginning of a bond that may last a lifetime, and shape the fate of a dynasty.\n\nThe dragonlords hatched their eggs in the cradles of their children, so that each child of the Freehold would grow up alongside the dragon that would one day carry them to war."
   ##Spell Options
   ## event
   zz_valyria_magic_dragon_magic.006.t:0 "[dragon_magic|E] - $zz_valyria_magic_dragon_magic.006.name$"
-  zz_valyria_magic_dragon_magic.006.desc:0 "[secondary_recipient.GetFirstName] stands ready to enact a mystery. \nAs freely shed blood begins to flow from their veins, a dark and unsettling energy takes the room. \nNow is the moment to choose. Dragon's are creatures of magic as much oas of flesh. It is possible to manipulate the genetics of [recipient.GetFirstName]. But will perhaps some power take offense at the manipulation?"
-  zz_valyria_magic_dragon_magic.006.opt.a:0 "Yes, twist and shape!"
+  zz_valyria_magic_dragon_magic.006.desc:0 "[secondary_recipient.Custom('zz_valyria_magic_cast_opener_dragon_magic')]\n\nAs freely shed blood begins to flow from their veins, a dark and unsettling energy takes the room. The egg begins to rock gently, then more violently, and from within comes a sound like a kettle beginning to boil.\n\nIn the Freehold, the hatching of a dragon was an occasion of great ceremony. The family gathered, the sorcerers sang, and the child who would be the dragon's rider was placed beside the egg so that theirs would be the first face the hatchling saw.\n\n[secondary_recipient.Custom('zz_valyria_magic_cast_moment')] You may call forth the dragon sleeping within this egg and bind it to [recipient.GetFirstName]. Will you bring a new dragon into the world?"
+  zz_valyria_magic_dragon_magic.006.desc_02:0 "[secondary_recipient.Custom('zz_valyria_magic_cast_opener_dragon_magic')]\n\nThe egg is set in a bed of glowing coals and the caster kneels beside it, bleeding slowly into the fire. The coals flare, and the egg begins to shake, and a crack spreads across its shell with a sound like ice breaking on a river.\n\nThe hatching of a dragon was the proudest moment in the life of a Valyrian family. The sorcerers who brought it about were honoured as kin.\n\n[secondary_recipient.Custom('zz_valyria_magic_cast_moment')] You may call forth the dragon sleeping within this egg and bind it to [recipient.GetFirstName]. Will you bring a new dragon into the world?"
+  zz_valyria_magic_dragon_magic.006.desc_03:0 "[secondary_recipient.Custom('zz_valyria_magic_cast_opener_dragon_magic')]\n\nA circle of chanting voices surrounds the egg, and the caster lays their bloodied palm upon its shell. The shell grows hot beneath their hand, then hotter, and from within comes the sound of tiny claws scraping against the walls of their prison.\n\nIn the Freehold, a dragon was never left to hatch on its own. The sorcerers called it out, and it came.\n\n[secondary_recipient.Custom('zz_valyria_magic_cast_moment')] You may call forth the dragon sleeping within this egg and bind it to [recipient.GetFirstName]. Will you bring a new dragon into the world?"
+  zz_valyria_magic_dragon_magic.006.opt.a:0 "Let the dragon wake!"
   zz_valyria_magic_dragon_magic.006.opt.z:0 "No, do not cast!"
   ## Spell Toast
   zz_valyria_magic_dragon_magic.006.toast.t:0 "[dragon_magic|E] - $zz_valyria_magic_dragon_magic.006.name$"
-  zz_valyria_magic_dragon_magic.006.toast.desc:0 "$zz_toast_05$ [dragon_magic], $zz_toast_02$ manipulating the genetics of [recipient.GetFirstName]."
+  zz_valyria_magic_dragon_magic.006.toast.desc:0 "$zz_toast_01$ [dragon_magic], $zz_toast_02$ hatching a dragon egg and binding the hatchling to [recipient.GetFirstName]."
   zz_valyria_magic_dragon_magic.006.toast.tt:0 "$zz_valyria_magic_dragon_magic.006.toast.desc$"
 
   zz_valyria_magic_dragon_magic.006.f.toast.t:0 " Failure [dragon_magic|E] - $zz_valyria_magic_dragon_magic.006.name$"
-  zz_valyria_magic_dragon_magic.006.f.toast.desc:0 "$zz_toast_05$ [dragon_magic],$zz_toast_02$ $zz_toast_03$."
+  zz_valyria_magic_dragon_magic.006.f.toast.desc:0 "$zz_toast_01$ [dragon_magic],$zz_toast_02$ $zz_toast_03$."
   zz_valyria_magic_dragon_magic.006.f.toast.tt:0 "$zz_valyria_magic_dragon_magic.006.f.toast.desc$"
 
 
   ## Interaction
-  zz_valyria_magic_dragon_magic_007.tooltip.desc:0 "Effects:\n$zz_dop$\n$zz_td$\n$zz_cpt$\n\nThe use of the arcane forces of [dragon_magic|E] to restructure a Dragon's genetics."
+  zz_valyria_magic_dragon_magic_007.tooltip.desc:0 "Effects:\n$zz_dop$\n$zz_td$\n$zz_gis$\n\nThe use of the arcane forces of [dragon_magic|E] to free a chosen dragon from the slow death of age.\n\nDragons live long, but not for ever. Even the greatest of them eventually weaken, their fires dimming and their wings failing, until they die as all things die.\n\nThrough this mystery, a dragon's fire is bound to the eternal flame that lies beneath the world, so that it may never gutter and fade. The dragon no longer ages, nor loses its strength to the passing of years.\n\nThe Freehold kept a handful of such deathless dragons, ancient beyond reckoning. It is said that some of them perished in the Doom, and that others still sleep beneath the smoking ruins, waiting."
   ##Spell Options
   ## event
   zz_valyria_magic_dragon_magic.007.t:0 "[dragon_magic|E] - $zz_valyria_magic_dragon_magic.007.name$"
-  zz_valyria_magic_dragon_magic.007.desc:0 "[secondary_recipient.GetFirstName] stands ready to enact a mystery. \nAs freely shed blood begins to flow from their veins, a dark and unsettling energy takes the room. \nNow is the moment to choose. Dragon's are creatures of magic as much oas of flesh. It is possible to manipulate the genetics of [recipient.GetFirstName]. But will perhaps some power take offense at the manipulation?"
-  zz_valyria_magic_dragon_magic.007.opt.a:0 "Yes, twist and shape!"
+  zz_valyria_magic_dragon_magic.007.desc:0 "[secondary_recipient.Custom('zz_valyria_magic_cast_opener_dragon_magic')]\n\nAs freely shed blood begins to flow from their veins, a dark and unsettling energy takes the room. The dragon's eyes burn brighter, gold deepening to the white of a forge, and the heat that rolls from its body grows steady and unwavering.\n\nOnly the greatest of the dragonlords ever dared this working, for to make a dragon deathless is to create something that may outlive its riders, its masters, and perhaps the realm itself.\n\n[secondary_recipient.Custom('zz_valyria_magic_cast_moment')] You may free [recipient.GetFirstName] from the slow death of age, so that their fire will burn on long after yours is gone. Will you grant them eternity?"
+  zz_valyria_magic_dragon_magic.007.desc_02:0 "[secondary_recipient.Custom('zz_valyria_magic_cast_opener_dragon_magic')]\n\nThe caster stands before the dragon and lets their blood fall into its open mouth. The dragon swallows, and its eyes blaze, and a heat rolls from it so fierce that the caster must step back, a heat that seems as though it will never cool.\n\nOnly the greatest dragonlords dared to make their dragons deathless. Some of those dragons outlived the Freehold itself.\n\n[secondary_recipient.Custom('zz_valyria_magic_cast_moment')] You may free [recipient.GetFirstName] from the slow death of age, so that their fire will burn on long after yours is gone. Will you grant them eternity?"
+  zz_valyria_magic_dragon_magic.007.desc_03:0 "[secondary_recipient.Custom('zz_valyria_magic_cast_opener_dragon_magic')]\n\nA crown of dragon-bone is set upon the dragon's brow and anointed with the caster's blood. As the incantation is spoken, the crown sinks into the scales and is gone, and the dragon lifts its head with a look in its eyes that seems older than the stars.\n\nIn Valyria, a deathless dragon was the greatest treasure a family could hold. It was also, the wisest among them said, the most dangerous.\n\n[secondary_recipient.Custom('zz_valyria_magic_cast_moment')] You may free [recipient.GetFirstName] from the slow death of age, so that their fire will burn on long after yours is gone. Will you grant them eternity?"
+  zz_valyria_magic_dragon_magic.007.opt.a:0 "Let their fire never fade."
   zz_valyria_magic_dragon_magic.007.opt.z:0 "No, do not cast!"
   ## Spell Toast
   zz_valyria_magic_dragon_magic.007.toast.t:0 "[dragon_magic|E] - $zz_valyria_magic_dragon_magic.007.name$"
-  zz_valyria_magic_dragon_magic.007.toast.desc:0 "$zz_toast_05$ [dragon_magic], $zz_toast_02$ manipulating the genetics of [recipient.GetFirstName]."
+  zz_valyria_magic_dragon_magic.007.toast.desc:0 "$zz_toast_01$ [dragon_magic], $zz_toast_02$ binding [recipient.GetFirstName] to the eternal flame, freeing them from the death of age."
   zz_valyria_magic_dragon_magic.007.toast.tt:0 "$zz_valyria_magic_dragon_magic.007.toast.desc$"
 
   zz_valyria_magic_dragon_magic.007.f.toast.t:0 " Failure [dragon_magic|E] - $zz_valyria_magic_dragon_magic.007.name$"
-  zz_valyria_magic_dragon_magic.007.f.toast.desc:0 "$zz_toast_05$ [dragon_magic],$zz_toast_02$ $zz_toast_03$."
+  zz_valyria_magic_dragon_magic.007.f.toast.desc:0 "$zz_toast_01$ [dragon_magic],$zz_toast_02$ $zz_toast_03$."
   zz_valyria_magic_dragon_magic.007.f.toast.tt:0 "$zz_valyria_magic_dragon_magic.007.f.toast.desc$"
 
   ## Interaction
-  zz_valyria_magic_dragon_magic_008.tooltip.desc:0 "Effects:\n$zz_dop$\n$zz_td$\n$zz_cpt$\n\nThe use of the arcane forces of [dragon_magic|E] to restructure a Dragon's genetics."
+  zz_valyria_magic_dragon_magic_008.tooltip.desc:0 "Effects:\n$zz_dop$\n$zz_td$\n$zz_get$\n\nThe use of the arcane forces of [dragon_magic|E] to raise or lower the schooling of a chosen dragon, moving it towards Noble or back towards Feral. The more skilled the caster, the further it moves.\n\nA dragon's manner is shaped by those who raise it. One left to the wilds grows feral and answers to no one; one raised among riders and keepers learns patience, and may even learn courtesy. Such schooling takes long years, and once set it is hard to undo.\n\nThrough this mystery the work of years is done in a single night. Lessons are pressed into the dragon's mind, or torn out of it, and a master of the art may carry a beast from wildness to nobility, or back again, in one working.\n\nThe dragonlords did not wait for their dragons to learn. They taught them with blood and song, and a dragon of the Freehold knew its place from the day it left the egg."
   ##Spell Options
   ## event
-  zz_valyria_magic_dragon_magic.008.t:0 "[dragon_magic|E] - $zz_valyria_magic_dragon_magic.007.name$"
-  zz_valyria_magic_dragon_magic.008.desc:0 "[secondary_recipient.GetFirstName] stands ready to enact a mystery. \nAs freely shed blood begins to flow from their veins, a dark and unsettling energy takes the room. \nNow is the moment to choose. Dragon's are creatures of magic as much oas of flesh. It is possible to manipulate the genetics of [recipient.GetFirstName]. But will perhaps some power take offense at the manipulation?"
-  zz_valyria_magic_dragon_magic.008.opt.a:0 "Yes, twist and shape!"
+  zz_valyria_magic_dragon_magic.008.t:0 "[dragon_magic|E] - $zz_valyria_magic_dragon_magic.008.name$"
+  zz_valyria_magic_dragon_magic.008.desc:0 "[secondary_recipient.Custom('zz_valyria_magic_cast_opener_dragon_magic')]\n\nAs freely shed blood begins to flow from their veins, a dark and unsettling energy takes the room. The dragon grows still, its great head lowered, and its eyes follow the caster's hand as though waiting for a command.\n\nIn the Freehold, a dragon's schooling was never left to chance. Its keepers sang to it in the old tongue, and what the song commanded, the dragon became.\n\n[secondary_recipient.Custom('zz_valyria_magic_cast_moment')] You may school [recipient.GetFirstName] further, or strip their schooling away. Which will it be?"
+  zz_valyria_magic_dragon_magic.008.desc_02:0 "[secondary_recipient.Custom('zz_valyria_magic_cast_opener_dragon_magic')]\n\nThe caster stands before the dragon and speaks to it slowly, in High Valyrian, as one might speak to a child. With each word a drop of blood falls upon its snout, and with each drop the dragon's gaze grows a little clearer, or a little wilder.\n\nThe dragonkeepers of old said that a dragon remembers everything it is taught. This mystery makes certain it is taught only what its master wishes.\n\n[secondary_recipient.Custom('zz_valyria_magic_cast_moment')] You may school [recipient.GetFirstName] further, or strip their schooling away. Which will it be?"
+  zz_valyria_magic_dragon_magic.008.desc_03:0 "[secondary_recipient.Custom('zz_valyria_magic_cast_opener_dragon_magic')]\n\nA bridle of braided bronze and dragon-bone is laid across the dragon's neck and anointed with the caster's blood. The metal grows warm, then hot, and the dragon shudders as something older than its own memories settles upon its mind.\n\nThe Valyrians had a saying: a dragon is not tamed, it is taught. Those who forgot this rarely lived to forget anything else.\n\n[secondary_recipient.Custom('zz_valyria_magic_cast_moment')] You may school [recipient.GetFirstName] further, or strip their schooling away. Which will it be?"
+  zz_valyria_magic_dragon_magic.008.opt.a:0 "Let it be so!"
   zz_valyria_magic_dragon_magic.008.opt.z:0 "No, do not cast!"
   ## Spell Toast
-  zz_valyria_magic_dragon_magic.008.toast.t:0 "[dragon_magic|E] - $zz_valyria_magic_dragon_magic.007.name$"
-  zz_valyria_magic_dragon_magic.008.toast.desc:0 "$zz_toast_05$ [dragon_magic], $zz_toast_02$ manipulating the genetics of [recipient.GetFirstName]."
-  zz_valyria_magic_dragon_magic.008.toast.tt:0 "$zz_valyria_magic_dragon_magic.007.toast.desc$"
+  zz_valyria_magic_dragon_magic.008.toast.t:0 "[dragon_magic|E] - $zz_valyria_magic_dragon_magic.008.name$"
+  zz_valyria_magic_dragon_magic.008.toast.desc:0 "$zz_toast_01$ [dragon_magic], $zz_toast_02$ reshaping the upbringing of [recipient.GetFirstName]."
+  zz_valyria_magic_dragon_magic.008.toast.tt:0 "$zz_valyria_magic_dragon_magic.008.toast.desc$"
 
-  zz_valyria_magic_dragon_magic.008.f.toast.t:0 " Failure [dragon_magic|E] - $zz_valyria_magic_dragon_magic.007.name$"
-  zz_valyria_magic_dragon_magic.008.f.toast.desc:0 "$zz_toast_05$ [dragon_magic],$zz_toast_02$ $zz_toast_03$."
-  zz_valyria_magic_dragon_magic.008.f.toast.tt:0 "$zz_valyria_magic_dragon_magic.007.f.toast.desc$"
+  zz_valyria_magic_dragon_magic.008.f.toast.t:0 " Failure [dragon_magic|E] - $zz_valyria_magic_dragon_magic.008.name$"
+  zz_valyria_magic_dragon_magic.008.f.toast.desc:0 "$zz_toast_01$ [dragon_magic],$zz_toast_02$ $zz_toast_03$."
+  zz_valyria_magic_dragon_magic.008.f.toast.tt:0 "$zz_valyria_magic_dragon_magic.008.f.toast.desc$"
+
+  ## Draconic Discipline - choices
+  zz_dragon_education_raise:0 "Raise Schooling"
+  zz_dragon_education_lower:0 "Strip Schooling"
 
 
   ## Interaction
-  zz_valyria_magic_dragon_magic_009.tooltip.desc:0 "Effects:\n$zz_dop$\n$zz_td$\n$zz_cpt$\n\nThe use of the arcane forces of [dragon_magic|E] to restructure a Dragon's genetics."
+  zz_valyria_magic_dragon_magic_009.tooltip.desc:0 "Effects:\n$zz_dop$\n$zz_td$\n$zz_mpt$\n\nThe use of the arcane forces of [dragon_magic|E] to change a chosen part of a dragon's temperament.\n\nEvery dragon has its own nature. Some are fierce and some gentle, some proud and some content to serve, and a rider must learn to live with whatever fire they are given.\n\nThrough this mystery a single strand of a dragon's nature is reworked. A temperament it already has may be burned away, or a new one kindled, its opposite giving way before it. Magic recognises no limit to how many natures a dragon may hold. The dark hunger of a dragon that feeds on its own kind may likewise be purged, or awakened.\n\nThe dragonlords bred their dragons for temper as much as for size or speed, and when breeding failed them, they turned to sorcery."
   ##Spell Options
   ## event
-  zz_valyria_magic_dragon_magic.009.t:0 "[dragon_magic|E] - $zz_valyria_magic_dragon_magic.007.name$"
-  zz_valyria_magic_dragon_magic.009.desc:0 "[secondary_recipient.GetFirstName] stands ready to enact a mystery. \nAs freely shed blood begins to flow from their veins, a dark and unsettling energy takes the room. \nNow is the moment to choose. Dragon's are creatures of magic as much oas of flesh. It is possible to manipulate the genetics of [recipient.GetFirstName]. But will perhaps some power take offense at the manipulation?"
-  zz_valyria_magic_dragon_magic.009.opt.a:0 "Yes, twist and shape!"
+  zz_valyria_magic_dragon_magic.009.t:0 "[dragon_magic|E] - $zz_valyria_magic_dragon_magic.009.name$"
+  zz_valyria_magic_dragon_magic.009.desc:0 "[secondary_recipient.Custom('zz_valyria_magic_cast_opener_dragon_magic')]\n\nAs freely shed blood begins to flow from their veins, a dark and unsettling energy takes the room. The dragon's breathing slows, and a low rumble rises in its chest, as though something within it is turning over in its sleep.\n\nA dragon's nature runs as deep as its fire. To change it is to reach into that fire and twist it into a new shape.\n\n[secondary_recipient.Custom('zz_valyria_magic_cast_moment')] You may reshape the nature of [recipient.GetFirstName], kindling a new temperament or burning an old one away. Will you remake them?"
+  zz_valyria_magic_dragon_magic.009.desc_02:0 "[secondary_recipient.Custom('zz_valyria_magic_cast_opener_dragon_magic')]\n\nThe caster lays a bloodied palm upon the dragon's brow and holds it there while the beast hisses and strains. Slowly the hissing fades, and the dragon's eyes change, the old fire in them giving way to something new.\n\nThe dragonlords said that a dragon's heart was a forge, and that a sorcerer who knew the right words could work it like any other.\n\n[secondary_recipient.Custom('zz_valyria_magic_cast_moment')] You may reshape the nature of [recipient.GetFirstName], kindling a new temperament or burning an old one away. Will you remake them?"
+  zz_valyria_magic_dragon_magic.009.desc_03:0 "[secondary_recipient.Custom('zz_valyria_magic_cast_opener_dragon_magic')]\n\nA brazier is lit before the dragon and fed with the caster's blood until its smoke turns black. The dragon breathes the smoke deep, and for a long moment it is still. When at last it stirs, it moves differently, as though it had woken from a dream and found itself changed.\n\nIn the Freehold, a dragon too wild to ride or too meek to fight was not culled. It was remade.\n\n[secondary_recipient.Custom('zz_valyria_magic_cast_moment')] You may reshape the nature of [recipient.GetFirstName], kindling a new temperament or burning an old one away. Will you remake them?"
+  zz_valyria_magic_dragon_magic.009.opt.a:0 "Become what I make you."
   zz_valyria_magic_dragon_magic.009.opt.z:0 "No, do not cast!"
   ## Spell Toast
-  zz_valyria_magic_dragon_magic.009.toast.t:0 "[dragon_magic|E] - $zz_valyria_magic_dragon_magic.007.name$"
-  zz_valyria_magic_dragon_magic.009.toast.desc:0 "$zz_toast_05$ [dragon_magic], $zz_toast_02$ manipulating the genetics of [recipient.GetFirstName]."
-  zz_valyria_magic_dragon_magic.009.toast.tt:0 "$zz_valyria_magic_dragon_magic.007.toast.desc$"
+  zz_valyria_magic_dragon_magic.009.toast.t:0 "[dragon_magic|E] - $zz_valyria_magic_dragon_magic.009.name$"
+  zz_valyria_magic_dragon_magic.009.toast.desc:0 "$zz_toast_01$ [dragon_magic], $zz_toast_02$ remaking the temperament of [recipient.GetFirstName]."
+  zz_valyria_magic_dragon_magic.009.toast.tt:0 "$zz_valyria_magic_dragon_magic.009.toast.desc$"
 
-  zz_valyria_magic_dragon_magic.009.f.toast.t:0 " Failure [dragon_magic|E] - $zz_valyria_magic_dragon_magic.007.name$"
-  zz_valyria_magic_dragon_magic.009.f.toast.desc:0 "$zz_toast_05$ [dragon_magic],$zz_toast_02$ $zz_toast_03$."
-  zz_valyria_magic_dragon_magic.009.f.toast.tt:0 "$zz_valyria_magic_dragon_magic.007.f.toast.desc$"
+  zz_valyria_magic_dragon_magic.009.f.toast.t:0 " Failure [dragon_magic|E] - $zz_valyria_magic_dragon_magic.009.name$"
+  zz_valyria_magic_dragon_magic.009.f.toast.desc:0 "$zz_toast_01$ [dragon_magic],$zz_toast_02$ $zz_toast_03$."
+  zz_valyria_magic_dragon_magic.009.f.toast.tt:0 "$zz_valyria_magic_dragon_magic.009.f.toast.desc$"
 
 
   ## Interaction
@@ -167,14 +189,14 @@ l_english:
   ##Spell Options
   ## event
   zz_valyria_magic_dragon_magic.010.t:0 "[dragon_magic|E] - $zz_valyria_magic_dragon_magic.007.name$"
-  zz_valyria_magic_dragon_magic.010.desc:0 "[secondary_recipient.GetFirstName] stands ready to enact a mystery. \nAs freely shed blood begins to flow from their veins, a dark and unsettling energy takes the room. \nNow is the moment to choose. Dragon's are creatures of magic as much oas of flesh. It is possible to manipulate the genetics of [recipient.GetFirstName]. But will perhaps some power take offense at the manipulation?"
+  zz_valyria_magic_dragon_magic.010.desc:0 "[secondary_recipient.Custom('zz_valyria_magic_cast_opener_dragon_magic')] \nAs freely shed blood begins to flow from their veins, a dark and unsettling energy takes the room. \n[secondary_recipient.Custom('zz_valyria_magic_cast_moment')] Dragon's are creatures of magic as much oas of flesh. It is possible to manipulate the genetics of [recipient.GetFirstName]. But will perhaps some power take offense at the manipulation?"
   zz_valyria_magic_dragon_magic.010.opt.a:0 "Yes, twist and shape!"
   zz_valyria_magic_dragon_magic.010.opt.z:0 "No, do not cast!"
   ## Spell Toast
   zz_valyria_magic_dragon_magic.010.toast.t:0 "[dragon_magic|E] - $zz_valyria_magic_dragon_magic.007.name$"
-  zz_valyria_magic_dragon_magic.010.toast.desc:0 "$zz_toast_05$ [dragon_magic], $zz_toast_02$ manipulating the genetics of [recipient.GetFirstName]."
+  zz_valyria_magic_dragon_magic.010.toast.desc:0 "$zz_toast_01$ [dragon_magic], $zz_toast_02$ manipulating the genetics of [recipient.GetFirstName]."
   zz_valyria_magic_dragon_magic.010.toast.tt:0 "$zz_valyria_magic_dragon_magic.007.toast.desc$"
 
   zz_valyria_magic_dragon_magic.010.f.toast.t:0 " Failure [dragon_magic|E] - $zz_valyria_magic_dragon_magic.007.name$"
-  zz_valyria_magic_dragon_magic.010.f.toast.desc:0 "$zz_toast_05$ [dragon_magic],$zz_toast_02$ $zz_toast_03$."
+  zz_valyria_magic_dragon_magic.010.f.toast.desc:0 "$zz_toast_01$ [dragon_magic],$zz_toast_02$ $zz_toast_03$."
   zz_valyria_magic_dragon_magic.010.f.toast.tt:0 "$zz_valyria_magic_dragon_magic.007.f.toast.desc$"

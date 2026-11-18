@@ -326,6 +326,48 @@ zz_valyria_magic_alchemy_magic_011_value_01 = {
 		}
 	}
 }
+# Alchemy 010/011 - Age Manipulation: the recipient's age as the counter widget shows it, using effective age for the immortal and long-lived
+zz_valyria_alchemy_magic_recipient_age = {
+	value = scope:recipient.age
+	if = {
+		limit = {
+			scope:recipient = {
+				OR = {
+					has_trait = immortal
+					has_trait = zz_valyrian_longevity
+				}
+			}
+		}
+		value = scope:recipient.effective_age
+	}
+}
+# Alchemy 010: _03 is the change in years chosen on the counter widget, between minus the spell's power and 0; full power when cast without the widget
+zz_valyria_magic_alchemy_magic_010_value_03 = {
+	if = {
+		limit = { exists = root.var:zz_valyria_magic_event_window_counter_selection_counter_base }
+		value = root.var:zz_valyria_magic_event_window_counter_selection_counter
+		subtract = root.var:zz_valyria_magic_event_window_counter_selection_counter_base
+	}
+	else = {
+		value = zz_valyria_magic_alchemy_magic_010_value_02
+	}
+	min = zz_valyria_magic_alchemy_magic_010_value_02
+	max = 0
+}
+# Alchemy 011: _02 is the change in years chosen on the counter widget, between 0 and the spell's power; full power when cast without the widget
+zz_valyria_magic_alchemy_magic_011_value_02 = {
+	# Clamped only when the counter is set: without it the result is always the max, so min and max would only repeat work
+	if = {
+		limit = { exists = root.var:zz_valyria_magic_event_window_counter_selection_counter_base }
+		value = root.var:zz_valyria_magic_event_window_counter_selection_counter
+		subtract = root.var:zz_valyria_magic_event_window_counter_selection_counter_base
+		min = 0
+		max = zz_valyria_magic_alchemy_magic_011_value_01
+	}
+	else = {
+		value = zz_valyria_magic_alchemy_magic_011_value_01
+	}
+}
 zz_valyria_magic_alchemy_magic_012_value = {
 	value = 0
 	add = { 
@@ -485,6 +527,484 @@ zz_valyria_magic_alchemy_magic_019_value_01 = {
 			add = zz_valyria_magic_alchemy_magic_base_value
 			multiply = 3
 			min = 100
+		}
+	}
+}
+
+zz_valyria_magic_alchemy_magic_020_value = {
+	value = 0
+	add = { 
+		scope:secondary_recipient = { 
+			add = zz_valyria_magic_alchemy_magic_base_value
+			multiply = 1
+			min = 1
+		}
+	}
+}
+
+zz_valyria_magic_alchemy_magic_020_value_01 = { # +5 vassal limit per 100 alchemy skill (minimum 1), no cap
+	value = 0
+	add = { 
+		scope:secondary_recipient = { 
+			add = zz_valyria_magic_alchemy_magic_base_value
+			divide = 100
+			min = 1
+		}
+	}
+}
+
+
+zz_valyria_magic_alchemy_magic_021_value = {
+	value = 0
+	add = { 
+		scope:secondary_recipient = { 
+			value = zz_valyria_magic_alchemy_magic_base_value
+			divide = 1
+			min = 1
+		}
+	}
+}
+zz_valyria_magic_alchemy_magic_021_value_01 = {
+	value = 0
+	add = { 
+		scope:secondary_recipient = { 
+			value = zz_valyria_magic_alchemy_magic_base_value
+			min = 1
+		}
+	}
+}
+
+# Unmaking (Building to Gold): _01 is the gold the county's holder receives
+zz_valyria_magic_alchemy_magic_024_value = {
+	value = 0
+	add = {
+		scope:secondary_recipient = {
+			value = zz_valyria_magic_alchemy_magic_base_value
+			divide = 1
+			min = 1
+		}
+	}
+	multiply = 1
+}
+zz_valyria_magic_alchemy_magic_025_value = {
+	value = 0
+	add = {
+		scope:secondary_recipient = {
+			value = zz_valyria_magic_alchemy_magic_base_value
+			divide = 1
+			min = 1
+		}
+	}
+	multiply = 1
+}
+zz_valyria_magic_alchemy_magic_024_value_01 = {
+	value = 0
+	add = {
+		scope:secondary_recipient = {
+			value = zz_valyria_magic_alchemy_magic_base_value
+			multiply = 5
+			min = 25
+		}
+	}
+}
+
+# Fatal Transmutation (Strike Army): _01 is the share of the army destroyed, at the Moderate tier (skill / 300);
+# _02, worked out in the army's scope before it is depleted, is the gold: a quarter of a gold piece per soldier transmuted
+zz_valyria_magic_alchemy_magic_026_value = {
+	value = 0
+	add = {
+		scope:secondary_recipient = {
+			value = zz_valyria_magic_alchemy_magic_base_value
+			divide = 1
+			min = 1
+		}
+	}
+	multiply = 1
+}
+zz_valyria_magic_alchemy_magic_026_value_01 = {
+	value = 0
+	add = {
+		scope:secondary_recipient = {
+			value = zz_valyria_magic_alchemy_magic_base_value
+			multiply = zz_valyria_moderate_damage_army
+			min = zz_valyria_moderate_damage_army
+		}
+	}
+}
+zz_valyria_magic_alchemy_magic_026_value_02 = { # gold: a quarter for every soldier killed, no more than the army has
+	value = zz_valyria_magic_alchemy_magic_026_value_01
+	if = {
+		limit = { army_size < zz_valyria_magic_alchemy_magic_026_value_01 }
+		value = army_size
+	}
+	multiply = 0.25
+	min = 0
+}
+# Mystery of Transmutation (Valyrian Steel): _01 is the number of ingots, 1 per 500 alchemy skill (minimum 1), no cap
+zz_valyria_magic_alchemy_magic_027_value = {
+	value = 0
+	add = {
+		scope:secondary_recipient = {
+			value = zz_valyria_magic_alchemy_magic_base_value
+			divide = 1
+			min = 1
+		}
+	}
+}
+zz_valyria_magic_alchemy_magic_027_value_01 = {
+	value = 0
+	add = {
+		scope:secondary_recipient = {
+			value = zz_valyria_magic_alchemy_magic_base_value
+			divide = 500
+			floor = yes
+			min = 1
+		}
+	}
+}
+# Alchemy 028 - Bronze Sentinels
+zz_valyria_magic_alchemy_magic_028_value = {
+	value = 0
+	add = {
+		scope:secondary_recipient = {
+			value = zz_valyria_magic_alchemy_magic_base_value
+			min = 1
+		}
+	}
+}
+zz_valyria_magic_alchemy_magic_028_value_01 = {
+	value = 0
+	add = {
+		scope:secondary_recipient = {
+			value = zz_valyria_magic_alchemy_magic_base_value
+			divide = 20
+			min = 1
+		}
+	}
+}
+# Alchemy 029 - Iron Colossi
+zz_valyria_magic_alchemy_magic_029_value = {
+	value = 0
+	add = {
+		scope:secondary_recipient = {
+			value = zz_valyria_magic_alchemy_magic_base_value
+			min = 1
+		}
+	}
+}
+zz_valyria_magic_alchemy_magic_029_value_01 = {
+	value = 0
+	add = {
+		scope:secondary_recipient = {
+			value = zz_valyria_magic_alchemy_magic_base_value
+			divide = 33
+			min = 1
+		}
+	}
+}
+# Alchemy 030 - Alchemical Purgation: _01 is the miscast reduction, the strongest of any school
+zz_valyria_magic_alchemy_magic_030_value = {
+	value = 0
+	add = {
+		scope:secondary_recipient = {
+			value = zz_valyria_magic_alchemy_magic_base_value
+			min = 1
+		}
+	}
+}
+zz_valyria_magic_alchemy_magic_030_value_01 = {
+	value = 0
+	add = {
+		scope:secondary_recipient = {
+			value = zz_valyria_magic_alchemy_magic_base_value
+			divide = 15
+			min = 1
+		}
+	}
+}
+# Alchemy 031 - Alchemical Tempering: _01 is the miscast protection
+zz_valyria_magic_alchemy_magic_031_value = {
+	value = 0
+	add = {
+		scope:secondary_recipient = {
+			value = zz_valyria_magic_alchemy_magic_base_value
+			min = 1
+		}
+	}
+}
+zz_valyria_magic_alchemy_magic_031_value_01 = {
+	value = 0
+	add = {
+		scope:secondary_recipient = {
+			value = zz_valyria_magic_alchemy_magic_base_value
+			divide = 25
+			min = 1
+		}
+	}
+}
+# Alchemy 032 - Inner Transmutation (Diplomacy): _01 is the change to diplomacy, +1 per 80 skill and at least 1; _02 is the same as a loss
+zz_valyria_magic_alchemy_magic_032_value = {
+	value = 0
+	add = {
+		scope:secondary_recipient = {
+			value = zz_valyria_magic_alchemy_magic_base_value
+			min = 1
+		}
+	}
+}
+zz_valyria_magic_alchemy_magic_032_value_01 = {
+	value = 0
+	add = {
+		scope:secondary_recipient = {
+			value = zz_valyria_magic_alchemy_magic_base_value
+			divide = 80
+			floor = yes
+			min = 1
+		}
+	}
+}
+zz_valyria_magic_alchemy_magic_032_value_02 = {
+	value = zz_valyria_magic_alchemy_magic_032_value_01
+	multiply = -1
+}
+# Alchemy 032: _03 is the change to diplomacy chosen on the counter widget, within the spell's power either way; full power when cast without the widget
+zz_valyria_magic_alchemy_magic_032_value_03 = {
+	# Clamped only when the counter is set: without it the result is always the max, so min and max would only repeat work
+	if = {
+		limit = { exists = root.var:zz_valyria_magic_event_window_counter_selection_counter_base }
+		value = root.var:zz_valyria_magic_event_window_counter_selection_counter
+		subtract = root.var:zz_valyria_magic_event_window_counter_selection_counter_base
+		min = zz_valyria_magic_alchemy_magic_032_value_02
+		max = zz_valyria_magic_alchemy_magic_032_value_01
+	}
+	else = {
+		value = zz_valyria_magic_alchemy_magic_032_value_01
+	}
+}
+# Alchemy 033 - Inner Transmutation (Martial): _01 is the change to martial, +1 per 90 skill and at least 1; _02 is the same as a loss
+zz_valyria_magic_alchemy_magic_033_value = {
+	value = 0
+	add = {
+		scope:secondary_recipient = {
+			value = zz_valyria_magic_alchemy_magic_base_value
+			min = 1
+		}
+	}
+}
+zz_valyria_magic_alchemy_magic_033_value_01 = {
+	value = 0
+	add = {
+		scope:secondary_recipient = {
+			value = zz_valyria_magic_alchemy_magic_base_value
+			divide = 90
+			floor = yes
+			min = 1
+		}
+	}
+}
+zz_valyria_magic_alchemy_magic_033_value_02 = {
+	value = zz_valyria_magic_alchemy_magic_033_value_01
+	multiply = -1
+}
+# Alchemy 033: _03 is the change to martial chosen on the counter widget, within the spell's power either way; full power when cast without the widget
+zz_valyria_magic_alchemy_magic_033_value_03 = {
+	# Clamped only when the counter is set: without it the result is always the max, so min and max would only repeat work
+	if = {
+		limit = { exists = root.var:zz_valyria_magic_event_window_counter_selection_counter_base }
+		value = root.var:zz_valyria_magic_event_window_counter_selection_counter
+		subtract = root.var:zz_valyria_magic_event_window_counter_selection_counter_base
+		min = zz_valyria_magic_alchemy_magic_033_value_02
+		max = zz_valyria_magic_alchemy_magic_033_value_01
+	}
+	else = {
+		value = zz_valyria_magic_alchemy_magic_033_value_01
+	}
+}
+# Alchemy 034 - Inner Transmutation (Stewardship): _01 is the change to stewardship, +1 per 35 skill and at least 1; _02 is the same as a loss
+zz_valyria_magic_alchemy_magic_034_value = {
+	value = 0
+	add = {
+		scope:secondary_recipient = {
+			value = zz_valyria_magic_alchemy_magic_base_value
+			min = 1
+		}
+	}
+}
+zz_valyria_magic_alchemy_magic_034_value_01 = {
+	value = 0
+	add = {
+		scope:secondary_recipient = {
+			value = zz_valyria_magic_alchemy_magic_base_value
+			divide = 35
+			floor = yes
+			min = 1
+		}
+	}
+}
+zz_valyria_magic_alchemy_magic_034_value_02 = {
+	value = zz_valyria_magic_alchemy_magic_034_value_01
+	multiply = -1
+}
+# Alchemy 034: _03 is the change to stewardship chosen on the counter widget, within the spell's power either way; full power when cast without the widget
+zz_valyria_magic_alchemy_magic_034_value_03 = {
+	# Clamped only when the counter is set: without it the result is always the max, so min and max would only repeat work
+	if = {
+		limit = { exists = root.var:zz_valyria_magic_event_window_counter_selection_counter_base }
+		value = root.var:zz_valyria_magic_event_window_counter_selection_counter
+		subtract = root.var:zz_valyria_magic_event_window_counter_selection_counter_base
+		min = zz_valyria_magic_alchemy_magic_034_value_02
+		max = zz_valyria_magic_alchemy_magic_034_value_01
+	}
+	else = {
+		value = zz_valyria_magic_alchemy_magic_034_value_01
+	}
+}
+# Alchemy 035 - Inner Transmutation (Intrigue): _01 is the change to intrigue, +1 per 65 skill and at least 1; _02 is the same as a loss
+zz_valyria_magic_alchemy_magic_035_value = {
+	value = 0
+	add = {
+		scope:secondary_recipient = {
+			value = zz_valyria_magic_alchemy_magic_base_value
+			min = 1
+		}
+	}
+}
+zz_valyria_magic_alchemy_magic_035_value_01 = {
+	value = 0
+	add = {
+		scope:secondary_recipient = {
+			value = zz_valyria_magic_alchemy_magic_base_value
+			divide = 65
+			floor = yes
+			min = 1
+		}
+	}
+}
+zz_valyria_magic_alchemy_magic_035_value_02 = {
+	value = zz_valyria_magic_alchemy_magic_035_value_01
+	multiply = -1
+}
+# Alchemy 035: _03 is the change to intrigue chosen on the counter widget, within the spell's power either way; full power when cast without the widget
+zz_valyria_magic_alchemy_magic_035_value_03 = {
+	# Clamped only when the counter is set: without it the result is always the max, so min and max would only repeat work
+	if = {
+		limit = { exists = root.var:zz_valyria_magic_event_window_counter_selection_counter_base }
+		value = root.var:zz_valyria_magic_event_window_counter_selection_counter
+		subtract = root.var:zz_valyria_magic_event_window_counter_selection_counter_base
+		min = zz_valyria_magic_alchemy_magic_035_value_02
+		max = zz_valyria_magic_alchemy_magic_035_value_01
+	}
+	else = {
+		value = zz_valyria_magic_alchemy_magic_035_value_01
+	}
+}
+# Alchemy 036 - Inner Transmutation (Learning): _01 is the change to learning, +1 per 45 skill and at least 1; _02 is the same as a loss
+zz_valyria_magic_alchemy_magic_036_value = {
+	value = 0
+	add = {
+		scope:secondary_recipient = {
+			value = zz_valyria_magic_alchemy_magic_base_value
+			min = 1
+		}
+	}
+}
+zz_valyria_magic_alchemy_magic_036_value_01 = {
+	value = 0
+	add = {
+		scope:secondary_recipient = {
+			value = zz_valyria_magic_alchemy_magic_base_value
+			divide = 45
+			floor = yes
+			min = 1
+		}
+	}
+}
+zz_valyria_magic_alchemy_magic_036_value_02 = {
+	value = zz_valyria_magic_alchemy_magic_036_value_01
+	multiply = -1
+}
+# Alchemy 036: _03 is the change to learning chosen on the counter widget, within the spell's power either way; full power when cast without the widget
+zz_valyria_magic_alchemy_magic_036_value_03 = {
+	# Clamped only when the counter is set: without it the result is always the max, so min and max would only repeat work
+	if = {
+		limit = { exists = root.var:zz_valyria_magic_event_window_counter_selection_counter_base }
+		value = root.var:zz_valyria_magic_event_window_counter_selection_counter
+		subtract = root.var:zz_valyria_magic_event_window_counter_selection_counter_base
+		min = zz_valyria_magic_alchemy_magic_036_value_02
+		max = zz_valyria_magic_alchemy_magic_036_value_01
+	}
+	else = {
+		value = zz_valyria_magic_alchemy_magic_036_value_01
+	}
+}
+# Alchemy 037 - Inner Transmutation (Prowess): _01 is the change to prowess, +1 per 100 skill and at least 1; _02 is the same as a loss
+zz_valyria_magic_alchemy_magic_037_value = {
+	value = 0
+	add = {
+		scope:secondary_recipient = {
+			value = zz_valyria_magic_alchemy_magic_base_value
+			min = 1
+		}
+	}
+}
+zz_valyria_magic_alchemy_magic_037_value_01 = {
+	value = 0
+	add = {
+		scope:secondary_recipient = {
+			value = zz_valyria_magic_alchemy_magic_base_value
+			divide = 100
+			floor = yes
+			min = 1
+		}
+	}
+}
+zz_valyria_magic_alchemy_magic_037_value_02 = {
+	value = zz_valyria_magic_alchemy_magic_037_value_01
+	multiply = -1
+}
+# Alchemy 037: _03 is the change to prowess chosen on the counter widget, within the spell's power either way; full power when cast without the widget
+zz_valyria_magic_alchemy_magic_037_value_03 = {
+	# Clamped only when the counter is set: without it the result is always the max, so min and max would only repeat work
+	if = {
+		limit = { exists = root.var:zz_valyria_magic_event_window_counter_selection_counter_base }
+		value = root.var:zz_valyria_magic_event_window_counter_selection_counter
+		subtract = root.var:zz_valyria_magic_event_window_counter_selection_counter_base
+		min = zz_valyria_magic_alchemy_magic_037_value_02
+		max = zz_valyria_magic_alchemy_magic_037_value_01
+	}
+	else = {
+		value = zz_valyria_magic_alchemy_magic_037_value_01
+	}
+}
+
+zz_valyria_magic_alchemy_magic_038_value = {
+	value = 0
+	add = {
+		scope:secondary_recipient = {
+			value = zz_valyria_magic_alchemy_magic_base_value
+			min = 1
+		}
+	}
+}
+zz_valyria_magic_alchemy_magic_038_value_01 = {
+	value = 0
+	add = {
+		scope:secondary_recipient = {
+			value = zz_valyria_magic_alchemy_magic_base_value
+			divide = 20
+			floor = yes
+			min = 1
+			max = 5
+		}
+	}
+}
+
+zz_valyria_magic_alchemy_magic_039_value = {
+	value = 0
+	add = {
+		scope:secondary_recipient = {
+			value = zz_valyria_magic_alchemy_magic_base_value
+			min = 1
 		}
 	}
 }

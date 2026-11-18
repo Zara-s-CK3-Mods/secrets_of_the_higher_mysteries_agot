@@ -1,0 +1,313 @@
+﻿dragon_kill_version_randomization_effect = {
+	$DRAGON$ = { save_scope_as = killer_dragon }
+	random_list = {
+		10 = {
+			scope:combat_side = {
+				battle_event = {
+					key = "dragon_ate_enemy"
+					left_portrait = scope:killer_dragon
+					right_portrait = scope:enemy_knight
+					type = death
+					target_right = yes
+				}
+			}
+			scope:enemy_knight = {
+				#zz_valyria Modified: a Soothsaying (Battle) vision turns this death aside
+				if = {
+					limit = { zz_valyria_battle_ward_trigger = yes }
+					trigger_event = { on_action = zz_valyria_battle_ward }
+				}
+				else = {
+					death = {
+						death_reason = death_battle_dragon_ate
+						killer = scope:killer_dragon
+					}
+				}
+			}
+		}
+		10 = {
+			scope:combat_side = {
+				battle_event = {
+					key = "dragon_killed_enemy_with_dragon_fire"
+					left_portrait = scope:killer_dragon
+					right_portrait = scope:enemy_knight
+					type = death
+					target_right = yes
+				}
+			}
+			scope:enemy_knight = {
+				add_trait = burned
+				add_trait_xp = {
+					trait = burned
+					value = { 50 200 }
+				}
+				#zz_valyria Modified: a Soothsaying (Battle) vision turns this death aside
+				if = {
+					limit = { zz_valyria_battle_ward_trigger = yes }
+					trigger_event = { on_action = zz_valyria_battle_ward }
+				}
+				else = {
+					death = {
+						death_reason = death_battle_dragon_fire
+						killer = scope:killer_dragon
+					}
+				}
+			}
+		}
+		10 = {
+			scope:combat_side = {
+				battle_event = {
+					key = "killed_by_dragon_flame_knight"
+					left_portrait = scope:killer_dragon
+					right_portrait = scope:enemy_knight
+					type = death
+					target_right = yes
+				}
+			}
+			scope:enemy_knight = {
+				add_trait = burned
+				add_trait_xp = {
+					trait = burned
+					value = { 50 200 }
+				}
+				#zz_valyria Modified: a Soothsaying (Battle) vision turns this death aside
+				if = {
+					limit = { zz_valyria_battle_ward_trigger = yes }
+					trigger_event = { on_action = zz_valyria_battle_ward }
+				}
+				else = {
+					death = {
+						death_reason = death_battle_dragon_fire
+						killer = scope:killer_dragon
+					}
+				}
+			}
+		}
+		10 = {
+			scope:combat_side = {
+				battle_event = {
+					key = "killed_by_dragon_tail_knight"
+					left_portrait = scope:killer_dragon
+					right_portrait = scope:enemy_knight
+					type = death
+					target_right = yes
+				}
+			}
+			scope:enemy_knight = {
+				#zz_valyria Modified: a Soothsaying (Battle) vision turns this death aside
+				if = {
+					limit = { zz_valyria_battle_ward_trigger = yes }
+					trigger_event = { on_action = zz_valyria_battle_ward }
+				}
+				else = {
+					death = {
+						death_reason = death_battle_dragon
+						killer = scope:killer_dragon
+					}
+				}
+			}
+		}
+		5 = {
+			scope:combat_side = {
+				battle_event = {
+					key = "killed_by_dragon_jaws_knight"
+					left_portrait = scope:killer_dragon
+					right_portrait = scope:enemy_knight
+					type = death
+					target_right = yes
+				}
+			}
+			scope:enemy_knight = {
+				#zz_valyria Modified: a Soothsaying (Battle) vision turns this death aside
+				if = {
+					limit = { zz_valyria_battle_ward_trigger = yes }
+					trigger_event = { on_action = zz_valyria_battle_ward }
+				}
+				else = {
+					death = {
+						death_reason = death_battle_dragon
+						killer = scope:killer_dragon
+					}
+				}
+			}
+		}
+		10 = {
+			scope:combat_side = {
+				battle_event = {
+					key = "killed_by_dragon_breath_knight"
+					left_portrait = scope:killer_dragon
+					right_portrait = scope:enemy_knight
+					type = death
+					target_right = yes
+				}
+			}
+			scope:enemy_knight = {
+				add_trait = burned
+				add_trait_xp = {
+					trait = burned
+					value = { 50 200 }
+				}
+				#zz_valyria Modified: a Soothsaying (Battle) vision turns this death aside
+				if = {
+					limit = { zz_valyria_battle_ward_trigger = yes }
+					trigger_event = { on_action = zz_valyria_battle_ward }
+				}
+				else = {
+					death = {
+						death_reason = death_battle_dragon_fire
+						killer = scope:killer_dragon
+					}
+				}
+			}
+		}
+		5 = {
+			scope:combat_side = {
+				battle_event = {
+					key = "killed_by_dragon_claws_knight"
+					left_portrait = scope:killer_dragon
+					right_portrait = scope:enemy_knight
+					type = death
+					target_right = yes
+				}
+			}
+			scope:enemy_knight = {
+				#zz_valyria Modified: a Soothsaying (Battle) vision turns this death aside
+				if = {
+					limit = { zz_valyria_battle_ward_trigger = yes }
+					trigger_event = { on_action = zz_valyria_battle_ward }
+				}
+				else = {
+					death = {
+						death_reason = death_battle_dragon
+						killer = scope:killer_dragon
+					}
+				}
+			}
+		}
+		10 = {
+			scope:combat_side = {
+				battle_event = {
+					key = "killed_by_dragon_crushed_knight"
+					left_portrait = scope:killer_dragon
+					right_portrait = scope:enemy_knight
+					type = death
+					target_right = yes
+				}
+			}
+			scope:enemy_knight = {
+				#zz_valyria Modified: a Soothsaying (Battle) vision turns this death aside
+				if = {
+					limit = { zz_valyria_battle_ward_trigger = yes }
+					trigger_event = { on_action = zz_valyria_battle_ward }
+				}
+				else = {
+					death = {
+						death_reason = death_battle_dragon
+						killer = scope:killer_dragon
+					}
+				}
+			}
+		}
+		2 = {
+			scope:combat_side = {
+				battle_event = {
+					key = "killed_by_dragon_horns_knight"
+					left_portrait = scope:killer_dragon
+					right_portrait = scope:enemy_knight
+					type = death
+					target_right = yes
+				}
+			}
+			scope:enemy_knight = {
+				#zz_valyria Modified: a Soothsaying (Battle) vision turns this death aside
+				if = {
+					limit = { zz_valyria_battle_ward_trigger = yes }
+					trigger_event = { on_action = zz_valyria_battle_ward }
+				}
+				else = {
+					death = {
+						death_reason = death_battle_dragon
+						killer = scope:killer_dragon
+					}
+				}
+			}
+		}
+		5 = {
+			scope:combat_side = {
+				battle_event = {
+					key = "killed_by_dragon_maw_knight"
+					left_portrait = scope:killer_dragon
+					right_portrait = scope:enemy_knight
+					type = death
+					target_right = yes
+				}
+			}
+			scope:enemy_knight = {
+				#zz_valyria Modified: a Soothsaying (Battle) vision turns this death aside
+				if = {
+					limit = { zz_valyria_battle_ward_trigger = yes }
+					trigger_event = { on_action = zz_valyria_battle_ward }
+				}
+				else = {
+					death = {
+						death_reason = death_battle_dragon_ate
+						killer = scope:killer_dragon
+					}
+				}
+			}
+		}
+		2 = {
+			scope:combat_side = {
+				battle_event = {
+					key = "killed_by_dragon_wings_knight"
+					left_portrait = scope:killer_dragon
+					right_portrait = scope:enemy_knight
+					type = death
+					target_right = yes
+				}
+			}
+			scope:enemy_knight = {
+				#zz_valyria Modified: a Soothsaying (Battle) vision turns this death aside
+				if = {
+					limit = { zz_valyria_battle_ward_trigger = yes }
+					trigger_event = { on_action = zz_valyria_battle_ward }
+				}
+				else = {
+					death = {
+						death_reason = death_battle_dragon
+						killer = scope:killer_dragon
+					}
+				}
+			}
+		}
+		10 = {
+			scope:combat_side = {
+				battle_event = {
+					key = "killed_by_dragon_fire_jet_knight"
+					left_portrait = scope:killer_dragon
+					right_portrait = scope:enemy_knight
+					type = death
+					target_right = yes
+				}
+			}
+			scope:enemy_knight = {
+				add_trait = burned
+				add_trait_xp = {
+					trait = burned
+					value = { 50 200 }
+				}
+				#zz_valyria Modified: a Soothsaying (Battle) vision turns this death aside
+				if = {
+					limit = { zz_valyria_battle_ward_trigger = yes }
+					trigger_event = { on_action = zz_valyria_battle_ward }
+				}
+				else = {
+					death = {
+						death_reason = death_battle_dragon_fire
+						killer = scope:killer_dragon
+					}
+				}
+			}
+		}
+	}
+}

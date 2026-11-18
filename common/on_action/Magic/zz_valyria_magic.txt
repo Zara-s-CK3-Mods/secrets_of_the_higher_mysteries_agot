@@ -1,7 +1,6 @@
 ﻿on_game_start_after_lobby = {
 	on_actions = {
 		zz_valyria_on_game_start_after_lobby
-		zz_valyria_magic_strong_seed
 	}
 }
 
@@ -19,305 +18,8 @@ zz_valyria_on_game_start_after_lobby = {
 			name = SOTHM_Ver
 			value = flag:01_01 
 		}
-		zz_face_list = yes
-		zz_valyria_anogres_setup = yes 
-		character:Setenon_01 = {
-			add_perk = pedagogy_perk
-			add_perk = open_minded_perk
-			add_perk = apostate_perk
-			add_perk = scientific_perk
-			add_perk = planned_cultivation_perk
-			add_perk = scholarly_circles_perk
-			add_perk = learn_on_the_job_perk
-			add_perk = sanctioned_loopholes_perk
-			add_perk = scholar_perk
-			if = { 
-				limit = {
-					NOT = {
-						has_game_rule = debug_mode_on
-					}
-				}
-				death = {
-					death_reason = death_ascension_magic
-					killer = character:Setenon_01 
-				}
-				destroy_laamp_effect = { ADVENTURER = THIS }
-			}
-			else = {
-				agot_spawn_laid_egg = {
-					AMOUNT_OF_EGGS_TO_SPAWN = 10
-					OWNER_SCOPE = THIS
-					DRAGON_PARENT = character:dragon_Anogres
-				}
-				agot_create_random_dragon_egg_artifact = { OWNER = THIS }
-				scope:newly_created_artifact = {
-					agot_dudify_egg = yes
-				}
-				agot_create_random_dragon_egg_artifact = { OWNER = THIS }
-				scope:newly_created_artifact = {
-					agot_dudify_egg = yes
-				}
-				agot_create_random_dragon_egg_artifact = { OWNER = THIS }
-				scope:newly_created_artifact = {
-					agot_dudify_egg = yes
-				}
-				agot_create_random_dragon_egg_artifact = { OWNER = THIS }
-				scope:newly_created_artifact = {
-					agot_dudify_egg = yes
-				}
-				agot_create_random_dragon_egg_artifact = { OWNER = THIS }
-				scope:newly_created_artifact = {
-					agot_dudify_egg = yes
-				}
-				agot_create_random_dragon_egg_artifact = { OWNER = THIS }
-				scope:newly_created_artifact = {
-					agot_dudify_egg = yes
-				}
-			}
-			culture = {
-				join_era = culture_era_late_medieval
-			}
-		}
-		character:dragon_Anogres = {
-			if = { 
-				limit = {
-					NOT = {
-						has_game_rule = debug_mode_on
-					}
-				}
-				death = {
-					death_reason = death_ascension_magic
-					killer = character:dragon_Anogres  
-				}
-			}
-		}
-		character:Setenon_21 = {
-			if = { 
-				limit = {
-					NOT = {
-						has_game_rule = debug_mode_on
-					}
-				}
-				death = {
-					death_reason = death_ascension_magic
-					killer = character:Setenon_21  
-				}
-			}
-			if = {
-				limit = { sex_same_as = character:Dummy_Targaryen_52 }
-				if = {
-					limit = { is_alive = yes }
-					add_character_flag = hair_trait_female_hair_agot_valyrian_princess
-				}
-				else = {
-					make_trait_inactive = hair_trait_female_hair_agot_valyrian_princess
-				}
-			}
-		}
-		character:Setenon_22 = {
-			if = { 
-				limit = {
-					NOT = {
-						has_game_rule = debug_mode_on
-					}
-				}
-				death = {
-					death_reason = death_ascension_magic
-					killer = THIS 
-				}
-			}
-			if = {
-				limit = { sex_same_as = character:Dummy_Targaryen_52 }
-				if = {
-					limit = { is_alive = yes }
-					add_character_flag = hair_trait_female_hair_agot_valyrian_princess
-				}
-				else = {
-					make_trait_inactive = hair_trait_female_hair_agot_valyrian_princess
-				}
-			}
-		}
-		character:Setenon_23 = {
-			if = { 
-				limit = {
-					NOT = {
-						has_game_rule = debug_mode_on
-					}
-				}
-				death = {
-					death_reason = death_ascension_magic
-					killer = THIS 
-				}
-			}
-			if = {
-				limit = { sex_same_as = character:Dummy_Targaryen_52 }
-				if = {
-					limit = { is_alive = yes }
-					add_character_flag = hair_trait_female_hair_agot_valyrian_princess
-				}
-				else = {
-					make_trait_inactive = hair_trait_female_hair_agot_valyrian_princess
-				}
-			}
-		}
-		character:Setenon_24 = {
-			if = { 
-				limit = {
-					NOT = {
-						has_game_rule = debug_mode_on
-					}
-				}
-				death = {
-					death_reason = death_ascension_magic
-					killer = THIS 
-				}
-			}
-			if = {
-				limit = { sex_same_as = character:Dummy_Targaryen_52 }
-				if = {
-					limit = { is_alive = yes }
-					add_character_flag = hair_trait_female_hair_agot_valyrian_princess
-				}
-				else = {
-					make_trait_inactive = hair_trait_female_hair_agot_valyrian_princess
-				}
-			}
-		}
-		character:Setenon_25 = {
-			if = { 
-				limit = {
-					NOT = {
-						has_game_rule = debug_mode_on
-					}
-				}
-				death = {
-					death_reason = death_ascension_magic
-					killer = THIS 
-				}
-			}
-			if = {
-				limit = { sex_same_as = character:Dummy_Targaryen_52 }
-				if = {
-					limit = { is_alive = yes }
-					add_character_flag = hair_trait_female_hair_agot_valyrian_princess
-				}
-				else = {
-					make_trait_inactive = hair_trait_female_hair_agot_valyrian_princess
-				}
-			}
-		}
-		character:Setenon_26 = {
-			if = { 
-				limit = {
-					NOT = {
-						has_game_rule = debug_mode_on
-					}
-				}
-				death = {
-					death_reason = death_ascension_magic
-					killer = THIS 
-				}
-			}
-			if = {
-				limit = { sex_same_as = character:Dummy_Targaryen_52 }
-				if = {
-					limit = { is_alive = yes }
-					add_character_flag = hair_trait_female_hair_agot_valyrian_princess
-				}
-				else = {
-					make_trait_inactive = hair_trait_female_hair_agot_valyrian_princess
-				}
-			}
-		}
-		character:Setenon_27 = {
-			if = { 
-				limit = {
-					NOT = {
-						has_game_rule = debug_mode_on
-					}
-				}
-				death = {
-					death_reason = death_ascension_magic
-					killer = THIS 
-				}
-			}
-			if = {
-				limit = { sex_same_as = character:Dummy_Targaryen_52 }
-				if = {
-					limit = { is_alive = yes }
-					add_character_flag = hair_trait_female_hair_agot_valyrian_princess
-				}
-				else = {
-					make_trait_inactive = hair_trait_female_hair_agot_valyrian_princess
-				}
-			}
-		}
-		character:Setenon_28 = {
-			if = { 
-				limit = {
-					NOT = {
-						has_game_rule = debug_mode_on
-					}
-				}
-				death = {
-					death_reason = death_ascension_magic
-					killer = THIS 
-				}
-			}
-			if = {
-				limit = { sex_same_as = character:Dummy_Targaryen_52 }
-				if = {
-					limit = { is_alive = yes }
-					add_character_flag = hair_trait_female_hair_agot_valyrian_princess
-				}
-				else = {
-					make_trait_inactive = hair_trait_female_hair_agot_valyrian_princess
-				}
-			}
-		}
-		character:Setenon_29 = {
-			if = { 
-				limit = {
-					NOT = {
-						has_game_rule = debug_mode_on
-					}
-				}
-				death = {
-					death_reason = death_ascension_magic
-					killer = THIS 
-				}
-			}
-			if = {
-				limit = { sex_same_as = character:Dummy_Targaryen_52 }
-				if = {
-					limit = { is_alive = yes }
-					add_character_flag = hair_trait_female_hair_agot_valyrian_princess
-				}
-				else = {
-					make_trait_inactive = hair_trait_female_hair_agot_valyrian_princess
-				}
-			}
-		}
-
-		dynasty:dynn_Setenon = { add_dynasty_modifier = valyrian_heritage_dynasty_modifier }
-		dynasty:dynn_Setenon = { set_variable = agot_allow_adelphogamous_incest }
-		dynasty:dynn_Setenon.dynasty_founder.house = { add_house_modifier = dragonrider_house_modifier }
-		dynasty:dynn_Setenon = {
-			add_dynasty_prestige = 40000
-			agot_safe_add_dynasty_perk_history_effect = { PERK = dragonrider_dynasty_legacy_1 }
-			agot_safe_add_dynasty_perk_history_effect = { PERK = dragonrider_dynasty_legacy_2 }
-			agot_safe_add_dynasty_perk_history_effect = { PERK = dragonrider_dynasty_legacy_3 }
-			agot_safe_add_dynasty_perk_history_effect = { PERK = dragonrider_dynasty_legacy_4 }
-			agot_safe_add_dynasty_perk_history_effect = { PERK = dragonrider_dynasty_legacy_5 }
-			agot_safe_add_dynasty_perk_history_effect = { PERK = erudition_legacy_1 }
-			agot_safe_add_dynasty_perk_history_effect = { PERK = kin_legacy_1 }
-			agot_safe_add_dynasty_perk_history_effect = { PERK = fp2_urbanism_legacy_1 }
-			agot_safe_add_dynasty_perk_history_effect = { PERK = fp2_coterie_legacy_1 }
-
-
-			
-		} 
-		if = {
+		
+		every_ruler = {
 			limit = {
 				zz_valyria_is_mage = yes 
 			}
@@ -340,18 +42,7 @@ zz_valyria_yearly_global = {
 	}
 }
 
-zz_valyria_magic_strong_seed = {
-	trigger = {
-		root.dynasty ?= dynasty:dynn_Setenon
-	}
-	effect = {
-		dynasty = {
-			every_dynasty_member = {
-				zz_assign_strong_seed_traits_effect = yes
-			}
-		}
-	}
-}
+
 quarterly_playable_pulse = {
 	on_actions = {
 		zz_valyria_mana_gain_on_actions
@@ -418,9 +109,10 @@ zz_valyria_magic_dragon_life_extension_lost = {
 
 zz_valyria_mage_contracts = {
 	trigger = {
-		zz_valyria_is_mage = yes 
+		# Cheapest checks first: few characters are players investigating
 		is_ai = no
-		has_character_flag = zz_valyria_magic_search_enable
+		has_character_flag = zz_valyria_magic_search # Toggled by the Investigate / Stop investigating decisions
+		zz_valyria_is_mage = yes
 	}
 	effect = {
 		if = {
@@ -632,7 +324,7 @@ zz_valyria_magic_blood_magic_001 = {
 	}
 	effect = {
 		zz_valyria_magic_event_target ={ TRIGGER = zz_valyria_magic_healing_target }
-		zz_valyria_magic_event_cast = { TARGET = THIS SPELL = 001 SPELLSCHOOL = blood_magic }
+		zz_valyria_magic_event_cast = { TARGET = scope:zz_magic_target SPELL = 001 SPELLSCHOOL = blood_magic }
 	}
 }
 
@@ -651,9 +343,11 @@ zz_valyria_magic_blood_magic_002 = {
 		
 	}
 	effect = {
-		zz_valyria_magic_blood_magic_transmog_restore = yes 
 		zz_valyria_magic_event_target ={ TRIGGER = zz_valyria_magic_genetic_restore_target }
-		zz_valyria_magic_event_cast = { TARGET = THIS SPELL = 002 SPELLSCHOOL = blood_magic }
+		scope:zz_magic_target = {
+			zz_valyria_magic_blood_magic_transmog_restore = yes 
+		}
+		zz_valyria_magic_event_cast = { TARGET = scope:zz_magic_target SPELL = 002 SPELLSCHOOL = blood_magic }
 	}
 }
 
@@ -674,7 +368,7 @@ zz_valyria_magic_blood_magic_011 = {
 	}
 	effect = {
 		zz_valyria_magic_event_target ={ TRIGGER = zz_valyria_magic_longevity_target }
-		zz_valyria_magic_event_cast = { TARGET = THIS SPELL = 011 SPELLSCHOOL = blood_magic }
+		zz_valyria_magic_event_cast = { TARGET = scope:zz_magic_target SPELL = 011 SPELLSCHOOL = blood_magic }
 	}
 }
 
@@ -694,6 +388,65 @@ zz_valyria_magic_blood_magic_012 = {
 	}
 	effect = {
 		zz_valyria_magic_event_target ={ TRIGGER = zz_valyria_magic_health_boost_target }
-		zz_valyria_magic_event_cast = { TARGET = THIS SPELL = 012 SPELLSCHOOL = blood_magic }
+		zz_valyria_magic_event_cast = { TARGET = scope:zz_magic_target SPELL = 012 SPELLSCHOOL = blood_magic }
+	}
+}
+
+# Soothsaying (Longevity): a vision turns aside a natural death, using one charge and adding a stacking boost to life expectancy and health
+# Called from on_natural_death_second_chance in common/on_action/death.txt. Root is the character who would have died
+zz_valyria_longevity_second_chance = {
+	effect = {
+		random_owned_story = {
+			limit = {
+				story_type = zz_valyria_magic_dream_magic_078_story
+				var:mystery_duration > 0
+			}
+			change_variable = {
+				name = mystery_duration
+				subtract = 1
+			}
+			var:mystery_caster ?= {
+				save_scope_as = caster
+			}
+		}
+		add_character_modifier = {
+			modifier = zz_valyria_magic_dream_magic_078_stacking_modifier
+		}
+		save_scope_as = zz_story_owner # the message icons need a saved scope
+		scope:caster ?= {
+			send_interface_message = {
+				type = send_interface_message_as_feed_spell_buff_proc
+				title = zz_valyria_magic_dream_magic.078.buff.toast.t
+				desc = zz_valyria_magic_dream_magic.078.buff.toast.desc
+				left_icon = scope:caster
+				right_icon = scope:zz_story_owner
+				custom_tooltip = zz_valyria_magic_dream_magic.078.buff.toast.tt
+			}
+		}
+	}
+}
+
+# Soothsaying (Battle): a vision turns aside a death in battle or single combat, and the character comes through unharmed
+# Called in place of death in the overridden combat files (marked "#zz_valyria Modified"). Root is the character who would have died
+zz_valyria_battle_ward = {
+	effect = {
+		zz_valyria_soothsaying_ward_spend_vision_effect = { STORY = zz_valyria_magic_dream_magic_098_story SPELL = 098 }
+	}
+}
+
+# Soothsaying (Assassination): a vision saves the target of a murder scheme
+pick_unique_murder_intercept_on_action = {
+	first_valid = {
+		zz_valyria_magic_dream_magic.1097	# Owner POV: the target was warned in a vision
+	}
+}
+
+# Runs a spell cast by zz_valyria_magic_cast_deferred_effect; scope:zz_deferred_spell is the spell's flag
+zz_valyria_magic_deferred_cast = {
+	effect = {
+		zz_spell_trigger_switch_effect = {
+			SCOPE = scope:zz_deferred_spell
+			EFFECT = zz_valyria_magic_deferred_cast_switch_effect
+		}
 	}
 }

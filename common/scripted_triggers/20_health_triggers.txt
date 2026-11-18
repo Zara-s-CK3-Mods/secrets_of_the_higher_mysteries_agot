@@ -32,7 +32,22 @@ age_ranked_health_vulnerability_threshold_trigger = {
 		has_trait = infirm
 		# Otherwise, we check health crossed against age.
 		## Characters that are this old are vulnerable regardless of health.
-		age >= 80
+		OR = {
+			AND = {
+				age >= 200
+				has_trait = lifespan_good_3
+			}
+			AND = {
+				age >= 150
+				has_trait = lifespan_good_2
+			}
+			AND = {
+				age >= 100
+				has_trait = lifespan_good_1
+			}
+			age >= 80
+		}
+		
 		## Else, the higher your health is, the older you need to be to suffer age-related health problems.
 		AND = {
 			health <= good_health
@@ -56,30 +71,13 @@ age_ranked_health_vulnerability_threshold_trigger = {
 		}
 	}
 	NOT = { has_trait_with_flag = is_immortal }
-	trigger_if = {
-		limit = {
-			has_trait = lifespan_good_3
-		}
-		age >= 180
-	}
-	trigger_if = {
-		limit = {
-			has_trait = lifespan_good_2
-		}
-		age >= 130
-	}
-	trigger_if = {
-		limit = {
-			has_trait = lifespan_good_1
-		}
-		age >= 90
-	}
 	NOT = {
 		has_character_modifier = zz_valyria_magic_blood_magic_011_modifier
 	}
 	NOT = {
 		has_character_modifier = zz_valyria_magic_blood_magic_012_modifier
 	}
+	
 }
 
 # Might this character succumb to a stroke, aneurysm, or other blood pressure-related injury?
@@ -277,9 +275,15 @@ has_disfiguring_physical_attribute_trigger = {
 can_contract_disease_trigger = {
 	save_temporary_scope_as = sick_character_check
 
-	#AGOT Added - check for humans only to not give non-humans health issues
+	#AGOT Added
 	is_human = yes
 	NOT = { has_character_flag = keep_imprisoned } # Duskendale
+	NOT = {
+		culture = {
+			has_cultural_parameter = immune_to_all_diseases_except_greyscale
+		}
+	}
+
 	#
 	
 	# Is not immune to disease

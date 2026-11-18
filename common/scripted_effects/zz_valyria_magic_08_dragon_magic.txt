@@ -1,4 +1,5 @@
-﻿zz_valyria_magic_dragon_magic_001_effect = { 
+﻿# Spell: Dragon 001 - Mystery of Draconic Rejuvenation
+zz_valyria_magic_dragon_magic_001_effect = { 
 	random_list = { 
 		50 = {
 			modifier = { 
@@ -73,6 +74,7 @@
 	
 }
 
+# Spell: Dragon 002 - Mystery of Clutch Laying
 zz_valyria_magic_dragon_magic_002_effect = { 
 	random_list = {
 		50 = {
@@ -149,6 +151,7 @@ zz_valyria_magic_dragon_magic_002_effect = {
 	
 }
 
+# Spell: Dragon 003 - Mystery of Blessing (Dragon Growth)
 zz_valyria_magic_dragon_magic_003_effect = { 
 	random_list = { 
 		50 = {
@@ -177,6 +180,7 @@ zz_valyria_magic_dragon_magic_003_effect = {
 	}
 }
 
+# Spell: Dragon 004 - Mystery of Draconic Blood
 zz_valyria_magic_dragon_magic_004_effect = { 
 	random_list = { 
 		50 = { 
@@ -220,6 +224,7 @@ zz_valyria_magic_dragon_magic_004_effect = {
 	}
 }
 
+# Spell: Dragon 005 - Mystery of Draconic Genetics
 zz_valyria_magic_dragon_magic_005_effect = {
 	random_list = { 
 		50 = {
@@ -366,6 +371,7 @@ zz_valyria_magic_dragon_magic_005_effect = {
 	}
 }
 
+# Spell: Dragon 006 - Mystery of Dragon Hatching
 zz_valyria_magic_dragon_magic_006_effect = { 
 	random_list = { 
 		50 = {
@@ -484,6 +490,7 @@ zz_valyria_magic_dragon_magic_006_effect = {
 	
 }
 
+# Spell: Dragon 007 - Mystery of Draconic Longevity
 zz_valyria_magic_dragon_magic_007_effect = { 
 	random_list = { 
 		25 = {
@@ -512,6 +519,75 @@ zz_valyria_magic_dragon_magic_007_effect = {
 	
 }
 
+# Dragon education: raise or lower the recipient's education by zz_valyria_magic_dragon_magic_008_value_01 levels, between Feral and Noble
+zz_valyria_dragon_magic_education_manipulation = {
+	save_scope_value_as = {
+		name = zz_dragon_education_target
+		value = zz_valyria_magic_dragon_magic_008_value_03
+	}
+	if = {
+		limit = {
+			NOT = { zz_valyria_dragon_magic_education_level = scope:zz_dragon_education_target }
+		}
+		if = {
+			limit = { has_trait = education_dragon_1 }
+			remove_trait_force_tooltip = education_dragon_1
+		}
+		if = {
+			limit = { has_trait = education_dragon_2 }
+			remove_trait_force_tooltip = education_dragon_2
+		}
+		if = {
+			limit = { has_trait = education_dragon_3 }
+			remove_trait_force_tooltip = education_dragon_3
+		}
+		if = {
+			limit = { has_trait = education_dragon_4 }
+			remove_trait_force_tooltip = education_dragon_4
+		}
+		if = {
+			limit = { has_trait = education_dragon_5 }
+			remove_trait_force_tooltip = education_dragon_5
+		}
+		if = {
+			limit = { scope:zz_dragon_education_target = 1 }
+			add_trait_force_tooltip = education_dragon_1
+		}
+		else_if = {
+			limit = { scope:zz_dragon_education_target = 2 }
+			add_trait_force_tooltip = education_dragon_2
+		}
+		else_if = {
+			limit = { scope:zz_dragon_education_target = 3 }
+			add_trait_force_tooltip = education_dragon_3
+		}
+		else_if = {
+			limit = { scope:zz_dragon_education_target = 4 }
+			add_trait_force_tooltip = education_dragon_4
+		}
+		else = {
+			add_trait_force_tooltip = education_dragon_5
+		}
+	}
+}
+
+# Dragon personality: remove the trait if the dragon has it, otherwise add it, removing its opposite first
+# Magic ignores personality_trait_limit on purpose
+zz_valyria_dragon_magic_personality_manipulation = {
+	if = {
+		limit = { has_trait = $TRAIT$ }
+		remove_trait_force_tooltip = $TRAIT$
+	}
+	else = {
+		if = {
+			limit = { has_trait = $OPPOSITE$ }
+			remove_trait_force_tooltip = $OPPOSITE$
+		}
+		add_trait_force_tooltip = $TRAIT$
+	}
+}
+
+# Spell: Dragon 008 - Mystery of Draconic Discipline
 zz_valyria_magic_dragon_magic_008_effect = { 
 	random_list = { 
 		50 = {
@@ -519,18 +595,8 @@ zz_valyria_magic_dragon_magic_008_effect = {
 				add = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value 
 			}
 			zz_valyria_magic_spell_success_interface = { SPELLSCHOOL = $SPELLSCHOOL$ SPELL = $SPELL$}
-			scope:recipient = {		
-				if = {
-					add_trait = zz_draconic_longevity
-					limit = {
-						NOT = { scope:actor = scope:recipient }
-					}
-					add_opinion = {
-						modifier = grateful_opinion
-						target = scope:actor
-						opinion = 70
-					}
-				}
+			scope:recipient = {
+				zz_valyria_dragon_magic_education_manipulation = yes
 			}
 		}
 		25 = {
@@ -539,6 +605,7 @@ zz_valyria_magic_dragon_magic_008_effect = {
 	}	
 }
 
+# Spell: Dragon 009 - Mystery of Draconic Temperament
 zz_valyria_magic_dragon_magic_009_effect = { 
 	random_list = { 
 		50 = {
@@ -546,17 +613,75 @@ zz_valyria_magic_dragon_magic_009_effect = {
 				add = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value 
 			}
 			zz_valyria_magic_spell_success_interface = { SPELLSCHOOL = $SPELLSCHOOL$ SPELL = $SPELL$}
-			scope:recipient = {		
+			scope:recipient = {
 				if = {
-					add_trait = zz_draconic_longevity
-					limit = {
-						NOT = { scope:actor = scope:recipient }
+					limit = { scope:trait ?= trait:dragon_aggressive }
+					zz_valyria_dragon_magic_personality_manipulation = { TRAIT = dragon_aggressive OPPOSITE = dragon_friendly }
+				}
+				else_if = {
+					limit = { scope:trait ?= trait:dragon_friendly }
+					# Cannibals cannot be friendly, as in AGOT's own personality rolls
+					if = {
+						limit = {
+							NOT = { has_trait = dragon_friendly }
+							has_trait = dragon_cannibal
+						}
+						remove_trait_force_tooltip = dragon_cannibal
 					}
-					add_opinion = {
-						modifier = grateful_opinion
-						target = scope:actor
-						opinion = 70
-					}
+					zz_valyria_dragon_magic_personality_manipulation = { TRAIT = dragon_friendly OPPOSITE = dragon_aggressive }
+				}
+				else_if = {
+					limit = { scope:trait ?= trait:dragon_solitary }
+					zz_valyria_dragon_magic_personality_manipulation = { TRAIT = dragon_solitary OPPOSITE = dragon_cooperative }
+				}
+				else_if = {
+					limit = { scope:trait ?= trait:dragon_cooperative }
+					zz_valyria_dragon_magic_personality_manipulation = { TRAIT = dragon_cooperative OPPOSITE = dragon_solitary }
+				}
+				else_if = {
+					limit = { scope:trait ?= trait:dragon_imperious }
+					zz_valyria_dragon_magic_personality_manipulation = { TRAIT = dragon_imperious OPPOSITE = dragon_supporting }
+				}
+				else_if = {
+					limit = { scope:trait ?= trait:dragon_supporting }
+					zz_valyria_dragon_magic_personality_manipulation = { TRAIT = dragon_supporting OPPOSITE = dragon_imperious }
+				}
+				else_if = {
+					limit = { scope:trait ?= trait:dragon_impulsive }
+					zz_valyria_dragon_magic_personality_manipulation = { TRAIT = dragon_impulsive OPPOSITE = dragon_calculating }
+				}
+				else_if = {
+					limit = { scope:trait ?= trait:dragon_calculating }
+					zz_valyria_dragon_magic_personality_manipulation = { TRAIT = dragon_calculating OPPOSITE = dragon_impulsive }
+				}
+				else_if = {
+					limit = { scope:trait ?= trait:dragon_voracious }
+					zz_valyria_dragon_magic_personality_manipulation = { TRAIT = dragon_voracious OPPOSITE = dragon_restrained }
+				}
+				else_if = {
+					limit = { scope:trait ?= trait:dragon_restrained }
+					zz_valyria_dragon_magic_personality_manipulation = { TRAIT = dragon_restrained OPPOSITE = dragon_voracious }
+				}
+				else_if = {
+					limit = { scope:trait ?= trait:dragon_defiant }
+					zz_valyria_dragon_magic_personality_manipulation = { TRAIT = dragon_defiant OPPOSITE = dragon_accepting }
+				}
+				else_if = {
+					limit = { scope:trait ?= trait:dragon_accepting }
+					zz_valyria_dragon_magic_personality_manipulation = { TRAIT = dragon_accepting OPPOSITE = dragon_defiant }
+				}
+				else_if = {
+					limit = { scope:trait ?= trait:dragon_bloodthirsty }
+					zz_valyria_dragon_magic_personality_manipulation = { TRAIT = dragon_bloodthirsty OPPOSITE = dragon_skittish }
+				}
+				else_if = {
+					limit = { scope:trait ?= trait:dragon_skittish }
+					zz_valyria_dragon_magic_personality_manipulation = { TRAIT = dragon_skittish OPPOSITE = dragon_bloodthirsty }
+				}
+				# Cannibal is a fame trait with no opposite, but AGOT never lets a cannibal be friendly
+				else_if = {
+					limit = { scope:trait ?= trait:dragon_cannibal }
+					zz_valyria_dragon_magic_personality_manipulation = { TRAIT = dragon_cannibal OPPOSITE = dragon_friendly }
 				}
 			}
 		}
@@ -564,5 +689,4 @@ zz_valyria_magic_dragon_magic_009_effect = {
 			zz_valyria_magic_spell_failure_interface = { SPELLSCHOOL = $SPELLSCHOOL$ SPELL = $SPELL$}
 		}
 	}
-	
 }

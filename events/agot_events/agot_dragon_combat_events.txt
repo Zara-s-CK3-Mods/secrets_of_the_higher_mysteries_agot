@@ -327,7 +327,11 @@ agot_dragon_combat.0001 = { # I see enemy dragon
 		# Set up the opening flags for loc
 		random_list = {
 			50 = { add_character_flag = desc_opening_fly }
-			50 = { add_character_flag = desc_opening_fight }
+			50 = {
+				add_character_flag = desc_opening_fight
+				scope:dragonrider_in_battle = { agot_set_dragon_animation_flag_effect = { FLAG = dragon_flying_fire RIDING_DRAGON = yes } }
+				scope:enemy_dragonrider = { agot_set_dragon_animation_flag_effect = { FLAG = dragon_flying_fire RIDING_DRAGON = yes } }
+			}
 		}
 		# Set up the dragon duel opening flag
 		add_character_flag = {
@@ -736,10 +740,10 @@ agot_dragon_combat.0002 = { # Sky Ambush - remember that ROOT is enemy scopes he
 		}
 
 		scope:myself = {
-			agot_set_dragon_animation_flag_effect = { FLAG = dragon_flying RIDING_DRAGON = yes }
+			agot_set_dragon_animation_flag_effect = { FLAG = dragon_flying_fire RIDING_DRAGON = yes }
 		}
 		scope:my_foe = {
-			agot_set_dragon_animation_flag_effect = { FLAG = dragon_flying RIDING_DRAGON = yes }
+			agot_set_dragon_animation_flag_effect = { FLAG = dragon_flying_fire RIDING_DRAGON = yes }
 		}
 	}
 
@@ -1194,9 +1198,9 @@ agot_dragon_combat.1001 = {
 										scope:dsc_defender_last_move = flag:dragon_rough_terrain_expert
 										scope:dsc_defender.location = {
 											OR = {
-												terrain = hills
-												terrain = mountains
-												terrain = desert_mountains
+												agot_is_hills_terrain = yes
+												agot_is_mountains_terrain = yes
+												agot_is_desert_mountains_terrain = yes
 											}
 										}
 									}
@@ -1327,9 +1331,9 @@ agot_dragon_combat.1001 = {
 										scope:dsc_attacker_last_move = flag:dragon_rough_terrain_expert
 										scope:dsc_defender.location = {
 											OR = {
-												terrain = hills
-												terrain = mountains
-												terrain = desert_mountains
+												agot_is_hills_terrain = yes
+												agot_is_mountains_terrain = yes
+												agot_is_desert_mountains_terrain = yes
 											}
 										}
 									}
@@ -1482,9 +1486,9 @@ agot_dragon_combat.1001 = {
 										scope:dsc_attacker_last_move = flag:dragon_rough_terrain_expert
 										scope:dsc_defender.location = {
 											OR = {
-												terrain = hills
-												terrain = mountains
-												terrain = desert_mountains
+												agot_is_hills_terrain = yes
+												agot_is_mountains_terrain = yes
+												agot_is_desert_mountains_terrain = yes
 											}
 										}
 									}
@@ -1615,9 +1619,9 @@ agot_dragon_combat.1001 = {
 										scope:dsc_defender_last_move = flag:dragon_rough_terrain_expert
 										scope:dsc_defender.location = {
 											OR = {
-												terrain = hills
-												terrain = mountains
-												terrain = desert_mountains
+												agot_is_hills_terrain = yes
+												agot_is_mountains_terrain = yes
+												agot_is_desert_mountains_terrain = yes
 											}
 										}
 									}
@@ -2013,11 +2017,11 @@ agot_dragon_combat.1001 = {
 
 		scope:myself = {
 			agot_clear_dragon_animation_flags = yes
-			agot_set_dragon_animation_flag_effect = { FLAG = dragon_hover RIDING_DRAGON = yes }
+			agot_set_dragon_animation_flag_effect = { FLAG = dragon_hover_fire RIDING_DRAGON = yes }
 		}
 		scope:my_foe = {
 			agot_clear_dragon_animation_flags = yes
-			agot_set_dragon_animation_flag_effect = { FLAG = dragon_hover RIDING_DRAGON = yes }
+			agot_set_dragon_animation_flag_effect = { FLAG = dragon_hover_fire RIDING_DRAGON = yes }
 		}
 
 		# Show opponent's move effect.
@@ -3514,9 +3518,9 @@ agot_dragon_combat.1001 = {
 			NOT = { exists = local_var:dragon_combat_move_chomp_flag }
 			location = {
 				OR = {
-					terrain = hills
-					terrain = mountains
-					terrain = desert_mountains
+					agot_is_hills_terrain = yes
+					agot_is_mountains_terrain = yes
+					agot_is_desert_mountains_terrain = yes
 				}
 			}
 		}

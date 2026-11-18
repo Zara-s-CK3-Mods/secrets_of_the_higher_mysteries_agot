@@ -14,23 +14,24 @@ zz_valyria_student_relation_quarterly_pulse = {
 	}
 	random_on_action = {
 		chance_to_happen = 50
-		10 = zz_valyria_student_relation_learn_spell
-		10 = zz_valyria_student_relation_study_casting
-		20 = zz_valyria_student_relation_study_blood
-		20 = zz_valyria_student_relation_study_dream
-		20 = zz_valyria_student_relation_study_alchemy
-		20 = zz_valyria_student_relation_study_shadow
-		20 = zz_valyria_student_relation_study_air
-		20 = zz_valyria_student_relation_study_fire
-		20 = zz_valyria_student_relation_study_water
+		20 = zz_valyria_student_relation_learn_spell
+		20 = zz_valyria_student_relation_study_casting
+		10 = zz_valyria_student_relation_study_blood
+		10 = zz_valyria_student_relation_study_dream
+		10 = zz_valyria_student_relation_study_alchemy
+		10 = zz_valyria_student_relation_study_shadow
+		10 = zz_valyria_student_relation_study_air
+		10 = zz_valyria_student_relation_study_fire
+		10 = zz_valyria_student_relation_study_water
 	}
 }
 
 zz_valyria_student_relation_completion = {
 	trigger = {
-		any_relation = { type = zz_magic_master }
-		is_available_adult = yes
+		# Cheapest checks first; the relation search last
 		has_trait = zz_magister
+		is_available_adult = yes
+		any_relation = { type = zz_magic_master }
 		has_trait_xp = {
 			trait = zz_magister
 			track = secrets_of_the_higher_mysteries

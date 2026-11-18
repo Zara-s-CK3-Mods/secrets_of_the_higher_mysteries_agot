@@ -487,6 +487,9 @@ widget = {
 				widget_hud_main_tab = {
 					name = "tab_my_realm_tutorial_uses_this"
 
+					#AGOT Added
+					visible = "[Not( IsNWAdventurer( GetPlayer ) )]"
+
 					blockoverride "maintab_button"
 					{
 						texture = "gfx/interface/skinned/hud_maintab/maintab_my_realm.dds"
@@ -752,8 +755,8 @@ widget = {
 					datacontext = "[LocalPlayerCachedData.AccessCourtEvents]"
 					datacontext = "[Character.GetCourtGrandeurData]"
 					#AGOT Modified
-					#visible = "[And(Character.HasRoyalCourt ,And(And( And( Not( IsPauseMenuShown ), And(Or(Not(IsObserver), GetPlayer.IsValid), IsDefaultGUIMode)), HasDlcFeature( 'court_room_view' )), Not( IsLandlessAdventurer( GetPlayer ) )))]"
-					visible = "[And(Character.HasRoyalCourt ,And(And( And( Not( IsPauseMenuShown ), And(Or(Not(IsObserver), GetPlayer.IsValid), IsDefaultGUIMode)), HasDlcFeature( 'court_room_view' )), Or(Not( IsLandlessAdventurer( GetPlayer ) ),IsPirate(GetPlayer))))]"
+					# visible = "[And(Character.HasRoyalCourt ,And(And( And( Not( IsPauseMenuShown ), And(Or(Not(IsObserver), GetPlayer.IsValid), IsDefaultGUIMode)), HasDlcFeature( 'court_room_view' )), Not( IsLandlessAdventurer( GetPlayer ) )))]"
+					visible = "[And(Character.HasRoyalCourt, And(And(And(Not(IsPauseMenuShown), And(Or(Not(IsObserver), GetPlayer.IsValid), IsDefaultGUIMode)), HasDlcFeature('court_room_view')), Or(Not(IsLandlessAdventurer(GetPlayer)), IsPirate(GetPlayer))))]"
 					allow_outside = yes
 					name = "royal_court_button_tutorial_uses_this"
 
@@ -7167,7 +7170,9 @@ types HUD
 
 					widget = {
 						name = "domain_limit"
-						visible = "[Not( IsLandlessAdventurer( GetPlayer ) )]"
+						#AGOT Modified
+						#visible = "[Not( IsLandlessAdventurer( GetPlayer ) )]"
+						visible = "[GetPlayer.IsLandedRuler]"
 
 						layoutpolicy_vertical = expanding
 
