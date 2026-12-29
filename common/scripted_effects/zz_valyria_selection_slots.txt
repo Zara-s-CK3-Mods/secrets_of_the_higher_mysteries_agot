@@ -1,0 +1,210 @@
+﻿# Numbered selection slots
+#
+# Multi-target selections are stored in variable maps on the selecting character, keyed by slot number:
+#   zz_valyria_selected_characters  slot (1-7) -> character
+#   zz_valyria_selected_regiments   slot (1-3) -> regiment
+# The scripted GUIs zz_valyria_character_selecting_0N / zz_valyria_regiment_selecting_0N wrap the effects below,
+# and the GUI reads a slot with GetVariableFromVariableMap( 'map name', MakeScopeValue( '(CFixedPoint)N' ) ).
+# Matching triggers are in scripted_triggers/zz_valyria_selection_slots.txt.
+
+### Characters
+
+zz_valyria_clear_character_slots_effect = {
+	if = {
+		limit = { has_variable_map = zz_valyria_selected_characters }
+		clear_variable_map = zz_valyria_selected_characters
+	}
+}
+
+# Scripted GUI click: put scope:zz_valyria_selected_character in slot SLOT. Scope: selecting character
+zz_valyria_select_character_for_slot = {
+	save_temporary_scope_value_as = { name = zz_slot value = $SLOT$ }
+	if = { # removes selection --> no selection at all
+		limit = {
+			zz_valyria_character_slot_holds_trigger = { SLOT = $SLOT$ }
+
+			always = no # enable variable below once we have an instance where you shoudl be allowed to unselect a character
+			#has_variable = is_allow_unselecting_character # set this variable on the character if you want to be allowed to unselect
+		}
+		scope:zz_valyria_selected_character = {
+			remove_variable = si_selecting_character
+		}
+		remove_from_variable_map = {
+			name = zz_valyria_selected_characters
+			key = scope:zz_slot
+		}
+	}
+	else = {
+		"variable_map(zz_valyria_selected_characters|scope:zz_slot)" ?= {
+			if = {
+				limit = {
+					NOT = { this = scope:zz_valyria_selected_character }
+					is_alive = yes
+				}
+				remove_variable = si_selecting_character
+			}
+		}
+		add_to_variable_map = {
+			name = zz_valyria_selected_characters
+			key = scope:zz_slot
+			value = scope:zz_valyria_selected_character
+		}
+		scope:zz_valyria_selected_character = {
+			if = {
+				limit = {
+					is_alive = yes
+				}
+				set_variable = {
+					name = si_selecting_character
+					value = root
+				}
+			}
+		}
+	}
+}
+
+# Fills slot SLOT with the first character in variable list LIST not already in a slot, if the slot is empty. Scope: ROOT
+zz_valyria_fill_character_slot = {
+	save_temporary_scope_value_as = { name = zz_slot value = $SLOT$ }
+	if = {
+		limit = {
+			NAND = {
+				has_variable_map = zz_valyria_selected_characters # no map yet means the slot is empty
+				is_key_in_variable_map = {
+					name = zz_valyria_selected_characters
+					target = scope:zz_slot
+				}
+			}
+		}
+		ordered_in_list = {
+			limit = {
+				zz_valyria_selected_character_check = yes
+			}
+			variable = $LIST$
+			ROOT = {
+				add_to_variable_map = {
+					name = zz_valyria_selected_characters
+					key = scope:zz_slot
+					value = prev
+				}
+			}
+		}
+	}
+}
+
+# Saves the character in slot SLOT as scope:$SCOPE$ and adds them to temporary list LIST
+zz_valyria_save_slot_character = {
+	save_temporary_scope_value_as = { name = zz_slot value = $SLOT$ }
+	"variable_map(zz_valyria_selected_characters|scope:zz_slot)" ?= {
+		save_scope_as = $SCOPE$
+		add_to_temporary_list = $LIST$
+	}
+}
+
+### Regiments
+
+# Scripted GUI click: put scope:selected_regiment in slot SLOT. Scope: selecting character
+zz_valyria_select_regiment_for_slot = {
+	save_temporary_scope_value_as = { name = zz_slot value = $SLOT$ }
+	add_to_variable_map = {
+		name = zz_valyria_selected_regiments
+		key = scope:zz_slot
+		value = scope:selected_regiment
+	}
+}
+
+# Saves the regiment in slot SLOT as scope:$SCOPE$
+zz_valyria_save_slot_regiment = {
+	save_temporary_scope_value_as = { name = zz_slot value = $SLOT$ }
+	"variable_map(zz_valyria_selected_regiments|scope:zz_slot)" ?= {
+		save_scope_as = $SCOPE$
+	}
+}
+
+### Single selection
+
+# Chooses scope:zz_valyria_selected_character as var:zz_valyria_selected_character. Scope: selecting character
+# Used by scripted GUI zz_valyria_character_selecting and by the character picker (spell_character mode)
+zz_valyria_select_character_effect = {
+	save_temporary_scope_as = zz_selecting_character
+	if = { # removes selection --> no selection at all
+		limit = {
+			exists = var:zz_valyria_selected_character
+			var:zz_valyria_selected_character = scope:zz_valyria_selected_character
+
+			always = no # enable variable below once we have an instance where you shoudl be allowed to unselect a character
+			#has_variable = is_allow_unselecting_character # set this variable on the character if you want to be allowed to unselect
+		}
+		scope:zz_valyria_selected_character = {
+			remove_variable = si_selecting_character
+		}
+		remove_variable = zz_valyria_selected_character
+	}
+	else = {
+		if = {
+			limit = {
+				exists = var:zz_valyria_selected_character
+				NOT = { var:zz_valyria_selected_character = scope:zz_valyria_selected_character }
+				var:zz_valyria_selected_character = {
+					is_alive = yes
+				}
+			}
+			var:zz_valyria_selected_character = {
+				remove_variable = si_selecting_character
+			}
+		}
+		set_variable = {
+			name = zz_valyria_selected_character
+			value = scope:zz_valyria_selected_character
+		}
+		scope:zz_valyria_selected_character = {
+			if = {
+				limit = {
+					is_alive = yes
+				}
+				set_variable = {
+					name = si_selecting_character
+					value = scope:zz_selecting_character
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			var:zz_valyria_spell_counter_selection ?= flag:zz_valyria_magic_blood_magic_005
+		}
+		var:zz_magic_caster ?= {
+			save_scope_as = secondary_recipient
+		}
+		set_variable = {
+			name = zz_valyria_magic_event_window_counter_selection_counter
+			value = {
+				value = 0 
+				add = scope:zz_valyria_selected_character.age
+			}
+		}
+		set_variable = {
+			name = zz_valyria_magic_event_window_counter_selection_counter_base
+			value = {
+				value = 0 
+				add = scope:zz_valyria_selected_character.age
+			}
+		}
+		set_variable = {
+			name = zz_valyria_magic_event_window_counter_selection_counter_max
+			value = {
+				value = 0 
+				add = scope:zz_valyria_selected_character.age
+				add = zz_valyria_magic_blood_magic_005_value_01
+			}
+		}
+		set_variable = {
+			name = zz_valyria_magic_event_window_counter_selection_counter_min
+			value = {
+				value = 0 
+				add = scope:zz_valyria_selected_character.age
+				subtract = zz_valyria_magic_blood_magic_005_value_01
+			}
+		}
+	}
+}

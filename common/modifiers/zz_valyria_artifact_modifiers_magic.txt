@@ -8,6 +8,12 @@
 	}
 }
 
+# Crafted Drops of Power Multiplier (the ring's own bonus and the enchantment), once per crafting step (5 at most)
+item_modifier_01_crafted = {
+	zz_drops_of_power_holding_construction_piety_cost = 0.2
+	stacking = yes
+}
+
 item_modifier_02 = {
 	trait_track_blood_magic_xp_gain_mult = 0.05
 	trait_track_shadow_magic_xp_gain_mult = 0.05

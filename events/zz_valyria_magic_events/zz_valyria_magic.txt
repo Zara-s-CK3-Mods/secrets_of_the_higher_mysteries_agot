@@ -101,9 +101,7 @@ zz_valyria_magic.2 = {
 					save_temporary_scope_as = current_spell
 					NOT = {
 						scope:zz_valyria_magic_learner = {
-							any_memory = {
-								var:spell_name ?= scope:current_spell.var:spell_name
-							}
+							zz_valyria_knows_spell_flag_trigger = { FLAG = scope:current_spell.var:spell_name }
 						}
 					}
 				}
@@ -197,7 +195,6 @@ zz_valyria_magic.0010 = {
 		scope:newly_created_artifact = {
 			save_scope_as = magic_scroll
 		}
-		add_character_flag = zz_valyria_magic_scroll_3499
 	}
 
 	trigger = {
@@ -278,7 +275,6 @@ zz_valyria_magic.0011 = {
 		scope:newly_created_artifact = {
 			save_scope_as = magic_scroll_03
 		}
-		add_character_flag = zz_valyria_magic_scroll_4415
 	}
 
 	trigger = {
@@ -357,7 +353,6 @@ zz_valyria_magic.0012 = {
 		scope:newly_created_artifact = {
 			save_scope_as = magic_scroll
 		}
-		add_character_flag = zz_valyria_magic_scroll_77
 	}
 
 	trigger = {
@@ -431,7 +426,6 @@ zz_valyria_magic.0013 = {
 		scope:newly_created_artifact = {
 			save_scope_as = magic_scroll
 		}
-		add_character_flag = zz_valyria_magic_scroll_5
 	}
 
 	trigger = {
@@ -504,7 +498,6 @@ zz_valyria_magic.0014 = {
 		scope:newly_created_artifact = {
 			save_scope_as = magic_scroll
 		}
-		add_character_flag = zz_valyria_magic_scroll_1934
 	}
 
 	trigger = {
@@ -577,7 +570,6 @@ zz_valyria_magic.0015 = {
 		scope:newly_created_artifact = {
 			save_scope_as = magic_scroll
 		}
-		add_character_flag = zz_valyria_magic_scroll_4939
 	}
 
 	trigger = {
@@ -651,7 +643,6 @@ zz_valyria_magic.0016 = {
 		scope:newly_created_artifact = {
 			save_scope_as = magic_scroll
 		}
-		add_character_flag = zz_valyria_magic_scroll_7708
 	}
 
 	trigger = {
@@ -723,7 +714,6 @@ zz_valyria_magic.0017 = {
 		scope:newly_created_artifact = {
 			save_scope_as = magic_scroll
 		}
-		add_character_flag = zz_valyria_magic_scroll_7713
 	}
 
 	trigger = {
@@ -795,7 +785,6 @@ zz_valyria_magic.0018 = {
 		scope:newly_created_artifact = {
 			save_scope_as = magic_scroll
 		}
-		add_character_flag = zz_valyria_magic_scroll_7559
 	}
 
 	trigger = {
@@ -868,7 +857,6 @@ zz_valyria_magic.0019 = {
 		scope:newly_created_artifact = {
 			save_scope_as = magic_scroll
 		}
-		add_character_flag = zz_valyria_magic_scroll_7351
 	}
 
 	trigger = {
@@ -941,7 +929,6 @@ zz_valyria_magic.0020 = {
 		scope:newly_created_artifact = {
 			save_scope_as = magic_scroll
 		}
-		add_character_flag = zz_valyria_magic_scroll_7389
 	}
 
 	trigger = {
@@ -1014,7 +1001,6 @@ zz_valyria_magic.0021 = {
 		scope:newly_created_artifact = {
 			save_scope_as = magic_scroll
 		}
-		add_character_flag = zz_valyria_magic_scroll_7388
 	}
 
 	trigger = {
@@ -1087,7 +1073,6 @@ zz_valyria_magic.0022 = {
 		scope:newly_created_artifact = {
 			save_scope_as = magic_scroll
 		}
-		add_character_flag = zz_valyria_magic_scroll_8062
 	}
 
 	trigger = {
@@ -1160,7 +1145,6 @@ zz_valyria_magic.0023 = {
 		scope:newly_created_artifact = {
 			save_scope_as = magic_scroll
 		}
-		add_character_flag = zz_valyria_magic_scroll_8063
 	}
 
 	trigger = {
@@ -1233,7 +1217,6 @@ zz_valyria_magic.0024 = {
 		scope:newly_created_artifact = {
 			save_scope_as = magic_scroll
 		}
-		add_character_flag = zz_valyria_magic_scroll_8064
 	}
 
 	trigger = {
@@ -1305,7 +1288,6 @@ zz_valyria_magic.0025 = {
 		scope:newly_created_artifact = {
 			save_scope_as = magic_scroll
 		}
-		add_character_flag = zz_valyria_magic_scroll_8065
 	}
 
 	trigger = {
@@ -1378,7 +1360,6 @@ zz_valyria_magic.0026 = {
 		scope:newly_created_artifact = {
 			save_scope_as = magic_scroll
 		}
-		add_character_flag = zz_valyria_magic_scroll_8066
 	}
 
 	trigger = {
@@ -1808,6 +1789,7 @@ zz_valyria_magic_management.002 = {
 	right_portrait = scope:recipient
 	immediate = {
 		clear_variable_list ?= zz_valyria_possible_characters
+		remove_variable = zz_valyria_search_all_characters
 		if = { 
 			limit = {
 				has_trait = dragonrider
@@ -1991,6 +1973,7 @@ zz_valyria_magic_management.003 = {
 	right_portrait = scope:recipient
 	immediate = {
 		clear_variable_list ?= zz_valyria_possible_characters
+		remove_variable = zz_valyria_search_all_characters
 		root = {
 			add_to_variable_list = {
 				name = zz_valyria_possible_characters
@@ -2314,6 +2297,7 @@ zz_valyria_magic_management.004 = {
 	right_portrait = scope:recipient
 	immediate = {
 		clear_variable_list ?= zz_valyria_possible_characters
+		remove_variable = zz_valyria_search_all_characters
 		every_in_global_list = {
 			variable = zz_valyria_face_list
 			root = {

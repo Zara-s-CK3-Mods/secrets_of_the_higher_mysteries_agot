@@ -1,0 +1,207 @@
+﻿# Magic site registry
+#
+# zz_valyria_magic_site_list is the only place magic sites are defined. Everything else
+# reads the global variable maps built from it:
+#   zz_valyria_magic_sites          province -> flag:zz_valyria_magic_<event>, the site's reward event
+#   zz_valyria_doom_contract_sites  province -> yes, the sites Visions of the Doom can send you to
+# Characters remember the sites they have been rewarded at in the variable list zz_valyria_visited_magic_sites.
+#
+# To add a site: add a line to the list and a matching flag to zz_valyria_magic_site_reward_effect.
+
+zz_valyria_magic_site_list = {
+	$EFFECT$ = { PROVINCE = 3499 EVENT = 0010 DOOM = yes } # The Citadel
+	$EFFECT$ = { PROVINCE = 4415 EVENT = 0011 DOOM = yes } # Dragonstone
+	$EFFECT$ = { PROVINCE = 77 EVENT = 0012 DOOM = no } # Winterfell
+	$EFFECT$ = { PROVINCE = 5 EVENT = 0013 DOOM = no } # Castle Black
+	$EFFECT$ = { PROVINCE = 1934 EVENT = 0014 DOOM = no } # Harrenhal
+	$EFFECT$ = { PROVINCE = 4939 EVENT = 0015 DOOM = no } # Water Gardens
+	$EFFECT$ = { PROVINCE = 7708 EVENT = 0016 DOOM = yes } # Pentos
+	$EFFECT$ = { PROVINCE = 7713 EVENT = 0017 DOOM = yes } # Temple of R'hllor
+	$EFFECT$ = { PROVINCE = 7559 EVENT = 0018 DOOM = yes } # Myr
+	$EFFECT$ = { PROVINCE = 7351 EVENT = 0019 DOOM = no } # Zobri Bastion
+	$EFFECT$ = { PROVINCE = 7389 EVENT = 0020 DOOM = no } # Temple of Trade
+	$EFFECT$ = { PROVINCE = 7388 EVENT = 0021 DOOM = yes } # Lys
+	$EFFECT$ = { PROVINCE = 8062 EVENT = 0022 DOOM = no } # The Sealord's Palace
+	$EFFECT$ = { PROVINCE = 8063 EVENT = 0023 DOOM = no } # The Arsenal
+	$EFFECT$ = { PROVINCE = 8064 EVENT = 0024 DOOM = no } # The Purple Harbor
+	$EFFECT$ = { PROVINCE = 8065 EVENT = 0025 DOOM = no } # Court of Smiles
+	$EFFECT$ = { PROVINCE = 8066 EVENT = 0026 DOOM = yes } # Isle of the Gods
+}
+
+zz_valyria_register_magic_site = {
+	province:$PROVINCE$ ?= {
+		add_to_global_variable_map = {
+			name = zz_valyria_magic_sites
+			key = this
+			value = flag:zz_valyria_magic_$EVENT$
+		}
+		if = {
+			limit = { always = $DOOM$ }
+			add_to_global_variable_map = {
+				name = zz_valyria_doom_contract_sites
+				key = this
+				value = yes
+			}
+		}
+	}
+}
+
+# Rebuilt at game start and every year (zz_buld_global_list_effect), so list edits reach existing saves
+zz_valyria_build_magic_sites_effect = {
+	if = {
+		limit = { has_global_variable_map = zz_valyria_magic_sites }
+		clear_global_variable_map = zz_valyria_magic_sites
+	}
+	if = {
+		limit = { has_global_variable_map = zz_valyria_doom_contract_sites }
+		clear_global_variable_map = zz_valyria_doom_contract_sites
+	}
+	zz_valyria_magic_site_list = { EFFECT = zz_valyria_register_magic_site }
+}
+
+# New games get their points of interest from the map built in on_game_start. Saves started before that have none, so add them here
+zz_valyria_add_missing_magic_site_pois_effect = {
+	every_province = {
+		limit = {
+			zz_valyria_magic_sites = yes
+			NOT = { has_travel_point_of_interest = poi_valyria_magic }
+		}
+		add_travel_point_of_interest = poi_valyria_magic
+	}
+}
+
+zz_valyria_build_magic_sites_if_missing_effect = {
+	if = {
+		limit = { NOT = { has_global_variable_map = zz_valyria_magic_sites } }
+		zz_valyria_build_magic_sites_effect = yes
+	}
+}
+
+# Older saves marked visited sites with one character flag per province. Scope: character
+zz_valyria_migrate_magic_site_flag = {
+	# The site list passes every argument and unused arguments fail to compile, so EVENT and DOOM are read here
+	set_local_variable = { name = zz_migrated_site_event value = flag:zz_valyria_magic_$EVENT$ }
+	save_temporary_scope_value_as = { name = zz_migrated_site_doom value = $DOOM$ }
+	if = {
+		limit = { has_character_flag = zz_valyria_magic_scroll_$PROVINCE$ }
+		province:$PROVINCE$ ?= {
+			save_temporary_scope_as = zz_migrated_site
+		}
+		if = {
+			limit = { exists = scope:zz_migrated_site }
+			add_to_variable_list = {
+				name = zz_valyria_visited_magic_sites
+				target = scope:zz_migrated_site
+			}
+		}
+		remove_character_flag = zz_valyria_magic_scroll_$PROVINCE$
+	}
+}
+
+zz_valyria_migrate_magic_site_flags_effect = {
+	zz_valyria_magic_site_list = { EFFECT = zz_valyria_migrate_magic_site_flag }
+}
+
+# Offers a contract at a random site from a site map. Scope: character
+# MAP = zz_valyria_magic_sites or zz_valyria_doom_contract_sites
+# UNVISITED = yes skips sites this character has already been rewarded at
+zz_valyria_spawn_magic_site_contract_effect = {
+	zz_valyria_build_magic_sites_if_missing_effect = yes
+	zz_valyria_migrate_magic_site_flags_effect = yes
+	save_temporary_scope_as = zz_site_seeker
+	clear_saved_scope = zz_magic_site
+	random_key_in_global_variable_map = {
+		variable = $MAP$
+		limit = {
+			trigger_if = {
+				limit = { always = $UNVISITED$ }
+				NOT = {
+					scope:zz_site_seeker = {
+						is_target_in_variable_list = {
+							name = zz_valyria_visited_magic_sites
+							target = prev
+						}
+					}
+				}
+			}
+		}
+		save_scope_as = zz_magic_site
+	}
+	if = {
+		limit = { exists = scope:zz_magic_site }
+		create_task_contract = {
+			task_contract_type = $TYPE$
+			task_contract_tier = $TIER$
+			location = scope:zz_magic_site
+			save_scope_as = contract
+		}
+	}
+}
+
+# Contract reward for visiting a site. Scope: task contract
+zz_valyria_magic_site_reward_effect = {
+	zz_valyria_build_magic_sites_if_missing_effect = yes
+	if = {
+		limit = {
+			has_global_variable_map = zz_valyria_magic_sites
+			is_key_in_global_variable_map = {
+				name = zz_valyria_magic_sites
+				target = task_contract_location
+			}
+		}
+		set_local_variable = {
+			name = zz_magic_site_event
+			value = "global_variable_map(zz_valyria_magic_sites|task_contract_location)"
+		}
+		task_contract_location = { save_scope_as = zz_magic_site }
+		task_contract_taker = {
+			add_to_variable_list = {
+				name = zz_valyria_visited_magic_sites
+				target = scope:zz_magic_site
+			}
+			switch = {
+				trigger = local_var:zz_magic_site_event
+				flag:zz_valyria_magic_0010 = { trigger_event = zz_valyria_magic.0010 }
+				flag:zz_valyria_magic_0011 = { trigger_event = zz_valyria_magic.0011 }
+				flag:zz_valyria_magic_0012 = { trigger_event = zz_valyria_magic.0012 }
+				flag:zz_valyria_magic_0013 = { trigger_event = zz_valyria_magic.0013 }
+				flag:zz_valyria_magic_0014 = { trigger_event = zz_valyria_magic.0014 }
+				flag:zz_valyria_magic_0015 = { trigger_event = zz_valyria_magic.0015 }
+				flag:zz_valyria_magic_0016 = { trigger_event = zz_valyria_magic.0016 }
+				flag:zz_valyria_magic_0017 = { trigger_event = zz_valyria_magic.0017 }
+				flag:zz_valyria_magic_0018 = { trigger_event = zz_valyria_magic.0018 }
+				flag:zz_valyria_magic_0019 = { trigger_event = zz_valyria_magic.0019 }
+				flag:zz_valyria_magic_0020 = { trigger_event = zz_valyria_magic.0020 }
+				flag:zz_valyria_magic_0021 = { trigger_event = zz_valyria_magic.0021 }
+				flag:zz_valyria_magic_0022 = { trigger_event = zz_valyria_magic.0022 }
+				flag:zz_valyria_magic_0023 = { trigger_event = zz_valyria_magic.0023 }
+				flag:zz_valyria_magic_0024 = { trigger_event = zz_valyria_magic.0024 }
+				flag:zz_valyria_magic_0025 = { trigger_event = zz_valyria_magic.0025 }
+				flag:zz_valyria_magic_0026 = { trigger_event = zz_valyria_magic.0026 }
+			}
+		}
+	}
+	else = {
+		task_contract_taker = {
+			send_interface_toast = {
+				title = poi_magic.visit
+				left_icon = task_contract_taker
+				custom_tooltip = poi_valyria_magic.effect
+				if = {
+					limit = {
+						NOT = {
+							has_trait = zz_magister
+						}
+					}
+					trigger_event = zz_valyria_magic.9000
+				}
+				else = {
+					random = {
+						chance = 75
+						trigger_event = zz_valyria_magic.9000
+					}
+				}
+			}
+		}
+	}
+}

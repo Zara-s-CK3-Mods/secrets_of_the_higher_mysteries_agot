@@ -1,0 +1,26 @@
+﻿# Numbered selection slots - see scripted_effects/zz_valyria_selection_slots.txt
+
+# Slot SLOT holds scope:zz_valyria_selected_character. Scope: selecting character
+zz_valyria_character_slot_holds_trigger = {
+	save_temporary_scope_value_as = { name = zz_slot value = $SLOT$ }
+	"variable_map(zz_valyria_selected_characters|scope:zz_slot)" ?= scope:zz_valyria_selected_character
+}
+
+# scope:zz_valyria_selected_character is not already chosen in a different slot. Scope: selecting character
+zz_valyria_character_free_for_slot_trigger = {
+	OR = {
+		NOT = {
+			is_value_in_variable_map = {
+				name = zz_valyria_selected_characters
+				target = scope:zz_valyria_selected_character
+			}
+		}
+		zz_valyria_character_slot_holds_trigger = { SLOT = $SLOT$ }
+	}
+}
+
+# Slot SLOT holds scope:selected_regiment. Scope: selecting character
+zz_valyria_regiment_slot_holds_trigger = {
+	save_temporary_scope_value_as = { name = zz_slot value = $SLOT$ }
+	"variable_map(zz_valyria_selected_regiments|scope:zz_slot)" ?= scope:selected_regiment
+}

@@ -106,3 +106,71 @@ zz_valyria_archive_set_scroll_maker_effect = {
 		}
 	}
 }
+
+# Applies the character chosen in the archive picker (scope:secondary_recipient) to the list named by var:zz_archive_selection_mode
+# Used by zz_valyria_archive_select_character_interaction on_accept and by the picker row click (scripted GUI zz_valyria_archive_pick_character)
+zz_valyria_archive_apply_selection_effect = {
+	scope:actor = {
+		save_scope_as = zz_magic_user
+		switch = {
+		trigger = var:zz_archive_selection_mode
+		flag:archive_mage = {
+			scope:secondary_recipient = { save_scope_as = zz_magic_caster }
+			zz_valyria_archive_set_mage_effect = yes
+		}
+		flag:apprentice_master = {
+			scope:secondary_recipient = { save_scope_as = zz_magic_master }
+			zz_valyria_archive_set_apprentice_master_effect = yes
+		}
+		flag:apprentice_learner = {
+			scope:secondary_recipient = { save_scope_as = zz_valyria_magic_learner }
+			zz_valyria_archive_set_apprentice_learner_effect = yes
+		}
+		flag:mystery_master = {
+			scope:secondary_recipient = { save_scope_as = zz_magic_mystery_master }
+			zz_valyria_archive_set_mystery_master_effect = yes
+		}
+		flag:mystery_learner_all = {
+			scope:secondary_recipient = { save_scope_as = zz_valyria_mystery_magic_learner }
+			zz_valyria_archive_set_mystery_learner_effect = yes
+		}
+		flag:mystery_learner_non_mages = {
+			scope:secondary_recipient = { save_scope_as = zz_valyria_mystery_magic_learner }
+			zz_valyria_archive_set_mystery_learner_effect = yes
+		}
+		flag:mystery_learner_mages = {
+			scope:secondary_recipient = { save_scope_as = zz_valyria_mystery_magic_learner }
+			zz_valyria_archive_set_mystery_learner_effect = yes
+		}
+		flag:scroll_owner = {
+			scope:secondary_recipient = { save_scope_as = zz_item_caster }
+			zz_valyria_archive_set_scroll_owner_effect = yes
+		}
+		flag:scroll_learner_all = {
+			scope:secondary_recipient = { save_scope_as = zz_valyria_scroll_learner }
+			zz_valyria_archive_set_scroll_learner_effect = yes
+		}
+		flag:scroll_learner_non_mages = {
+			scope:secondary_recipient = { save_scope_as = zz_valyria_scroll_learner }
+			zz_valyria_archive_set_scroll_learner_effect = yes
+		}
+		flag:scroll_learner_mages = {
+			scope:secondary_recipient = { save_scope_as = zz_valyria_scroll_learner }
+			zz_valyria_archive_set_scroll_learner_effect = yes
+		}
+		flag:scroll_maker = {
+			scope:secondary_recipient = { save_scope_as = zz_scroll_maker }
+			zz_valyria_archive_set_scroll_maker_effect = yes
+		}
+		flag:crafter = {
+			scope:secondary_recipient = { save_scope_as = zz_item_crafter }
+			zz_valyria_archive_set_crafter_effect = yes
+		}
+		flag:spell_character = {
+			scope:secondary_recipient = { save_scope_as = zz_valyria_selected_character }
+			zz_valyria_select_character_effect = yes
+		}
+		}
+		remove_variable = zz_archive_selection_mode
+	}
+}

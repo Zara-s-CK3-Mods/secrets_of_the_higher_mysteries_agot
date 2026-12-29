@@ -2456,6 +2456,7 @@ zz_valyria_magic_dream_magic_051_effect = {
 						name = zz_miscast_count
 						subtract = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value_01
 					}
+					zz_valyria_fatigue_floor_effect = yes
 				}
 				if = {
 					limit = {

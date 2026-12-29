@@ -1807,7 +1807,7 @@ zz_valyria_create_magic_ring_effect = {
 				scope:ring_modifier ?= flag:drops_of_power
 			}
 			zz_craft_item_apply_item_effect = {
-				MODIFIER = item_modifier_01
+				MODIFIER = item_modifier_01_crafted
 			}
 		}
 		if = { 
@@ -2017,13 +2017,13 @@ zz_craft_item_apply_item_effect = {
 						}
 						change_variable = {
 							name = item_mana_gain
-							add = 0.25
+							add = 1
 						}
 					}
 					else = {
 						set_variable = {
 							name = item_mana_gain
-							value = 0.25
+							value = 1
 						}
 					}
 				}
@@ -2039,13 +2039,36 @@ zz_craft_item_apply_item_effect = {
 						}
 						change_variable = {
 							name = item_mana_gain_mult
-							add = 0.01
+							add = 1
 						}
 					}
 					else = {
 						set_variable = {
 							name = item_mana_gain_mult
-							value = 0.01
+							value = 1
+						}
+					}
+				}
+				# The ring's own bonus: 20% a step, so 100% at 5 steps
+				else_if = { 
+					limit = { 
+						root = {
+							var:zz_item_effect = flag:item_modifier_01_crafted
+						}
+					}
+					if = {
+						limit = {
+							exists = var:item_mana_gain_mult
+						}
+						change_variable = {
+							name = item_mana_gain_mult
+							add = 20
+						}
+					}
+					else = {
+						set_variable = {
+							name = item_mana_gain_mult
+							value = 20
 						}
 					}
 				}
@@ -2285,13 +2308,13 @@ zz_craft_item_apply_modifier_effect = {
 						}
 						change_variable = {
 							name = item_mana_gain
-							add = 0.25
+							add = 1
 						}
 					}
 					else = {
 						set_variable = {
 							name = item_mana_gain
-							value = 0.25
+							value = 1
 						}
 					}
 				}
@@ -2307,13 +2330,13 @@ zz_craft_item_apply_modifier_effect = {
 						}
 						change_variable = {
 							name = item_mana_gain_mult
-							add = 1
+							add = 20
 						}
 					}
 					else = {
 						set_variable = {
 							name = item_mana_gain_mult
-							value = 1
+							value = 20
 						}
 					}
 				}
@@ -2339,7 +2362,18 @@ zz_craft_item_apply_modifier_effect = {
 						}
 					}
 				}
-				add_artifact_modifier = $MODIFIER$
+				# Crafted multiplier: 20% a step, 100% at most (the enchantment spell keeps item_modifier_01, 1% a step)
+				if = {
+					limit = {
+						root = {
+							var:$VAR$ = flag:item_modifier_01
+						}
+					}
+					add_artifact_modifier = item_modifier_01_crafted
+				}
+				else = {
+					add_artifact_modifier = $MODIFIER$
+				}
 			}
 		}
 	}

@@ -1,0 +1,41 @@
+﻿# Known spells map
+#
+# Each known spell is a character memory (the spellbook entry). Mages also keep a variable map
+#   zz_valyria_known_spells  flag:<spell memory type> -> that memory
+# so "does X know spell Y" is a key lookup instead of a scan of every memory.
+#
+# Saves from before the map existed: the map is built in full from the character's memories the first time
+# they learn a spell, so a character who has the map always has a complete one. Until then the
+# zz_valyria_knows_spell triggers fall back to scanning memories.
+
+# Scope: character
+zz_valyria_build_known_spells_effect = {
+	save_temporary_scope_as = zz_known_spells_owner
+	every_memory = {
+		limit = { has_variable = spell_name }
+		save_temporary_scope_as = zz_known_spell_memory
+		scope:zz_known_spells_owner = {
+			add_to_variable_map = {
+				name = zz_valyria_known_spells
+				key = scope:zz_known_spell_memory.var:spell_name
+				value = scope:zz_known_spell_memory
+			}
+		}
+	}
+}
+
+# Called when a spell memory is created. Scope: character. MEMORY = the new memory, SPELL = its memory type
+zz_valyria_register_known_spell = {
+	if = {
+		limit = { NOT = { has_variable_map = zz_valyria_known_spells } }
+		zz_valyria_build_known_spells_effect = yes # also picks up MEMORY
+	}
+	else_if = {
+		limit = { exists = $MEMORY$ }
+		add_to_variable_map = {
+			name = zz_valyria_known_spells
+			key = flag:$SPELL$
+			value = $MEMORY$
+		}
+	}
+}

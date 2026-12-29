@@ -3,7 +3,7 @@
 }
 
 zz_modifier_dop_mult_cost= {
-	value = 1000
+	value = 5000
 }
 
 zz_modifier_magic_xp_mult_cost= {
@@ -34,7 +34,7 @@ zz_modifier_water_magic_xp_mult_cost= {
 	value = 150
 }
 zz_modifier_passive_dop_xp_mult_cost= {
-	value = 5000
+	value = 25000
 }
 zz_modifier_learning_add_cost= {
 	value = 500

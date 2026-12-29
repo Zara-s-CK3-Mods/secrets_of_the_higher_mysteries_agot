@@ -890,9 +890,14 @@ zz_valyria_magic_dream_magic_077_story = { # Soothsaying (Betrayal)
 								random_faction_member = { save_scope_as = zz_betrayal_member }
 							}
 							scope:zz_betrayal_member ?= {
-								leave_faction_with_cooldown_effect = {
-									FACTION = scope:zz_betrayal_faction
-									YEARS = scope:story.var:mystery_potency
+								# Inlined: leave_faction_with_cooldown_effect's custom_description value can't take a scope value
+								leave_faction = scope:zz_betrayal_faction
+								if = {
+									limit = { is_landless_adventurer = no }
+									add_character_flag = {
+										flag = joining_faction_block
+										years = zz_valyria_betrayal_faction_block_years_value
+									}
 								}
 							}
 						}

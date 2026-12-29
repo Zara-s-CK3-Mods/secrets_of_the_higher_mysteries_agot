@@ -420,9 +420,7 @@ zz_valyria_magic_learning_type_apprentice_learn = {
 					save_temporary_scope_as = current_spell
 					NOT = {
 						scope:zz_valyria_magic_learner = {
-							any_memory = {
-								var:spell_name ?= scope:current_spell.var:spell_name
-							}
+							zz_valyria_knows_spell_flag_trigger = { FLAG = scope:current_spell.var:spell_name }
 						}
 					}
 				}
@@ -495,9 +493,7 @@ zz_valyria_magic_learning_type_mystery_mystery = {
 		exists = var:zz_valyria_mystery_magic_learner
 		var:zz_valyria_mystery_magic_learner = { 
 			NOT = {
-				any_memory = {
-					var:spell_name ?= scope:zz_valyria_teach_mystery.var:spell_name
-				}	
+				zz_valyria_knows_spell_flag_trigger = { FLAG = scope:zz_valyria_teach_mystery.var:spell_name }	
 			}
 		}
 	}
@@ -532,9 +528,7 @@ zz_valyria_magic_learning_type_mystery_teach = {
 			text = zz_valyria_learner_already_knows_mystery_tt
 			var:zz_valyria_mystery_magic_learner ?= {
 				NOT = {
-					any_memory = {
-						var:spell_name ?= root.var:zz_valyria_teach_mystery.var:spell_name
-					}
+					zz_valyria_knows_spell_flag_trigger = { FLAG = root.var:zz_valyria_teach_mystery.var:spell_name }
 				}
 			}
 		}
@@ -671,9 +665,7 @@ zz_valyria_magic_scroll_learning_seroll = {
 			text = zz_valyria_learner_already_knows_mystery_tt
 			var:zz_valyria_scroll_learner ?= {
 				NOT = {
-					any_memory = {
-						var:spell_name ?= scope:zz_valyria_scroll.var:spell_name
-					}
+					zz_valyria_knows_spell_flag_trigger = { FLAG = scope:zz_valyria_scroll.var:spell_name }
 				}
 			}
 		}
@@ -1202,5 +1194,21 @@ zz_valyria_archive_open_selection = {
 			actor = root
 			recipient = root
 		}
+	}
+}
+
+# Clicking a character in the archive picker (gui/interaction_confirmation.gui, SOTHM edit) chooses them at once, replacing Send
+zz_valyria_archive_pick_character = {
+	scope = character
+	saved_scopes = {
+		zz_picked_character
+	}
+	is_valid = {
+		exists = var:zz_archive_selection_mode
+	}
+	effect = {
+		save_scope_as = actor # zz_valyria_archive_apply_selection_effect works from scope:actor, as in the interaction
+		scope:zz_picked_character = { save_scope_as = secondary_recipient }
+		zz_valyria_archive_apply_selection_effect = yes
 	}
 }

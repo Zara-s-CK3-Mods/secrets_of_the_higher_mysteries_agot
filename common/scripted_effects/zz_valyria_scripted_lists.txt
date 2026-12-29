@@ -131,7 +131,11 @@ zz_valyria_dragon_egg_list = {
 
 zz_valyria_immortality_ritual_list_num = {
 	clear_variable_list ?= zz_valyria_possible_characters_$NUM$
-	remove_variable = zz_valyria_selected_character_$NUM$
+	save_temporary_scope_value_as = { name = zz_slot value = $NUM$ }
+	if = {
+		limit = { has_variable_map = zz_valyria_selected_characters }
+		remove_from_variable_map = { name = zz_valyria_selected_characters key = scope:zz_slot }
+	}
 	every_prisoner = {
 		limit = {
 			zz_magic_blood = yes
@@ -143,38 +147,12 @@ zz_valyria_immortality_ritual_list_num = {
 			}
 		}
 	}
-	if = {
-		limit = {
-			NOT = {
-				has_variable = zz_valyria_selected_character_$NUM$
-			}
-		}
-		ordered_in_list = {
-			limit = {
-				zz_valyria_selected_character_check = yes
-			}
-			position = 0
-			variable = zz_valyria_possible_characters_$NUM$
-			ROOT = {
-				set_variable = {
-					name = zz_valyria_selected_character_$NUM$
-					value = prev
-				}
-			}
-		}
-	}
+	zz_valyria_fill_character_slot = { SLOT = $NUM$ LIST = zz_valyria_possible_characters_$NUM$ }
 }
 
 zz_valyria_immortality_ritual_list_count = {
 	clear_variable_list ?= zz_valyria_possible_characters_count
-	remove_variable = zz_valyria_selected_character_01
-	remove_variable = zz_valyria_selected_character_02
-	remove_variable = zz_valyria_selected_character_03
-	remove_variable = zz_valyria_selected_character_04
-	remove_variable = zz_valyria_selected_character_05
-	remove_variable = zz_valyria_selected_character_06
-	remove_variable = zz_valyria_selected_character_06
-	remove_variable = zz_valyria_selected_character_07
+	zz_valyria_clear_character_slots_effect = yes
 	every_prisoner = {
 		limit = {
 			zz_magic_blood = yes
@@ -186,144 +164,18 @@ zz_valyria_immortality_ritual_list_count = {
 			}
 		}
 	}
-
-	if = {
-		limit = {
-			NOT = {
-				has_variable = zz_valyria_selected_character_01
-			}
-		}
-		ordered_in_list = {
-			limit = {
-				zz_valyria_selected_character_check = yes
-			}
-			variable = zz_valyria_possible_characters_count
-			ROOT = {
-				set_variable = {
-					name = zz_valyria_selected_character_01
-					value = prev
-				}
-			}
-		}
-	}
-	if = {
-		limit = {
-			NOT = {
-				has_variable = zz_valyria_selected_character_02
-			}
-		}
-		ordered_in_list = {
-			limit = {
-				zz_valyria_selected_character_check = yes
-			}
-			variable = zz_valyria_possible_characters_count
-			ROOT = {
-				set_variable = {
-					name = zz_valyria_selected_character_02
-					value = prev
-				}
-			}
-		}
-	}
-	if = {
-		limit = {
-			NOT = {
-				has_variable = zz_valyria_selected_character_03
-			}
-		}
-		ordered_in_list = {
-			limit = {
-				zz_valyria_selected_character_check = yes
-			}
-			variable = zz_valyria_possible_characters_count
-			ROOT = {
-				set_variable = {
-					name = zz_valyria_selected_character_03
-					value = prev
-				}
-			}
-		}
-	}
-	if = {
-		limit = {
-			NOT = {
-				has_variable = zz_valyria_selected_character_04
-			}
-		}
-		ordered_in_list = {
-			limit = {
-				zz_valyria_selected_character_check = yes
-			}
-			variable = zz_valyria_possible_characters_count
-			ROOT = {
-				set_variable = {
-					name = zz_valyria_selected_character_04
-					value = prev
-				}
-			}
-		}
-	}
-	if = {
-		limit = {
-			NOT = {
-				has_variable = zz_valyria_selected_character_05
-			}
-		}
-		ordered_in_list = {
-			limit = {
-				zz_valyria_selected_character_check = yes
-			}
-			variable = zz_valyria_possible_characters_count
-			ROOT = {
-				set_variable = {
-					name = zz_valyria_selected_character_05
-					value = prev
-				}
-			}
-		}
-	}
-	if = {
-		limit = {
-			NOT = {
-				has_variable = zz_valyria_selected_character_06
-			}
-		}
-		ordered_in_list = {
-			limit = {
-				zz_valyria_selected_character_check = yes
-			}
-			variable = zz_valyria_possible_characters_count
-			ROOT = {
-				set_variable = {
-					name = zz_valyria_selected_character_06
-					value = prev
-				}
-			}
-		}
-	}
-	if = {
-		limit = {
-			NOT = {
-				has_variable = zz_valyria_selected_character_07
-			}
-		}
-		ordered_in_list = {
-			limit = {
-				zz_valyria_selected_character_check = yes
-			}
-			variable = zz_valyria_possible_characters_count
-			ROOT = {
-				set_variable = {
-					name = zz_valyria_selected_character_07
-					value = prev
-				}
-			}
-		}
-	}
+	zz_valyria_fill_character_slot = { SLOT = 1 LIST = zz_valyria_possible_characters_count }
+	zz_valyria_fill_character_slot = { SLOT = 2 LIST = zz_valyria_possible_characters_count }
+	zz_valyria_fill_character_slot = { SLOT = 3 LIST = zz_valyria_possible_characters_count }
+	zz_valyria_fill_character_slot = { SLOT = 4 LIST = zz_valyria_possible_characters_count }
+	zz_valyria_fill_character_slot = { SLOT = 5 LIST = zz_valyria_possible_characters_count }
+	zz_valyria_fill_character_slot = { SLOT = 6 LIST = zz_valyria_possible_characters_count }
+	zz_valyria_fill_character_slot = { SLOT = 7 LIST = zz_valyria_possible_characters_count }
 }
 
 zz_valyria_blood_sacrifice_list = {
 	clear_variable_list ?= zz_valyria_possible_characters
+	remove_variable = zz_valyria_search_all_characters
 	remove_variable = zz_valyria_selected_character
 	every_prisoner = {
 		root = {
@@ -338,6 +190,7 @@ zz_valyria_blood_sacrifice_list = {
 
 zz_valyria_courter_or_guest_list = {
 	clear_variable_list ?= zz_valyria_possible_characters
+	remove_variable = zz_valyria_search_all_characters
 	remove_variable = zz_valyria_selected_character
 	
 	every_courtier_or_guest = {
@@ -353,6 +206,7 @@ zz_valyria_courter_or_guest_list = {
 
 zz_valyria_family_member_even_if_dead_list = {
 	clear_variable_list ?= zz_valyria_possible_characters
+	remove_variable = zz_valyria_search_all_characters
 	remove_variable = zz_valyria_selected_character
 	scope:recipient = {
 		root = {
@@ -406,11 +260,22 @@ zz_valyria_family_member_even_if_dead_list = {
 			even_if_dead = yes
 			zz_even_if_dead_add_to_list = yes
 		}
+		every_ancestor = {
+			even_if_dead = yes
+			zz_even_if_dead_add_to_list = yes
+		}
+		house ?= {
+			every_house_member = {
+				even_if_dead = yes
+				zz_even_if_dead_add_to_list = yes
+			}
+		}
 	}
 }
 
 zz_valyria_every_secret_knower_list = {
 	clear_variable_list ?= zz_valyria_possible_characters
+	remove_variable = zz_valyria_search_all_characters
 	remove_variable = zz_valyria_selected_character
 	scope:secret = {
 		every_secret_knower = {
@@ -427,6 +292,7 @@ zz_valyria_every_secret_knower_list = {
 
 zz_valyria_courter_or_guest_mage_list = {
 	clear_variable_list ?= zz_valyria_possible_characters
+	remove_variable = zz_valyria_search_all_characters
 	remove_variable = zz_valyria_selected_character
 	every_courtier_or_guest = {
 		limit = {
@@ -641,6 +507,7 @@ zz_valyria_dream_magic_secrets_target_list = {
 
 zz_valyria_dream_magic_scheme_agent_list = {
 	clear_variable_list ?= zz_valyria_possible_characters
+	remove_variable = zz_valyria_search_all_characters
 	remove_variable = zz_valyria_selected_character
 	scope:scheme = {
 		scheme_owner = {
@@ -666,6 +533,7 @@ zz_valyria_dream_magic_scheme_agent_list = {
 
 zz_valyria_dream_magic_scheme_unexposed_agent_list = {
 	clear_variable_list ?= zz_valyria_possible_characters
+	remove_variable = zz_valyria_search_all_characters
 	remove_variable = zz_valyria_selected_character
 	scope:scheme = {
 		scheme_owner = {
@@ -696,6 +564,7 @@ zz_valyria_dream_magic_scheme_unexposed_agent_list = {
 
 zz_valyria_dream_magic_secret_knower_list = {
 	clear_variable_list ?= zz_valyria_possible_characters
+	remove_variable = zz_valyria_search_all_characters
 	remove_variable = zz_valyria_selected_character
 	scope:secret = {
 		every_secret_knower = {
@@ -858,7 +727,11 @@ zz_valyria_alchemy_magic_clone_sex_list_magic_list = {
 }
 zz_valyria_fire_magic_regiment_num_list = {
 	clear_variable_list = possible_regiments_$NUM$
-	remove_variable = selected_regiment_$NUM$
+	save_temporary_scope_value_as = { name = zz_slot value = $NUM$ }
+	if = {
+		limit = { has_variable_map = zz_valyria_selected_regiments }
+		remove_from_variable_map = { name = zz_valyria_selected_regiments key = scope:zz_slot }
+	}
 	scope:recipient = {
 		every_maa_regiment = {
 			limit = {
@@ -869,7 +742,12 @@ zz_valyria_fire_magic_regiment_num_list = {
 					name = possible_regiments_$NUM$
 					target = prev
 				}
-				zz_valyria_selection_variable = { VAR = selected_regiment_$NUM$ }
+				if = {
+					limit = {
+						NAND = { has_variable_map = zz_valyria_selected_regiments is_key_in_variable_map = { name = zz_valyria_selected_regiments target = scope:zz_slot } }
+					}
+					add_to_variable_map = { name = zz_valyria_selected_regiments key = scope:zz_slot value = prev }
+				}
 			}
 		}
 	}
@@ -1377,10 +1255,11 @@ zz_valyria_dream_magic_has_relation_list = {
 
 zz_valyria_character_relation = {
 	clear_variable_list ?= zz_valyria_possible_characters
+	remove_variable = zz_valyria_search_all_characters
 	remove_variable = zz_valyria_selected_character
 	if = {
-		limit = { exists = root.var:selected_relation }
-		root.var:selected_relation = {
+		limit = { exists = root.var:selected_flag }
+		root.var:selected_flag = {
 			save_scope_as = relation
 		}
 		switch = {
@@ -1509,6 +1388,7 @@ zz_valyria_character_relation = {
 
 zz_valyria_not_recipient_every_spouse_family_courter_or_guest_list_top_liege_liege_ruler = {
 	clear_variable_list ?= zz_valyria_possible_characters
+	remove_variable = zz_valyria_search_all_characters
 	remove_variable = zz_valyria_selected_character
 	scope:recipient = {
 		every_in_list = {
@@ -1614,8 +1494,24 @@ zz_valyria_not_recipient_every_spouse_family_courter_or_guest_list_top_liege_lie
 	zz_ordered_in_list = { VAR = character }
 }
 
+# Target list for the relationship, loyalty and opinion spells (Dream 060, 062, 064, 065)
+# The grid keeps the family, court, liege and ruler list; the popup's Search button offers every living character except
+# the recipient. var:zz_valyria_search_all_characters (the recipient) tells the archive picker's spell_character mode to do
+# that (zz_valyria_archive_select_character_interaction). Every list builder clears it, so other spells' Search keeps their list
+zz_valyria_opinion_spell_target_list = {
+	zz_valyria_not_recipient_every_spouse_family_courter_or_guest_list_top_liege_liege_ruler = yes
+	if = {
+		limit = { is_ai = no }
+		set_variable = {
+			name = zz_valyria_search_all_characters
+			value = scope:recipient
+		}
+	}
+}
+
 zz_valyria_every_hooked_character = {
 	clear_variable_list ?= zz_valyria_possible_characters
+	remove_variable = zz_valyria_search_all_characters
 	remove_variable = zz_valyria_selected_character
 	scope:recipient = {
 		every_hooked_character = {
@@ -1632,6 +1528,7 @@ zz_valyria_every_hooked_character = {
 
 zz_valyria_stored_dna_list = {
 	clear_variable_list ?= zz_valyria_possible_characters
+	remove_variable = zz_valyria_search_all_characters
 	add_to_variable_list = {
 		name = zz_valyria_possible_characters
 		target = THIS

@@ -200,6 +200,7 @@
   item_modifier_none:0 "None"
   item_modifier_none_desc:0 "No addiitonal modifier selected"
   item_modifier_01:0 "Drops of Power Multiplier"
+  item_modifier_01_crafted:0 "$item_modifier_01$"
   item_modifier_01_desc:0 "$BULLET_WITH_TAB$Additional Crafting Cost: [EmptyScope.ScriptValue('zz_modifier_dop_mult_cost')|V0] \n"
   item_modifier_02:0 "Magic XP Multiplier"
   item_modifier_02_desc:0 "$BULLET_WITH_TAB$Additional Crafting Cost: [EmptyScope.ScriptValue('zz_modifier_magic_xp_mult_cost')|V0] \n"

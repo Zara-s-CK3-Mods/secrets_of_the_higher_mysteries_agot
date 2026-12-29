@@ -101,11 +101,19 @@ zz_valyria_magic_event_cast = {
 
 
 		scope:secondary_recipient = {
-			random_memory = {
-				limit = {
-					var:spell_name ?= flag:zz_valyria_magic_$SPELLSCHOOL$_$SPELL$
+			if = {
+				limit = { has_variable_map = zz_valyria_known_spells }
+				"variable_map(zz_valyria_known_spells|flag:zz_valyria_magic_$SPELLSCHOOL$_$SPELL$)" ?= {
+					save_scope_as = zz_valyria_mystery
 				}
-				save_scope_as = zz_valyria_mystery
+			}
+			else = {
+				random_memory = {
+					limit = {
+						var:spell_name ?= flag:zz_valyria_magic_$SPELLSCHOOL$_$SPELL$
+					}
+					save_scope_as = zz_valyria_mystery
+				}
 			}
 		}
 		zz_valyria_magic_cast_effect = {

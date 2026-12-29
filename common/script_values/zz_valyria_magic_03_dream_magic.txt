@@ -2674,3 +2674,9 @@ zz_valyria_magic_dream_magic_104_value = {
 		}
 	}
 }
+
+# Soothsaying (Betrayal): years a warned member stays out of factions, the story's potency
+zz_valyria_betrayal_faction_block_years_value = {
+	value = scope:story.var:mystery_potency
+	min = 1
+}

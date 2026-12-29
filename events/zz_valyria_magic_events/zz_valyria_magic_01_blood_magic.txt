@@ -1128,43 +1128,19 @@ zz_valyria_magic_blood_magic.022 = {
 	option = {
 		name = zz_valyria_magic_blood_magic.022.opt.a
 		trigger = {
-			exists = var:zz_valyria_selected_character_01
-			exists = var:zz_valyria_selected_character_02
-			exists = var:zz_valyria_selected_character_03
-			exists = var:zz_valyria_selected_character_04
-			exists = var:zz_valyria_selected_character_05
-			exists = var:zz_valyria_selected_character_06
-			exists = var:zz_valyria_selected_character_07
+			variable_map_size = {
+				name = zz_valyria_selected_characters
+				value >= 7
+			}
 		}
 		hidden_effect = {
-			var:zz_valyria_selected_character_01 = {
-				save_scope_as = target_char_01
-				add_to_temporary_list = immorality_ritual_victim_list
-			}
-			var:zz_valyria_selected_character_02 = {
-				save_scope_as = target_char_02
-				add_to_temporary_list = immorality_ritual_victim_list
-			}
-			var:zz_valyria_selected_character_03 = {
-				save_scope_as = target_char_03
-				add_to_temporary_list = immorality_ritual_victim_list
-			}
-			var:zz_valyria_selected_character_04 = {
-				save_scope_as = target_char_04
-				add_to_temporary_list = immorality_ritual_victim_list
-			}
-			var:zz_valyria_selected_character_05 = {
-				save_scope_as = target_char_05
-				add_to_temporary_list = immorality_ritual_victim_list
-			}
-			var:zz_valyria_selected_character_06 = {
-				save_scope_as = target_char_06
-				add_to_temporary_list = immorality_ritual_victim_list
-			}
-			var:zz_valyria_selected_character_07 = {
-				save_scope_as = target_char_07
-				add_to_temporary_list = immorality_ritual_victim_list
-			}
+			zz_valyria_save_slot_character = { SLOT = 1 SCOPE = target_char_01 LIST = immorality_ritual_victim_list }
+			zz_valyria_save_slot_character = { SLOT = 2 SCOPE = target_char_02 LIST = immorality_ritual_victim_list }
+			zz_valyria_save_slot_character = { SLOT = 3 SCOPE = target_char_03 LIST = immorality_ritual_victim_list }
+			zz_valyria_save_slot_character = { SLOT = 4 SCOPE = target_char_04 LIST = immorality_ritual_victim_list }
+			zz_valyria_save_slot_character = { SLOT = 5 SCOPE = target_char_05 LIST = immorality_ritual_victim_list }
+			zz_valyria_save_slot_character = { SLOT = 6 SCOPE = target_char_06 LIST = immorality_ritual_victim_list }
+			zz_valyria_save_slot_character = { SLOT = 7 SCOPE = target_char_07 LIST = immorality_ritual_victim_list }
 			zz_valyria_magic_cast_deferred_effect = { 
 				SKILL = blood_magic
 				SPELL = 022

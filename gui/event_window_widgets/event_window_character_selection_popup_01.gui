@@ -9,7 +9,7 @@ widget = {
 		layoutpolicy_vertical = expanding
 		position = { 0 4 } # Pushes the box around
 		block "charactercontext" {
-			datacontext = "[GetPlayer.MakeScope.Var('zz_valyria_selected_character_01').Char]"
+			datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap( 'zz_valyria_selected_characters', MakeScopeValue( '(CFixedPoint)1' ) ).Char]"
 		}
 		button_standard = {
 			size = { 300 65 } # Size of the button frame borders; needs to fit within the widget size

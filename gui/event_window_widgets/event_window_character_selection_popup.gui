@@ -4,7 +4,7 @@
 widget = {
 	allow_outside = yes
 	name = "event_window_character_selection_popup"
-	size = { 350 100 } # Size of the insert inside the event window; needs to fit under the text box since a margin will only push the content and not the widget
+	size = { 350 135 } # Size of the insert inside the event window; needs to fit under the text box since a margin will only push the content and not the widget
 
 	vbox = {
 		allow_outside = yes
@@ -55,6 +55,15 @@ widget = {
 					max_width = 200 # Position where the text begins to resize; needs to fit within the button size, taking into account anything this text shares the button with
 				}
 			}
+		}
+		# Search everyone the spell offers (including the dead) with the game's character list; a click chooses them
+		# (zz_valyria_archive_select_character_interaction in spell_character mode, gui/interaction_confirmation.gui SOTHM edit)
+		button_standard = {
+			size = { 200 30 }
+			text = "zz_archive_search_button"
+			tooltip = "zz_archive_search_button_tt"
+			datacontext = "[GetScriptedGui('zz_valyria_archive_open_selection')]"
+			onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'zz_archive_selection_mode', MakeScopeFlag('spell_character') ).End )]"
 		}
 		expand = {}
 	}

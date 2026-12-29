@@ -1198,16 +1198,23 @@ zz_valyria_magic_water_magic.027 = {
 		remove_variable = selected_culture
 		root = {
 			culture = {
-				add_to_variable_list = {
-					name = possible_culture
-					target = prev
+				root = {
+					add_to_variable_list = {
+						name = possible_culture
+						target = prev
+					}
 				}
 			}
 		}
 		every_culture_global = {
 			limit = {
 				NOT = {
-					is_in_list = possible_culture
+					root = {
+						is_target_in_variable_list = {
+							name = possible_culture
+							target = prev
+						}
+					}
 				}
 			}
 			root = {
@@ -1448,6 +1455,7 @@ zz_valyria_magic_water_magic.031 = {
 	lower_center_portrait = scope:recipient
 	immediate = {
 		clear_variable_list ?= zz_valyria_possible_characters
+		remove_variable = zz_valyria_search_all_characters
 		remove_variable = zz_valyria_selected_character
 		scope:recipient = {
 			every_hooked_character = {

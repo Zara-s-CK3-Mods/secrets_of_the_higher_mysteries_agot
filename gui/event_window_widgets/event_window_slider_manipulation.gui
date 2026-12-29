@@ -25,7 +25,7 @@ widget = {
 				text = RULER_DESIGNER_BIRTH_YEAR
 			}
 		}
-		datacontext = "[GetPlayer.MakeScope.Var('zz_valyria_selected_character_01').Char]"
+		datacontext = "[GetPlayer.MakeScope.GetVariableFromVariableMap( 'zz_valyria_selected_characters', MakeScopeValue( '(CFixedPoint)1' ) ).Char]"
 		zz_slider = {
 			name = "scrollbar_age"
 			layoutpolicy_horizontal = expanding

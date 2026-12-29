@@ -6391,59 +6391,101 @@ health.2101 = {
 					OR = {
 						AND = {
 							scope:disease_type = flag:smallpox
-							has_character_flag = disease_immunity_smallpox
+							OR = { # SOTHM: also the immunity spell's flag
+								has_character_flag = disease_immunity_smallpox
+								has_character_flag = small_pox_immunity
+							}
 						}
 						AND = {
 							scope:disease_type = flag:measles
-							has_character_flag = disease_immunity_measles
+							OR = { # SOTHM: also the immunity spell's flag
+								has_character_flag = disease_immunity_measles
+								has_character_flag = measles_immunity
+							}
 						}
 						AND = {
 							scope:disease_type = flag:bubonic_plague
-							has_character_flag = disease_immunity_bubonic_plague
+							OR = { # SOTHM: also the immunity spell's flag
+								has_character_flag = disease_immunity_bubonic_plague
+								has_character_flag = bubonic_immunity
+							}
 						}
 						AND = {
 							scope:disease_type = flag:pneumonic
-							has_character_flag = disease_immunity_pneumonic
+							OR = { # SOTHM: also the immunity spell's flag
+								has_character_flag = disease_immunity_pneumonic
+								has_character_flag = pneumonic_immunity
+							}
 						}
 						AND = {
 							scope:disease_type = flag:ill
-							has_character_flag = disease_immunity_ill
+							OR = { # SOTHM: also the immunity spell's flag
+								has_character_flag = disease_immunity_ill
+								has_character_flag = ill_immunity
+							}
 						}
 						AND = {
 							scope:disease_type = flag:gout_ridden
-							has_character_flag = disease_immunity_gout
+							OR = { # SOTHM: also the immunity spell's flag
+								has_character_flag = disease_immunity_gout
+								has_character_flag = gout_ridden_immunity
+							}
 						}
 						AND = {
 							scope:disease_type = flag:consumption
-							has_character_flag = disease_immunity_consumption
+							OR = { # SOTHM: also the immunity spell's flag
+								has_character_flag = disease_immunity_consumption
+								has_character_flag = consumption_immunity
+							}
 						}
 						AND = {
 							scope:disease_type = flag:cancer
-							has_character_flag = disease_immunity_cancer
+							OR = { # SOTHM: also the immunity spell's flag
+								has_character_flag = disease_immunity_cancer
+								has_character_flag = cancer_immunity
+							}
 						}
 						AND = {
 							scope:disease_type = flag:typhus
-							has_character_flag = disease_immunity_typhus
+							OR = { # SOTHM: also the immunity spell's flag
+								has_character_flag = disease_immunity_typhus
+								has_character_flag = typhus_immunity
+							}
 						}
 						AND = {
 							scope:disease_type = flag:dysentery
-							has_character_flag = disease_immunity_dysentery
+							OR = { # SOTHM: also the immunity spell's flag
+								has_character_flag = disease_immunity_dysentery
+								has_character_flag = dysentery_immunity
+							}
 						}
 						AND = {
 							scope:disease_type = flag:ergotism
-							has_character_flag = disease_immunity_ergotism
+							OR = { # SOTHM: also the immunity spell's flag
+								has_character_flag = disease_immunity_ergotism
+								has_character_flag = ergotism_immunity
+							}
 						}
 						AND = {
 							scope:disease_type = flag:leper
-							has_character_flag = disease_immunity_leper
+							OR = { # SOTHM: also the immunity spell's flag
+								has_character_flag = disease_immunity_leper
+								has_character_flag = leper_immunity
+							}
 						}
 						AND = {
 							scope:disease_type = flag:lovers_pox
-							has_character_flag = disease_immunity_lovers_pox
+							OR = { # SOTHM: also the immunity spell's flag
+								has_character_flag = disease_immunity_lovers_pox
+								has_character_flag = lovers_pox_immunity
+							}
 						}
 						AND = {
 							scope:disease_type = flag:great_pox
-							has_character_flag = disease_immunity_great_pox
+							OR = { # SOTHM: also the immunity spell's flag
+								has_character_flag = disease_immunity_great_pox
+								has_character_flag = great_pox_immunity
+							}
 						}
 					}
 				}

@@ -630,6 +630,7 @@ zz_valyria_magic_shadow_magic_014_effect = {
 						name = zz_miscast_count
 						subtract = zz_valyria_magic_$SPELLSCHOOL$_$SPELL$_value_01
 					}
+					zz_valyria_fatigue_floor_effect = yes
 				}
 				if = {
 					limit = {

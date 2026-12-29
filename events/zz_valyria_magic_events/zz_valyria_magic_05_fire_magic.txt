@@ -472,7 +472,7 @@ zz_valyria_magic_fire_magic.011 = {
 			is_shown = {
 				root = {
 					any_in_list = {
-						variable = possible_regiments
+						variable = possible_regiments_01
 						count > 0
 					}
 				}
@@ -484,7 +484,7 @@ zz_valyria_magic_fire_magic.011 = {
 			is_shown = {
 				root = {
 					any_in_list = {
-						variable = possible_regiments
+						variable = possible_regiments_02
 						count > 0
 					}
 				}
@@ -496,7 +496,7 @@ zz_valyria_magic_fire_magic.011 = {
 			is_shown = {
 				root = {
 					any_in_list = {
-						variable = possible_regiments
+						variable = possible_regiments_03
 						count > 0
 					}
 				}
@@ -509,15 +509,9 @@ zz_valyria_magic_fire_magic.011 = {
 	option = {
 		name = zz_valyria_magic_fire_magic.011.opt.a
 		hidden_effect = {
-			var:selected_regiment_01 ?= { 
-				save_scope_as = target_01
-			}
-			var:selected_regiment_02 ?= { 
-				save_scope_as = target_02
-			}
-			var:selected_regiment_3 ?= { 
-				save_scope_as = target_03
-			}
+			zz_valyria_save_slot_regiment = { SLOT = 1 SCOPE = target_01 }
+			zz_valyria_save_slot_regiment = { SLOT = 2 SCOPE = target_02 }
+			zz_valyria_save_slot_regiment = { SLOT = 3 SCOPE = target_03 }
 			zz_valyria_magic_cast_deferred_effect = { 
 				SKILL = fire_magic
 				SPELL = 011
@@ -1413,6 +1407,7 @@ zz_valyria_magic_fire_magic.031 = {
 	lower_center_portrait = scope:recipient
 	immediate = {
 		clear_variable_list ?= zz_valyria_possible_characters
+		remove_variable = zz_valyria_search_all_characters
 		remove_variable = zz_valyria_selected_character
 		scope:recipient = {
 			every_ally = {

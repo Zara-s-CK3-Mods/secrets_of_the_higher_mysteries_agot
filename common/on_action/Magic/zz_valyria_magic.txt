@@ -1,4 +1,17 @@
-﻿on_game_start_after_lobby = {
+﻿# Runs before the game builds its list of travel points of interest, which needs the magic site map
+on_game_start = {
+	on_actions = {
+		zz_valyria_on_game_start
+	}
+}
+
+zz_valyria_on_game_start = {
+	effect = {
+		zz_valyria_build_magic_sites_effect = yes
+	}
+}
+
+on_game_start_after_lobby = {
 	on_actions = {
 		zz_valyria_on_game_start_after_lobby
 	}
@@ -13,6 +26,7 @@ zz_valyria_on_game_start_after_lobby = {
 			value = yes 
 		}
 		zz_buld_global_list_effect = yes
+		zz_valyria_add_missing_magic_site_pois_effect = yes
 		debug_log = sotm_load_game_log
 		set_global_variable = {
 			name = SOTHM_Ver
@@ -39,6 +53,7 @@ yearly_global_pulse = {
 zz_valyria_yearly_global = {
 	effect = {
 		zz_buld_global_list_effect = yes
+		zz_valyria_add_missing_magic_site_pois_effect = yes
 	}
 }
 
@@ -56,11 +71,23 @@ quarterly_playable_pulse = {
 
 random_yearly_everyone_pulse = {
 	on_actions = {
+		zz_valyria_fatigue_fade_on_action
 		#zz_valyria_magic_dragon_life_extension
 		#zz_valyria_magic_dragon_life_extension_lost 
 		zz_valyria_mana_gain_on_actions
 		zz_valyria_dynn_setenon_scroll_generation
 		zz_valyria_mage_contracts
+	}
+}
+
+# Magical fatigue fades with time, for every character who has any
+zz_valyria_fatigue_fade_on_action = {
+	trigger = {
+		has_variable = zz_miscast_count
+		NOT = { var:zz_miscast_count = 0 }
+	}
+	effect = {
+		zz_valyria_fatigue_fade_effect = yes
 	}
 }
 

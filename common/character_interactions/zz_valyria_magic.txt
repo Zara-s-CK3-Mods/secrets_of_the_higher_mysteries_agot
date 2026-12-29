@@ -1667,8 +1667,6 @@ zz_valyria_magic_grant_drops_of_power.interaction = {
 	}
 	auto_accept = yes
 
-	ai_frequency = 0
-
 	ai_will_do = {
 		base = 0
 

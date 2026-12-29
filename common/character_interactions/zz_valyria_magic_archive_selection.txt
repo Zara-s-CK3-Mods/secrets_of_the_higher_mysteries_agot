@@ -3,6 +3,7 @@
 # to the list being searched. The lists are the ones the archives window already built; the grids stay, this is an alternative
 # The crafting window's Select Mage button (flag:crafter) and the scroll window's Select Scribe button (flag:scroll_maker) are
 # their only pickers, in the cast window's style: there is no grid for them. Crafter mode reads mage_list and sets var:zz_item_crafter
+# Spell events open it in spell_character mode (event_window_character_selection_popup Search button): zz_valyria_possible_characters -> var:zz_valyria_selected_character
 zz_valyria_archive_select_character_interaction = {
 	category = interaction_category_uncategorized
 	common_interaction = no
@@ -72,6 +73,10 @@ zz_valyria_archive_select_character_interaction = {
 				AND = {
 					var:zz_archive_selection_mode = flag:scroll_maker
 					any_in_list = { variable = scroll_maker_list count > 0 }
+				}
+				AND = {
+					var:zz_archive_selection_mode = flag:spell_character
+					any_in_list = { variable = zz_valyria_possible_characters count > 0 }
 				}
 				}
 			}
@@ -170,6 +175,24 @@ zz_valyria_archive_select_character_interaction = {
 					add_to_list = characters
 				}
 			}
+			# Spell event single-character choice (e.g. Blood 005 replication); can include the dead
+			else_if = {
+				limit = { var:zz_archive_selection_mode = flag:spell_character }
+				# Opinion spells (zz_valyria_opinion_spell_target_list): everyone living but the recipient, not just the grid's list
+				if = {
+					limit = { exists = var:zz_valyria_search_all_characters }
+					every_living_character = {
+						limit = { NOT = { this = scope:actor.var:zz_valyria_search_all_characters } }
+						add_to_list = characters
+					}
+				}
+				else = {
+					every_in_list = {
+						variable = zz_valyria_possible_characters
+						add_to_list = characters
+					}
+				}
+			}
 		}
 	}
 
@@ -183,64 +206,6 @@ zz_valyria_archive_select_character_interaction = {
 	auto_accept = yes
 
 	on_accept = {
-		scope:actor = {
-			save_scope_as = zz_magic_user
-			switch = {
-			trigger = var:zz_archive_selection_mode
-			flag:archive_mage = {
-				scope:secondary_recipient = { save_scope_as = zz_magic_caster }
-				zz_valyria_archive_set_mage_effect = yes
-			}
-			flag:apprentice_master = {
-				scope:secondary_recipient = { save_scope_as = zz_magic_master }
-				zz_valyria_archive_set_apprentice_master_effect = yes
-			}
-			flag:apprentice_learner = {
-				scope:secondary_recipient = { save_scope_as = zz_valyria_magic_learner }
-				zz_valyria_archive_set_apprentice_learner_effect = yes
-			}
-			flag:mystery_master = {
-				scope:secondary_recipient = { save_scope_as = zz_magic_mystery_master }
-				zz_valyria_archive_set_mystery_master_effect = yes
-			}
-			flag:mystery_learner_all = {
-				scope:secondary_recipient = { save_scope_as = zz_valyria_mystery_magic_learner }
-				zz_valyria_archive_set_mystery_learner_effect = yes
-			}
-			flag:mystery_learner_non_mages = {
-				scope:secondary_recipient = { save_scope_as = zz_valyria_mystery_magic_learner }
-				zz_valyria_archive_set_mystery_learner_effect = yes
-			}
-			flag:mystery_learner_mages = {
-				scope:secondary_recipient = { save_scope_as = zz_valyria_mystery_magic_learner }
-				zz_valyria_archive_set_mystery_learner_effect = yes
-			}
-			flag:scroll_owner = {
-				scope:secondary_recipient = { save_scope_as = zz_item_caster }
-				zz_valyria_archive_set_scroll_owner_effect = yes
-			}
-			flag:scroll_learner_all = {
-				scope:secondary_recipient = { save_scope_as = zz_valyria_scroll_learner }
-				zz_valyria_archive_set_scroll_learner_effect = yes
-			}
-			flag:scroll_learner_non_mages = {
-				scope:secondary_recipient = { save_scope_as = zz_valyria_scroll_learner }
-				zz_valyria_archive_set_scroll_learner_effect = yes
-			}
-			flag:scroll_learner_mages = {
-				scope:secondary_recipient = { save_scope_as = zz_valyria_scroll_learner }
-				zz_valyria_archive_set_scroll_learner_effect = yes
-			}
-			flag:scroll_maker = {
-				scope:secondary_recipient = { save_scope_as = zz_scroll_maker }
-				zz_valyria_archive_set_scroll_maker_effect = yes
-			}
-			flag:crafter = {
-				scope:secondary_recipient = { save_scope_as = zz_item_crafter }
-				zz_valyria_archive_set_crafter_effect = yes
-			}
-			}
-			remove_variable = zz_archive_selection_mode
-		}
+		zz_valyria_archive_apply_selection_effect = yes
 	}
 }

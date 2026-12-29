@@ -2601,16 +2601,23 @@ zz_valyria_magic_dream_magic.034 = {
 		remove_variable = selected_culture
 		root = {
 			culture = {
-				add_to_variable_list = {
-					name = possible_culture
-					target = prev
+				root = {
+					add_to_variable_list = {
+						name = possible_culture
+						target = prev
+					}
 				}
 			}
 		}
 		every_culture_global = {
 			limit = {
 				NOT = {
-					is_in_list = possible_culture
+					root = {
+						is_target_in_variable_list = {
+							name = possible_culture
+							target = prev
+						}
+					}
 				}
 			}
 			root = {
@@ -2711,7 +2718,12 @@ zz_valyria_magic_dream_magic.035 = {
 			every_faith = {
 				limit = {
 					NOT = {
-						is_in_list = possible_religions
+						root = {
+							is_target_in_variable_list = {
+								name = possible_religions
+								target = prev
+							}
+						}
 					}
 				}
 				root = {
@@ -2802,7 +2814,12 @@ zz_valyria_magic_dream_magic.036 = {
 		every_culture_global = {
 			limit = {
 				NOT = {
-					is_in_list = possible_culture
+					root = {
+						is_target_in_variable_list = {
+							name = possible_culture
+							target = prev
+						}
+					}
 				}
 			}
 			root = {
@@ -2906,7 +2923,12 @@ zz_valyria_magic_dream_magic.037 = {
 			every_faith = {
 				limit = {
 					NOT = {
-						is_in_list = possible_religions
+						root = {
+							is_target_in_variable_list = {
+								name = possible_religions
+								target = prev
+							}
+						}
 					}
 				}
 				root = {
@@ -4089,7 +4111,7 @@ zz_valyria_magic_dream_magic.060 = {
 	lower_center_portrait = scope:recipient
 	immediate = {
 		zz_valyria_dream_magic_relation_list = yes 
-		zz_valyria_not_recipient_every_spouse_family_courter_or_guest_list_top_liege_liege_ruler = yes
+		zz_valyria_opinion_spell_target_list = yes
 	}
 	widgets = {
 		widget = {
@@ -4221,7 +4243,7 @@ zz_valyria_magic_dream_magic.062 = {
 	}
 	lower_center_portrait = scope:recipient
 	immediate = {
-		zz_valyria_not_recipient_every_spouse_family_courter_or_guest_list_top_liege_liege_ruler = yes
+		zz_valyria_opinion_spell_target_list = yes
 	}
 	widgets = {
 		widget = {
@@ -4337,7 +4359,7 @@ zz_valyria_magic_dream_magic.064 = {
 	}
 	lower_center_portrait = scope:recipient
 	immediate = {
-		zz_valyria_not_recipient_every_spouse_family_courter_or_guest_list_top_liege_liege_ruler = yes
+		zz_valyria_opinion_spell_target_list = yes
 	}
 	widgets = {
 		widget = {
@@ -4395,7 +4417,7 @@ zz_valyria_magic_dream_magic.065 = {
 	}
 	lower_center_portrait = scope:recipient
 	immediate = {
-		zz_valyria_not_recipient_every_spouse_family_courter_or_guest_list_top_liege_liege_ruler = yes
+		zz_valyria_opinion_spell_target_list = yes
 	}
 	widgets = {
 		widget = {

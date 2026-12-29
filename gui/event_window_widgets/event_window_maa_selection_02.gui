@@ -17,7 +17,7 @@ widget = {
 				blockoverride "scrollbox_content" {
 					zz_maa_box = {
 						blockoverride "datamodel" {
-							datamodel = "[GetPlayer.MakeScope.GetList('zz_valyria_regiment_selecting_02')]"
+							datamodel = "[GetPlayer.MakeScope.GetList('possible_regiments_02')]"
 						}
 						item = {
 							zz_maa_box_item = {

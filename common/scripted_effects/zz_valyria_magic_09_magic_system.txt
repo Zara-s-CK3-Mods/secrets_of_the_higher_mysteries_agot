@@ -344,7 +344,7 @@ zz_valyria_make_mage_list = {
 		}
 	}
 	every_in_list = {
-		variable = mages_list
+		variable = mage_list
 		if = {
 			limit = {
 				not = {
@@ -2030,12 +2030,41 @@ zz_valyria_magic_duel_stress_effect = {
 	}
 }
 
+# Fatigue (zz_miscast_count) never goes below 0
+zz_valyria_fatigue_floor_effect = {
+	if = {
+		limit = {
+			has_variable = zz_miscast_count
+			var:zz_miscast_count < 0
+		}
+		set_variable = {
+			name = zz_miscast_count
+			value = 0
+		}
+	}
+}
+
+# Fatigue fades one point at a time: run once a year per character by zz_valyria_fatigue_fade_on_action
+zz_valyria_fatigue_fade_effect = {
+	if = {
+		limit = { var:zz_miscast_count > 0 }
+		random = {
+			chance = 20
+			change_variable = {
+				name = zz_miscast_count
+				subtract = 1
+			}
+		}
+	}
+	zz_valyria_fatigue_floor_effect = yes
+}
+
 zz_miscast_critical_effect = {
 	if = { 
 		limit = { exists = var:zz_miscast_count}
 		if = { 
 			limit = { 
-				var:zz_miscast_count = zz_valyria_miscast_counter
+				var:zz_miscast_count >= zz_valyria_miscast_counter
 				
 			}
 			death = {
@@ -2072,7 +2101,6 @@ zz_miscast_critical_effect = {
 			set_variable = {
 				name = zz_miscast_count 
 				value = 1
-				months = { 1 240}
 			}
 		}
 		
@@ -2476,13 +2504,13 @@ zz_enchant_apply_modifier_effect = {
 					}
 					change_variable = {
 						name = item_mana_gain_mult
-						add = 0.01
+						add = 1
 					}
 				}
 				else = {
 					set_variable = {
 						name = item_mana_gain_mult
-						value = 0.01
+						value = 1
 					}
 				}
 			}
@@ -2740,7 +2768,7 @@ zz_valyria_magic_cast_ui_effect = {
 			modifier = {
 				scope:secondary_recipient = { 
 					has_variable = zz_miscast_protection_count
-					var:zz_miscast_protection_count < 1 
+					var:zz_miscast_protection_count >= 1
 				}
 				add = -1000
 			}
@@ -2751,7 +2779,7 @@ zz_valyria_magic_cast_ui_effect = {
 		if = {
 			limit = {
 				has_variable = zz_miscast_protection_count
-				var:zz_miscast_protection_count < 1 
+				var:zz_miscast_protection_count >= 1
 			}
 			change_variable = {
 				name = zz_miscast_protection_count
@@ -3329,6 +3357,7 @@ zz_add_spell = {
 				zz_valyria_set_spell_values = {MP = zz_valyria_magic_$SPELLSCHOOL$_magic_$NUMBER$_cost SPELLSCHOOL = $SPELLSCHOOL$ NUMBER = $NUMBER$ }
 				save_scope_as = zz_spell
 			}
+			zz_valyria_register_known_spell = { MEMORY = scope:new_memory SPELL = zz_valyria_magic_$SPELLSCHOOL$_magic_$NUMBER$ }
 			
 			scope:activity ?= {
 				add_activity_log_entry = {
@@ -3412,9 +3441,7 @@ zz_valyria_magic_learning_compare_memory = {
 				save_temporary_scope_as = current_spell
 				NOT = {
 					scope:zz_magic_learner = {
-						any_memory = {
-							var:spell_name ?= scope:current_spell.var:spell_name
-						}
+						zz_valyria_knows_spell_flag_trigger = { FLAG = scope:current_spell.var:spell_name }
 					}
 				}
 			}
@@ -3584,9 +3611,14 @@ zz_copy_memories = {
 
 zz_even_if_dead_add_to_list = {
 	root = {
-		add_to_variable_list = {
-			name = zz_valyria_possible_characters
-			target = prev
+		if = {
+			limit = {
+				NOT = { is_target_in_variable_list = { name = zz_valyria_possible_characters target = prev } }
+			}
+			add_to_variable_list = {
+				name = zz_valyria_possible_characters
+				target = prev
+			}
 		}
 		if = {
 			limit = {
@@ -4022,6 +4054,7 @@ zz_buld_global_list_effect = {
 	zz_valyria_water_magic_list = yes
 	zz_valyria_dragon_magic_list = yes
 	zz_valyria_spell_master_magic_list = yes
+	zz_valyria_build_magic_sites_effect = yes
 }
 
 zz_valyria_blood_magic_list = { 

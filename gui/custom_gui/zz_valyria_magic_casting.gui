@@ -1324,7 +1324,6 @@ template zz_magic_cast_close_windows {
 	onclick = "[CloseGameView( 'decisions' )]"
 	onclick = "[CloseGameView( 'activity_list_window' )]"
 	onclick = "[CloseGameView( 'situations' )]"
-	onclick = "[CloseGameView( 'throne' )]"
 	onclick = "[CloseGameView( 'manage_tax_slots' )]"
 	onclick = "[CloseGameView( 'struggle' )]"
 	onclick = "[CloseGameView( 'character_interaction_menu' )]"

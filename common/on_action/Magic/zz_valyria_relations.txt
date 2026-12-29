@@ -77,9 +77,7 @@ zz_valyria_student_relation_learn_spell = {
 					save_temporary_scope_as = current_spell
 					NOT = {
 						scope:zz_valyria_magic_learner = {
-							any_memory = {
-								var:spell_name ?= scope:current_spell.var:spell_name
-							}
+							zz_valyria_knows_spell_flag_trigger = { FLAG = scope:current_spell.var:spell_name }
 						}
 					}
 				}

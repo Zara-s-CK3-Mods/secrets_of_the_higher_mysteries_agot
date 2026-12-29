@@ -125,7 +125,10 @@ zz_valyria_mana_gain_mult = {
 	}
 	every_equipped_character_artifact = { 
 		limit = {
-			has_artifact_modifier = item_modifier_01
+			OR = {
+				has_artifact_modifier = item_modifier_01
+				has_artifact_modifier = item_modifier_01_crafted
+			}
 		}
 		add = {
 			value = this.var:item_mana_gain_mult

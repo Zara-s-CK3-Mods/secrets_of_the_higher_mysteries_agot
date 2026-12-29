@@ -4,7 +4,7 @@ window = {
 	parentanchor = center
 	widgetanchor = center
 	size = { 1200 720 }
-	layer = events
+	layer = middle # SOTHM: same layer as the character picker (interaction window) so the picker can open on top
 	allow_outside = yes
 	alpha = 1
 
