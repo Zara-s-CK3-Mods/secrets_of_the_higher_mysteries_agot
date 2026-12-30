@@ -60,4 +60,3 @@ Base game version of this mod can be found
 https://steamcommunity.com/sharedfiles/filedetails/?id=3611795747
 
 
-Update command steamcmd +login annullus January1649 +workshop_build_item /home/mcliff/steamcmd/SOTHM-AGOT.vdf
